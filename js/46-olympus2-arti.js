@@ -297,7 +297,7 @@
     O2.aiPanel = async () => {
         if (!hasKey()) return needKey();
         const s = O2.academySummary ? O2.academySummary() : null;
-        panel = { log: [], done: false, who: s ? `${s.branch} ${s.track}` : 'kamu kurumu', busy: false };
+        panel = { log: [], done: false, context: s && O2.interviewContext ? O2.interviewContext() : '', who: s ? `${s.branch} ${s.track}` : 'kamu kurumu', busy: false };
         O2.sheet('AI mülakat komisyonu', `
             <div class="o2-chat" id="o2-chat"></div>
             <div id="o2-chat-input">
@@ -319,7 +319,8 @@
         panel.busy = true; chatPaint();
         const transcript = panel.log.map(m => `${m.role === 'k' ? 'KOMİSYON' : 'ADAY'}: ${m.text}`).join('\n');
         const asked = panel.log.filter(m => m.role === 'k').length;
-        const prompt = `Sen ${panel.who} mülakat komisyonu başkanısın. Gerçek bir mülakattaki gibi ciddi, kısa ve net konuş. Kurallar: Toplam 5 ana soru sor (kişisel, kurum bilgisi, mevzuat, güncel olay, durum sorusu karışık). Adayın cevabı eksik ya da yüzeyselse aynı konuda en fazla 1 kısa takip sorusu sor. Her mesajda yalnızca TEK soru sor, cevabı kendin verme. ${asked >= 7 ? '5 ana soru bitti: şimdi "DEĞERLENDİRME:" ile başlayan, 100 üzerinden puan ve 3 maddelik kısa geri bildirim yaz, başka soru sorma.' : ''}
+        const prompt = `Sen ${panel.who} mülakat komisyonu başkanısın. Gerçek bir mülakattaki gibi ciddi, kısa ve net konuş. Kurallar: Toplam 5 ana soru sor (kişisel, kurum bilgisi, mevzuat, güncel olay, durum sorusu karışık). Örnek soruları kelimesi kelimesine tekrarlama, aynı tarzda sor. Emin olmadığın tarih ve isimleri doğru cevap gibi sunma. Adayın cevabı eksik ya da yüzeyselse aynı konuda en fazla 1 kısa takip sorusu sor. Her mesajda yalnızca TEK soru sor, cevabı kendin verme. ${asked >= 7 ? '5 ana soru bitti: şimdi "DEĞERLENDİRME:" ile başlayan, 100 üzerinden puan ve 3 maddelik kısa geri bildirim yaz, başka soru sorma.' : ''}
+${panel.context}
 Şimdiye kadarki konuşma:
 ${transcript || '(henüz başlamadı — adaya kısaca hoş geldin de ve ilk soruyu sor)'}
 Komisyonun sıradaki mesajı:`;
@@ -374,10 +375,10 @@ Komisyonun sıradaki mesajı:`;
             if (!cards.length) throw new Error('Kart üretilemedi');
             const a = acad();
             const seen = new Set((a.custom || []).map(x => x.q));
-            a.custom = [...(a.custom || []), ...cards.filter(x => !seen.has(x.q)).map(x => ({ q: String(x.q).slice(0, 200), a: String(x.a).slice(0, 400), cat: 'Güncel (AI)', added: O2.dayKey() }))].slice(-80);
+            a.custom = [...(a.custom || []), ...cards.filter(x => !seen.has(x.q)).map(x => ({ q: String(x.q).slice(0, 200), a: String(x.a).slice(0, 400), cat: 'Güncel (AI)', branch: a.branch, added: O2.dayKey() }))].slice(-80);
             LS.set('oly2_academy', a);
             O2.toast(`${cards.length} güncel kart eklendi · doğruluğunu kontrol et`, 'check');
-            if (O2.acadPractice) setTimeout(() => O2.acadPractice(), 300);
+            if (O2.acadPractice) setTimeout(() => O2.acadPractice(false, 'Güncel'), 300);
         } catch (e) { O2.toast('Güncel kartlar alınamadı', 'bolt'); }
     };
 

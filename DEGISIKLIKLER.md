@@ -318,3 +318,10 @@ Yeni modül: `js/36-olympus2-gelismis.js`. Yeni bağımlılık: `@capacitor/loca
 - **Resmi Jandarma parkur tablosu:** 2026 ASEM ve JAMYO kılavuzlarına göre erkek 40 sn = 100, 56 sn = 60 (baraj); kadın 45 sn = 100, 61 sn = 60. Eski tahmini baraj (48/53 sn) kaldırıldı. VKİ aralığı 17-27,4. Polis değerleri değişmedi (resmi tabloya ulaşılamadı).
 - Yeni hedefler: TSK Muvazzaf Astsubay, Jandarma Muvazzaf Astsubay (ASEM).
 - Takvimi güncellemek için yalnızca data/sinav-takvimi.json düzenlenir.
+
+# Akademi: hedefe özel mülakat soru bankası (2026-12-25)
+- **js/53-olympus2-sorular.js:** 222 soru ve cevap. Her hedef (TSK: astsubay, subay, uzman, sözleşmeli er, MSÜ · Jandarma: ASEM, JAMYO, subay, uzman · Polis: POMEM, PMYO, PAEM) kendi destesini görür: ortak + kurum + hedefe özel.
+- Konu konu çalışma ve ilerleme (Kişisel, Durum, Kurum, Mevzuat, Tarih, Güncel, Genel kültür), "Hedefine özel" ve "Sık sorulanlar", aranabilir soru listesi, "Dikkat" notları, kendi cevabını kaydetme (oly2_academy.mine), "Nasıl puanlanır?" ekranı.
+- Prova gerçek mülakat akışında: motivasyon → kurum/mevzuat → durum → tarih → güncel. AI komisyon hedefin sorularını ve ölçütlerini kullanır. Rütbe testi kuruma özel.
+- Düzeltmeler: astsubay rütbelerine Kıdemli Çavuş eklendi, JÖAK açılımı, G8 → G7, Mudanya ve Anayasa kartları, 15 tekrar silindi, TSK/Jandarma destesinden polisliğe özel kartlar çıkarıldı.
+- "Sık sorulan": aday anlatımları ve hazırlık kaynakları; resmi soru listesi yayımlanmıyor. Görevdeki isimler PEOPLE ve ASOF ile birlikte güncellenir.
