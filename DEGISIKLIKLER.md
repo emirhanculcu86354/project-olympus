@@ -311,3 +311,10 @@ Yeni modül: `js/36-olympus2-gelismis.js`. Yeni bağımlılık: `@capacitor/loca
 - **Kış meydan okumaları:** Aralık–Şubat; tamamlanınca profilde kalıcı "Mevsim rozeti" (oly2_season_badges).
 - Android: konum izni manifest'e eklendi (hava durumu ve GPS kardiyo için gerekli).
 - Teknik: altın tonları `--o2-gold-rgb` değişkenine bağlandı, grafikler `O2.accent()` kullanıyor.
+
+# Akademi: başvuru ve mülakat takvimi, mülakat raporu (2026-12-25)
+- **Takvim (js/51, data/sinav-takvimi.json):** TSK, Jandarma ve Polis için ayrı ayrı; geçmiş dönemler, açıklanan tarihler ve tahminler kronolojik. Her tarihin kaynağı (Resmi / Basın) bağlantılı. Açıklanmamış aşama, geçmiş dönemlerin aynı aşamasının ortalamasıyla tahmin edilir ve "Tahmin" olarak işaretlenir. Kullanıcının girdiği tarih her zaman önceliklidir.
+- **Mülakat raporu (js/52):** Mekik, şınav, 400 m ya da parkurda başlangıç / şimdi / hedef / kalan fark, fiziki test gününe tahmin, haftalık gereken gelişim, kilo, antrenman, mülakat kartları, belgeler ve öncelikler. Uygulama içinde, e-postayla (istenirse her hafta) ve PDF olarak. Ayarlar: oly2_academy.report.
+- **Resmi Jandarma parkur tablosu:** 2026 ASEM ve JAMYO kılavuzlarına göre erkek 40 sn = 100, 56 sn = 60 (baraj); kadın 45 sn = 100, 61 sn = 60. Eski tahmini baraj (48/53 sn) kaldırıldı. VKİ aralığı 17-27,4. Polis değerleri değişmedi (resmi tabloya ulaşılamadı).
+- Yeni hedefler: TSK Muvazzaf Astsubay, Jandarma Muvazzaf Astsubay (ASEM).
+- Takvimi güncellemek için yalnızca data/sinav-takvimi.json düzenlenir.
