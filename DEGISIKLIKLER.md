@@ -302,3 +302,9 @@ Yeni modül: `js/36-olympus2-gelismis.js`. Yeni bağımlılık: `@capacitor/loca
 - Koşu detayı: kaydırılıp yakınlaştırılabilen harita, km'ye göre hızlı (yeşil) → yavaş (turuncu) renklenen rota, km işaretleri, başlangıç/bitiş noktaları, büyütme, en hızlı km, önceki koşuyla tempo/mesafe kıyası, km bölümlerinde bir öncekine göre fark.
 - Güç antrenmanı detayı: ön/arka vücut figürü, kas grubu başına hacim, her hareket için set tablosu (kg, tekrar, RPE, tahmini 1RM; en iyi set vurgulu), önceki seansa göre 1RM farkı, aynı antrenmanla hacim/süre kıyası, rekorlar ve puan.
 - Son seanslar listesinde koşuların yanında küçük rota çizimi.
+
+# Kış modu (2026-12-25)
+- **Ayarlar → Kış modu:** Kapalı / Açık / Otomatik (Aralık–Şubat). Gece mavisi zemin, buz mavisi vurgu, karlı dağ silueti ve kar yağışı; Olympus Training ile hub ekranında çalışır. Varsayılan kapalı.
+- Kar yoğunluğu: Yok / Hafif / Normal / Yoğun. Antrenman oynatıcısı, alt sayfa ya da bildirim paneli açıkken ve uygulama arka plandayken yağış durur (pil). Cihazda "hareketi azalt" açıksa kar yağmaz, yalnızca tema uygulanır.
+- Dilala modu açıkken gül tonu korunur; yalnızca zemin ve kar değişir.
+- Teknik: altın tonları `--o2-gold-rgb` değişkenine bağlandı, grafikler `O2.accent()` kullanıyor. Kayıt: oly2_winter (bulut yedeğine dahil).
