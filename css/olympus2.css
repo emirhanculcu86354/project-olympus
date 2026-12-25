@@ -2116,64 +2116,107 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .o2-ex-detail-foot { margin: 10px 0 0; font-size: 12px; color: var(--o2-text-3); }
 
 /* ==========================================================================
-   ❄️ KIŞ MODU (js/49): gece mavisi zemin, buz vurgusu, kar yağışı
-   Dilala modu açıksa vurgu rengi gül tonunda kalır, yalnızca zemin ve kar değişir.
+   🍃 MEVSİM TEMALARI (js/49): body[data-mevsim] renkleri tanımlar, ortak kurallar uygular
+   Dilala modu açıksa vurgu rengi gül tonunda kalır, yalnızca zemin ve efekt değişir.
    ========================================================================== */
-body.kis-modu .o2,
-body.kis-modu .hub2 {
-    --o2-bg: #070d18;
-    --o2-surface: #0f1827;
-    --o2-surface-2: #152135;
-    --o2-surface-3: #1e2d45;
-    --o2-line: rgba(190, 220, 255, .1);
-    --o2-line-2: rgba(190, 220, 255, .17);
-    --o2-text-2: #a9b8cc;
-    --o2-text-3: #7f90a8;
+body[data-mevsim="kis"] {
+    --mv-bg: #070d18; --mv-surface: #0f1827; --mv-surface-2: #182640; --mv-surface-3: #1e2d45;
+    --mv-line-rgb: 190, 220, 255; --mv-text-2: #a9b8cc; --mv-text-3: #7f90a8;
+    --mv-accent-rgb: 165, 216, 255; --mv-g1: #f0f9ff; --mv-g2: #a5d8ff; --mv-g3: #5aa5e0;
+    --mv-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 210' preserveAspectRatio='none'%3E%3Cpath d='M0 150 90 78l60 44 96-88 84 82 66-46 92 76 84-104 98 92 60-40 70 56v60H0z' fill='%2316263e'/%3E%3Cpath d='m246 34-46 42 24-6 18 14 16-16 28 6zM572 42l-42 52 26-10 14 14 18-18 28 6zM90 78l-32 26 20-4 14 10 14-10 14 2z' fill='%23b9d6f2' fill-opacity='.3'/%3E%3Cpath d='M0 180 120 128l130 48 140-58 150 60 120-46 140 48v30H0z' fill='%230f1c30'/%3E%3C/svg%3E");
 }
-body.kis-modu:not(.dilala-mode) .o2,
-body.kis-modu:not(.dilala-mode) .hub2 {
-    --o2-gold-rgb: 165, 216, 255;
-    --o2-gold: #a5d8ff;
-    --o2-gold-2: #4a9fe0;
-    --o2-gold-grad: linear-gradient(135deg, #f0f9ff 0%, #a5d8ff 42%, #5aa5e0 100%);
-    --o2-gold-glow: rgba(120, 190, 255, .28);
-    --o2-g1: #f0f9ff;
-    --o2-g2: #a5d8ff;
-    --o2-g3: #5aa5e0;
+body[data-mevsim="ilkbahar"] {
+    --mv-bg: #07110c; --mv-surface: #0f1d15; --mv-surface-2: #172b1f; --mv-surface-3: #21392a;
+    --mv-line-rgb: 200, 240, 205; --mv-text-2: #adc2b2; --mv-text-3: #80988a;
+    --mv-accent-rgb: 178, 232, 165; --mv-g1: #eefbe6; --mv-g2: #b2e8a5; --mv-g3: #6fb56a;
+    --mv-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 210' preserveAspectRatio='none'%3E%3Cpath d='M0 120Q110 50 230 110T450 90T650 105T800 70V210H0z' fill='%23173324'/%3E%3Cpath d='M0 165Q140 110 290 155T560 140T800 150V210H0z' fill='%2310251a'/%3E%3C/svg%3E");
 }
-/* Üstte karlı dağ silueti (içeriğin arkasında, aşağı doğru kaybolur) */
-body.kis-modu .o2::before,
-body.kis-modu .hub2::before {
+body[data-mevsim="yaz"] {
+    --mv-bg: #0f0b1c; --mv-surface: #19142b; --mv-surface-2: #251d3d; --mv-surface-3: #31274f;
+    --mv-line-rgb: 255, 215, 195; --mv-text-2: #beb2cd; --mv-text-3: #9488a8;
+    --mv-accent-rgb: 255, 172, 130; --mv-g1: #ffe6d2; --mv-g2: #ffac82; --mv-g3: #ee7a5a;
+    --mv-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 210' preserveAspectRatio='none'%3E%3Cellipse cx='570' cy='122' rx='130' ry='74' fill='%23ff9f6b' fill-opacity='.42'/%3E%3Cpath d='M0 124H800V210H0z' fill='%231d1636'/%3E%3Cpath d='M500 136H640V140H500zM520 152H620V156H520zM540 168H600V172H540z' fill='%23ff9f6b' fill-opacity='.35'/%3E%3C/svg%3E");
+}
+body[data-mevsim="sonbahar"] {
+    --mv-bg: #120b06; --mv-surface: #1e140c; --mv-surface-2: #2c1e12; --mv-surface-3: #3b291a;
+    --mv-line-rgb: 255, 220, 180; --mv-text-2: #c7b5a2; --mv-text-3: #9c8874;
+    --mv-accent-rgb: 240, 170, 98; --mv-g1: #ffe3bd; --mv-g2: #f0aa62; --mv-g3: #c4692d;
+    --mv-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 210' preserveAspectRatio='none'%3E%3Cpath d='M0 120Q110 50 230 110T450 90T650 105T800 70V210H0z' fill='%2333200f'/%3E%3Cpath d='M0 165Q140 110 290 155T560 140T800 150V210H0z' fill='%2323150a'/%3E%3C/svg%3E");
+}
+body[data-mevsim] .o2,
+body[data-mevsim] .hub2 {
+    --o2-bg: var(--mv-bg);
+    --o2-surface: var(--mv-surface);
+    --o2-surface-2: var(--mv-surface-2);
+    --o2-surface-3: var(--mv-surface-3);
+    --o2-line: rgba(var(--mv-line-rgb), .1);
+    --o2-line-2: rgba(var(--mv-line-rgb), .17);
+    --o2-text-2: var(--mv-text-2);
+    --o2-text-3: var(--mv-text-3);
+}
+body[data-mevsim]:not(.dilala-mode) .o2,
+body[data-mevsim]:not(.dilala-mode) .hub2 {
+    --o2-gold-rgb: var(--mv-accent-rgb);
+    --o2-gold: var(--mv-g2);
+    --o2-gold-2: var(--mv-g3);
+    --o2-gold-grad: linear-gradient(135deg, var(--mv-g1) 0%, var(--mv-g2) 42%, var(--mv-g3) 100%);
+    --o2-gold-glow: rgba(var(--mv-accent-rgb), .28);
+    --o2-g1: var(--mv-g1);
+    --o2-g2: var(--mv-g2);
+    --o2-g3: var(--mv-g3);
+}
+/* Üstte manzara silueti (içeriğin arkasında, aşağı doğru kaybolur) */
+body[data-mevsim] .o2::before,
+body[data-mevsim] .hub2::before {
     content: "";
     position: absolute;
-    top: var(--o2-safe-top);
+    top: env(safe-area-inset-top, 0px);
     left: 0;
     right: 0;
     height: 210px;
     z-index: 0;
     pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 210' preserveAspectRatio='none'%3E%3Cpath d='M0 150 90 78l60 44 96-88 84 82 66-46 92 76 84-104 98 92 60-40 70 56v60H0z' fill='%2316263e'/%3E%3Cpath d='m246 34-46 42 24-6 18 14 16-16 28 6zM572 42l-42 52 26-10 14 14 18-18 28 6zM90 78l-32 26 20-4 14 10 14-10 14 2z' fill='%23b9d6f2' fill-opacity='.3'/%3E%3Cpath d='M0 180 120 128l130 48 140-58 150 60 120-46 140 48v30H0z' fill='%230f1c30'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    background: var(--mv-scene) center / 100% 100% no-repeat;
     -webkit-mask-image: linear-gradient(#000 45%, transparent);
     mask-image: linear-gradient(#000 45%, transparent);
 }
-/* Kartlar hafif saydam: kar yazıların arkasından süzülür, rakamların üstüne binmez */
-body.kis-modu .o2-view,
-body.kis-modu .hub2 {
-    --o2-surface: rgba(15, 24, 39, .74);
-    --o2-surface-2: rgba(24, 38, 60, .74);
+/* Kartlar hafif saydam: efekt yazıların arkasından süzülür, rakamların üstüne binmez */
+body[data-mevsim] .o2-view,
+body[data-mevsim] .hub2 {
+    --o2-surface: color-mix(in srgb, var(--mv-surface) 74%, transparent);
+    --o2-surface-2: color-mix(in srgb, var(--mv-surface-2) 74%, transparent);
 }
-body.kis-modu .o2-session-hero { background: radial-gradient(circle at 92% 8%, rgba(var(--o2-gold-rgb), .2), transparent 45%), linear-gradient(160deg, var(--o2-surface-2), var(--o2-surface)); }
-body.kis-modu .o2-sheet { background: #0d1624; }
-body.kis-modu .o2-side { background: rgba(13, 22, 36, .8); }
-/* Kartların üst kenarında kırağı */
-body.kis-modu .o2-card,
-body.kis-modu .hub2-app-card { box-shadow: inset 0 1px 0 rgba(225, 240, 255, .2); }
-body.kis-modu .o2-tabbar { background-color: rgba(18, 30, 49, .84); border-color: var(--o2-line-2); }
-body.kis-modu .o2-live-pill { background: rgba(18, 30, 49, .94); }
-body.kis-modu .o2-player-foot,
-body.kis-modu .o2-rest { background: rgba(7, 13, 24, .93); }
-body.kis-modu .o2-inbox-panel { background: var(--o2-bg); }
+body[data-mevsim] .o2-session-hero { background: radial-gradient(circle at 92% 8%, rgba(var(--o2-gold-rgb), .2), transparent 45%), linear-gradient(160deg, var(--o2-surface-2), var(--o2-surface)); }
+body[data-mevsim] .o2-sheet { background: var(--mv-surface); }
+body[data-mevsim] .o2-side { background: color-mix(in srgb, var(--mv-surface) 80%, transparent); }
+/* Kartların üst kenarında ışık (kışın kırağı) */
+body[data-mevsim] .o2-card,
+body[data-mevsim] .hub2-app-card { box-shadow: inset 0 1px 0 rgba(var(--mv-line-rgb), .18); }
+body[data-mevsim] .o2-tabbar { background-color: color-mix(in srgb, var(--mv-surface-2) 86%, transparent); border-color: var(--o2-line-2); }
+body[data-mevsim] .o2-live-pill { background: color-mix(in srgb, var(--mv-surface-2) 94%, transparent); }
+body[data-mevsim] .o2-player-foot,
+body[data-mevsim] .o2-rest { background: color-mix(in srgb, var(--mv-bg) 93%, transparent); }
+body[data-mevsim] .o2-inbox-panel { background: var(--o2-bg); }
 
-/* Kar tuvali: dokunuşları engellemez, bütün içeriğin arkasında kalır */
-#kis-kar { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.hub2 > #kis-kar { position: fixed; }
+/* Efekt tuvali: dokunuşları engellemez, bütün içeriğin arkasında kalır */
+#mevsim-tuval { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hub2 > #mevsim-tuval { position: fixed; }
+
+/* ==========================================================================
+   🌦️ HAVA DURUMU & EV KARDİYOSU (js/50)
+   ========================================================================== */
+.o2-weather { margin-top: 12px; padding: 16px; }
+.o2-weather-top { display: flex; align-items: center; gap: 12px; }
+.o2-weather-top > b { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+.o2-weather-top > span { font-size: 28px; }
+.o2-weather-top h5 { margin: 0; font-size: 14.5px; font-weight: 800; }
+.o2-weather-top p { margin: 2px 0 0; font-size: 11.5px; color: var(--o2-text-3); }
+.o2-weather-tip { margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--w); font-size: 12.5px; line-height: 1.5; color: var(--o2-text-2); }
+.o2-weather-tip b { color: var(--w); }
+.o2-weather .o2-btn { margin-top: 12px; }
+.o2-indoor { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px 22px; text-align: center; }
+.o2-indoor .o2-ring-wrap { width: 220px; height: 220px; }
+.o2-indoor .o2-ring-center strong { font-size: 60px; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+.o2-indoor h2 { margin: 8px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -.7px; }
+.o2-indoor p { margin: 0; max-width: 320px; font-size: 13.5px; line-height: 1.5; color: var(--o2-text-2); }
+.o2-indoor small { font-size: 12px; font-weight: 700; color: var(--o2-text-3); }

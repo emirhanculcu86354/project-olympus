@@ -7,7 +7,7 @@
     // Yedeklenen anahtarlar: Olympus, Training, Dilala, KPSS, finans, garaj, futbol, Culbase
     const SYNCED = /^(olympus_|oly2_|dilala_|kpss_|bank_|gar_|goldnova_|culbase_|diet$)/;
     // Cihaza özel ya da gizli kalması gerekenler (API anahtarı buluta yazılmaz)
-    const SKIP = /^(olympus_last_active_screen|olympus_acts_backup|olympus_profile_old|olympus_daily_notif_date|OLY_API_KEY)$/;
+    const SKIP = /^(olympus_last_active_screen|olympus_acts_backup|olympus_profile_old|olympus_daily_notif_date|oly2_weather|OLY_API_KEY)$/;
     const isSynced = (k) => typeof k === 'string' && SYNCED.test(k) && !SKIP.test(k);
 
     const META = '__oly_kv_meta';      // { key: { t: son yerel değişiklik, h: yerel özet, p: buluta yazılan özet } }

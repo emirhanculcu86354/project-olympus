@@ -58,7 +58,7 @@
         mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
         snow: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/>'
     };
-    // Vurgu rengi (tuval ve grafikler için): normalde altın, kış modunda buz mavisi
+    // Vurgu rengi (tuval ve grafikler için): normalde altın, mevsim temasında mevsimin rengi
     O2.accent = (alpha = 1) => `rgba(${getComputedStyle(document.getElementById('oly2-screen')).getPropertyValue('--o2-gold-rgb').trim() || '230, 195, 116'}, ${alpha})`;
     O2.icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[name] || ''}</svg>`;
     const I = O2.icon;
@@ -292,6 +292,7 @@
             ${O2.academyTestsCard ? O2.academyTestsCard() : ''}
             ${O2.alertsHTML ? O2.alertsHTML(3) : ''}
             ${O2.reviewCard ? O2.reviewCard() : ''}
+            ${O2.weatherCard ? O2.weatherCard(true) : ''}
 
             <div class="o2-section-head"><h3>Bugünün seansı</h3><button class="o2-link" onclick="O2.go('train')">Programı gör</button></div>
             ${O2.missedCard ? O2.missedCard() : ''}
@@ -527,7 +528,7 @@
         O2.sessions().forEach(s => items.push({
             t: s.endedAt, title: s.title, id: s.id, prs: (s.prs || []).length, route: s.route,
             sub: s.type === 'cardio'
-                ? `${O2.fmtNum(s.distanceKm, 2)} km · ${O2.fmtClock(s.durationSec)}${s.kind === 'ride' ? '' : ` · ${O2.fmtPace(s.paceSec)}/km`}`
+                ? !s.distanceKm ? `${O2.fmtClock(s.durationSec)} · ${O2.fmtNum(s.kcal)} kcal` : `${O2.fmtNum(s.distanceKm, 2)} km · ${O2.fmtClock(s.durationSec)}${s.kind === 'ride' ? '' : ` · ${O2.fmtPace(s.paceSec)}/km`}`
                 : `${O2.fmtClock(s.durationSec)} · ${O2.fmtNum(s.volume)} kg · ${s.setCount} set`
         }));
         (LS.get('olympus_past_workouts', []) || []).forEach(w => {
@@ -833,7 +834,7 @@
             for (let i = 7; i >= 0; i--) weeks.push(O2.weekStats(i));
             const ctx = vc.getContext('2d');
             const g = ctx.createLinearGradient(0, 0, 0, 170);
-            const [top, bottom] = O2.winterOn() ? ['#f0f9ff', '#5aa5e0'] : ['#f6dea0', '#b9842c'];
+            const [top, bottom] = O2.chartGradient();
             g.addColorStop(0, top); g.addColorStop(1, bottom);
             O2.ui.charts.push(new Chart(ctx, {
                 type: 'bar',
@@ -1024,7 +1025,7 @@
             </div>
             <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:18px" onclick="O2.saveSettingsSheet()">Kaydet</button>
 
-            ${O2.winterSettingsHTML()}
+            ${O2.seasonSettingsHTML()}
 
             <div class="o2-toggle-row" onclick="O2.toggleDilala()">
                 <div><h5>🌸 Dilala modu</h5><p>Özel program, diyet ve görevler. Açarken şifre sorulur.</p></div>

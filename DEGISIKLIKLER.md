@@ -303,8 +303,11 @@ Yeni modül: `js/36-olympus2-gelismis.js`. Yeni bağımlılık: `@capacitor/loca
 - Güç antrenmanı detayı: ön/arka vücut figürü, kas grubu başına hacim, her hareket için set tablosu (kg, tekrar, RPE, tahmini 1RM; en iyi set vurgulu), önceki seansa göre 1RM farkı, aynı antrenmanla hacim/süre kıyası, rekorlar ve puan.
 - Son seanslar listesinde koşuların yanında küçük rota çizimi.
 
-# Kış modu (2026-12-25)
-- **Ayarlar → Kış modu:** Kapalı / Açık / Otomatik (Aralık–Şubat). Gece mavisi zemin, buz mavisi vurgu, karlı dağ silueti ve kar yağışı; Olympus Training ile hub ekranında çalışır. Varsayılan kapalı.
-- Kar yoğunluğu: Yok / Hafif / Normal / Yoğun. Antrenman oynatıcısı, alt sayfa ya da bildirim paneli açıkken ve uygulama arka plandayken yağış durur (pil). Cihazda "hareketi azalt" açıksa kar yağmaz, yalnızca tema uygulanır.
-- Dilala modu açıkken gül tonu korunur; yalnızca zemin ve kar değişir.
-- Teknik: altın tonları `--o2-gold-rgb` değişkenine bağlandı, grafikler `O2.accent()` kullanıyor. Kayıt: oly2_winter (bulut yedeğine dahil).
+# Mevsim temaları, hava durumu, ev kardiyosu (2026-12-25)
+- **Ayarlar → Mevsim teması:** Kapalı / Mevsime göre / Kış (kar) / İlkbahar (çiçek yaprakları) / Yaz (ateş böcekleri) / Sonbahar (yapraklar). Efekt yoğunluğu: Yok / Hafif / Normal / Yoğun. Olympus Training ve hub ekranında çalışır, varsayılan kapalı.
+- Oynatıcı, kardiyo, alt sayfa ya da bildirim paneli açıkken ve uygulama arka plandayken efekt durur (pil). Cihazda "hareketi azalt" açıksa yalnızca renkler uygulanır. Dilala modunda gül tonu korunur.
+- **Hava durumu (Bugün ve Kardiyo):** Open-Meteo verisiyle koşuya uygunluk, buzlanma / fırtına / aşırı soğuk-sıcak uyarısı, kıyafet önerisi ve önümüzdeki 12 saatin en uygun saati. Kullanıcı açmadan konum istenmez; konum 1 km'ye yuvarlanır, buluta yedeklenmez (oly2_weather).
+- **Ev kardiyosu:** 40 sn çalış / 20 sn dinlen, üç program (10-15 dk). Seans geçmişe, haftalık hedefe ve kaloriye işlenir.
+- **Kış meydan okumaları:** Aralık–Şubat; tamamlanınca profilde kalıcı "Mevsim rozeti" (oly2_season_badges).
+- Android: konum izni manifest'e eklendi (hava durumu ve GPS kardiyo için gerekli).
+- Teknik: altın tonları `--o2-gold-rgb` değişkenine bağlandı, grafikler `O2.accent()` kullanıyor.

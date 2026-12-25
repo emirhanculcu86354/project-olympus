@@ -212,7 +212,9 @@
         title.split(' ').reduce((lines, w) => { const l = lines[lines.length - 1]; if (ctx.measureText(l + ' ' + w).width > W - 180 && l) lines.push(w); else lines[lines.length - 1] = (l ? l + ' ' : '') + w; return lines; }, ['']).slice(0, 2)
             .forEach((line, i) => ctx.fillText(line, 90, 540 + i * 116));
         // İstatistikler
-        const stats = isCardio
+        const stats = isCardio && !s.distanceKm
+            ? [['SÜRE', O2.fmtClock(s.durationSec)], ['KALORİ', `${O2.fmtNum(s.kcal)} kcal`]]
+            : isCardio
             ? [['MESAFE', `${O2.fmtNum(s.distanceKm, 2)} km`], ['SÜRE', O2.fmtClock(s.durationSec)], [s.kind === 'ride' ? 'ORT. HIZ' : 'TEMPO', s.kind === 'ride' ? `${O2.fmtNum(s.distanceKm / (s.durationSec / 3600), 1)} km/s` : `${O2.fmtPace(s.paceSec)} /km`], ['KALORİ', `${O2.fmtNum(s.kcal)} kcal`]]
             : [['SÜRE', O2.fmtClock(s.durationSec)], ['HACİM', `${O2.fmtNum(s.volume)} kg`], ['SET', String(s.setCount)], ['REKOR', String((s.prs || []).length)]];
         stats.forEach(([label, value], i) => {
@@ -353,7 +355,8 @@
         sessions: { label: 'Seans', unit: 'seans', icon: 'bolt', value: (list) => list.length },
         volume: { label: 'Hacim', unit: 'kg', icon: 'train', value: (list) => list.reduce((a, s) => a + (s.volume || 0), 0) },
         km: { label: 'Kardiyo', unit: 'km', icon: 'run', value: (list) => list.reduce((a, s) => a + (s.distanceKm || 0), 0) },
-        prs: { label: 'Rekor', unit: 'rekor', icon: 'trophy', value: (list) => list.reduce((a, s) => a + (s.prs || []).length, 0) }
+        prs: { label: 'Rekor', unit: 'rekor', icon: 'trophy', value: (list) => list.reduce((a, s) => a + (s.prs || []).length, 0) },
+        indoor: { label: 'Ev kardiyosu', unit: 'seans', icon: 'flame', value: (list) => list.filter(s => s.kind === 'indoor').length }
     };
     // Ayın bitmesine 7 günden az kaldıysa gelecek ayın meydan okumaları sunulur
     const monthRange = () => {
@@ -362,10 +365,44 @@
         const m = n.getMonth() + (daysLeft < 7 ? 1 : 0);
         return [new Date(n.getFullYear(), m, 1), new Date(n.getFullYear(), m + 1, 1)];
     };
+    // ❄️ Mevsimlik meydan okumalar: tamamlanınca profilde kalıcı rozet verir
+    const SEASONAL = {
+        kis: [
+            { key: 'seans', badge: 'Buzkıran', title: '❄️ Kış · 36 seans', type: 'sessions', target: 36 },
+            { key: 'km', badge: 'Kutup Kaşifi', title: '❄️ Kış · 60 km kardiyo', type: 'km', target: 60 },
+            { key: 'hacim', badge: 'Çığ', title: '❄️ Kış · 120 ton', type: 'volume', target: 120000 },
+            { key: 'ev', badge: 'Sıcak Yuva', title: '❄️ Kış · 10 ev kardiyosu', type: 'indoor', target: 10 }
+        ]
+    };
+    const seasonalPresets = () => {
+        const now = new Date(), name = O2.calendarSeason(now);
+        // Aralık, ertesi yılın kışına sayılır
+        const first = new Date(now.getFullYear(), Math.floor((now.getMonth() + 1) / 3) * 3 - 1, 1);
+        const end = new Date(first.getFullYear(), first.getMonth() + 3, 1);
+        if (end - now < 14 * 864e5) return []; // mevsimin bitmesine az kaldıysa yeni başlatma
+        return (SEASONAL[name] || []).map(({ key, ...c }) => ({ ...c, id: `s-${name}-${end.getFullYear()}-${key}`, start: +first, end: +end }));
+    };
+    O2.collectBadges = () => {
+        const badges = LS.get('oly2_season_badges', {}) || {};
+        const won = O2.challenges().filter(c => c.badge && !badges[c.id] && O2.challengeProgress(c).done);
+        if (won.length) {
+            won.forEach(c => { badges[c.id] = { name: c.badge, title: c.title, type: c.type, year: new Date(c.end).getFullYear() }; });
+            LS.set('oly2_season_badges', badges);
+        }
+        return Object.values(badges);
+    };
+    O2.seasonBadgesHTML = () => {
+        const list = O2.collectBadges();
+        return !list.length ? '' : `
+            <div class="o2-section-head"><h3>Mevsim rozetleri</h3><span class="o2-link" style="color:var(--o2-text-3)">${list.length}</span></div>
+            <div class="o2-achievements">${list.map(b => `
+                <div class="o2-ach done"><i>${I(CHALLENGE_TYPES[b.type].icon)}</i><h5>${esc(b.name)}</h5><p>${esc(b.title)}</p><span class="o2-chip gold" style="margin-top:8px">${b.year}</span></div>`).join('')}</div>`;
+    };
     const PRESETS = () => {
         const [s, e] = monthRange();
         const month = s.toLocaleDateString('tr-TR', { month: 'long' });
         return [
+            ...seasonalPresets(),
             { id: `m-sessions-${s.getMonth()}`, title: `${month} · 16 seans`, type: 'sessions', target: 16, start: +s, end: +e },
             { id: `m-km-${s.getMonth()}`, title: `${month} · 50 km`, type: 'km', target: 50, start: +s, end: +e },
             { id: `m-vol-${s.getMonth()}`, title: `${month} · 50 ton`, type: 'volume', target: 50000, start: +s, end: +e },
@@ -391,6 +428,7 @@
 
     const fmtVal = (type, v) => type === 'volume' ? `${O2.fmtNum(v / 1000, 1)} ton` : type === 'km' ? `${O2.fmtNum(v, 1)} km` : `${Math.round(v)}`;
     O2.challengeCards = (compact = false) => {
+        O2.collectBadges();
         const active = O2.challenges().filter(c => Date.now() < c.end + 3 * 864e5);
         // Tamamlananları bir kez kutla
         active.forEach(c => {
@@ -398,7 +436,7 @@
             if (p.done && !c.celebrated) {
                 c.celebrated = true;
                 LS.set('oly2_challenges', O2.challenges().map(x => x.id === c.id ? c : x));
-                setTimeout(() => { O2.toast(`Meydan okuma tamamlandı · ${c.title}`, 'trophy'); if (typeof confetti === 'function') confetti({ particleCount: 140, spread: 90, colors: ['#f6dea0', '#e6c374', '#ffffff'] }); }, 600);
+                setTimeout(() => { O2.toast(c.badge ? `Rozet kazanıldı · ${c.badge}` : `Meydan okuma tamamlandı · ${c.title}`, 'trophy'); if (typeof confetti === 'function') confetti({ particleCount: 140, spread: 90, colors: ['#f6dea0', '#e6c374', '#ffffff'] }); }, 600);
             }
         });
         const joined = new Set(active.map(c => c.id));
@@ -416,7 +454,7 @@
                 </div>`;
             }).join('')}
             ${presets.length ? `<div class="o2-grid-2" style="margin-top:${active.length ? 12 : 0}px">${presets.map(p => `
-                <button class="o2-card is-tap o2-create" onclick="O2.joinChallenge(${jsArg(JSON.stringify(p))})"><span style="color:var(--o2-gold)">${I(CHALLENGE_TYPES[p.type].icon)}</span><h4>${esc(p.title)}</h4><p>Katıl</p></button>`).join('')}</div>` : ''}`;
+                <button class="o2-card is-tap o2-create" onclick="O2.joinChallenge(${jsArg(JSON.stringify(p))})"><span style="color:var(--o2-gold)">${I(CHALLENGE_TYPES[p.type].icon)}</span><h4>${esc(p.title)}</h4><p>${p.badge ? `Rozet: ${esc(p.badge)} · ` : ''}Katıl</p></button>`).join('')}</div>` : ''}`;
     };
 
     // ==========================================
