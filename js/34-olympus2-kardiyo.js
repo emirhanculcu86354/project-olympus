@@ -43,12 +43,14 @@
                     <b>${v.label}</b>
                 </button>`).join('')}
             </div>
+            ${O2.weatherCard ? O2.weatherCard() : ''}
+            ${O2.indoorListHTML ? O2.indoorListHTML() : ''}
             ${recent.length ? `<div class="o2-section-head" style="margin-top:22px"><h3>Son kardiyolar</h3></div>
             <div class="o2-list">${recent.map(s => `
                 <div class="o2-row is-tap" onclick="O2.sessionSheet('${esc(s.id)}')">
                     <div class="o2-row-idx" style="color:${KINDS[s.kind] ? KINDS[s.kind].color : 'var(--o2-gold)'}">${I('run')}</div>
                     <div class="o2-row-main"><h5>${esc(s.title)}</h5><p>${O2.prettyDate(s.dayKey)} · ${O2.fmtClock(s.durationSec)}</p></div>
-                    <div class="o2-row-end"><strong>${O2.fmtNum(s.distanceKm, 2)}</strong>km</div>
+                    <div class="o2-row-end"><strong>${s.distanceKm ? O2.fmtNum(s.distanceKm, 2) : O2.fmtNum(s.kcal)}</strong>${s.distanceKm ? 'km' : 'kcal'}</div>
                 </div>`).join('')}</div>` : ''}`);
     };
 
@@ -332,10 +334,10 @@
         if (!el || typeof Chart === 'undefined' || rows.length < 2) return;
         const ctx = el.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, 0, 160);
-        g.addColorStop(0, 'rgba(230,195,116,.35)'); g.addColorStop(1, 'rgba(230,195,116,0)');
+        g.addColorStop(0, O2.accent(.35)); g.addColorStop(1, O2.accent(0));
         O2.ui.charts.push(new Chart(ctx, {
             type: 'line',
-            data: { labels: rows.map(r => O2.prettyDate(r.date)), datasets: [{ data: rows.map(r => r.e1rm), borderColor: '#e6c374', backgroundColor: g, fill: true, tension: .35, borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: '#e6c374' }] },
+            data: { labels: rows.map(r => O2.prettyDate(r.date)), datasets: [{ data: rows.map(r => r.e1rm), borderColor: O2.accent(), backgroundColor: g, fill: true, tension: .35, borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: O2.accent() }] },
             options: {
                 responsive: true, maintainAspectRatio: false,
                 plugins: { legend: { display: false }, tooltip: { displayColors: false, callbacks: { label: c => `1RM ${c.parsed.y} kg` } } },

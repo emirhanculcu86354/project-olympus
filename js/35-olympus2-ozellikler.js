@@ -249,6 +249,8 @@
                     ${done ? '<span class="o2-chip gold" style="margin-top:8px">Kazanıldı</span>' : `<div class="o2-bar" style="margin-top:10px"><i data-w="${Math.min(100, Math.round(v / t * 100))}%" style="width:0;background:var(--o2-gold-grad)"></i></div>`}
                 </div>`).join('')}</div>
 
+            ${O2.seasonBadgesHTML()}
+
             <div class="o2-section-head"><h3>Meydan okumalar</h3><button class="o2-link" onclick="O2.leaderboardSheet()">Haftalık sıralama</button></div>
             ${O2.challengeCards()}
 
@@ -296,7 +298,7 @@
         const list = O2.sessions().filter(s => s.dayKey === k);
         if (list.length === 1) return O2.sessionSheet(list[0].id);
         O2.sheet(O2.prettyDate(k), `<div class="o2-list">${list.map(s => `
-            <div class="o2-row is-tap" onclick="O2.sessionSheet('${esc(s.id)}')"><div class="o2-row-main"><h5>${esc(s.title)}</h5><p>${O2.fmtClock(s.durationSec)}${s.type === 'cardio' ? ` · ${O2.fmtNum(s.distanceKm, 2)} km` : ` · ${O2.fmtNum(s.volume)} kg`}</p></div>${I('chev', 'chev')}</div>`).join('') || '<div class="o2-empty">Bu gün eski sistemde kayıtlı bir antrenman var.</div>'}</div>`);
+            <div class="o2-row is-tap" onclick="O2.sessionSheet('${esc(s.id)}')"><div class="o2-row-main"><h5>${esc(s.title)}</h5><p>${O2.fmtClock(s.durationSec)}${s.type === 'cardio' ? (s.distanceKm ? ` · ${O2.fmtNum(s.distanceKm, 2)} km` : ` · ${O2.fmtNum(s.kcal)} kcal`) : ` · ${O2.fmtNum(s.volume)} kg`}</p></div>${I('chev', 'chev')}</div>`).join('') || '<div class="o2-empty">Bu gün eski sistemde kayıtlı bir antrenman var.</div>'}</div>`);
     };
 
     O2.exportCSV = async () => {

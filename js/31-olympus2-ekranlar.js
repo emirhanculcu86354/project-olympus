@@ -55,8 +55,11 @@
         swords: '<path d="m14.5 17.5 6-6V5h-6.5l-6 6M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5 3.5 12.5V19H10l6-6"/>',
         bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
         ruler: '<path d="M3 17 17 3l4 4L7 21Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
-        mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'
+        mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+        snow: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/>'
     };
+    // Vurgu rengi (tuval ve grafikler için): normalde altın, mevsim temasında mevsimin rengi
+    O2.accent = (alpha = 1) => `rgba(${getComputedStyle(document.getElementById('oly2-screen')).getPropertyValue('--o2-gold-rgb').trim() || '230, 195, 116'}, ${alpha})`;
     O2.icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[name] || ''}</svg>`;
     const I = O2.icon;
 
@@ -289,6 +292,7 @@
             ${O2.academyTestsCard ? O2.academyTestsCard() : ''}
             ${O2.alertsHTML ? O2.alertsHTML(3) : ''}
             ${O2.reviewCard ? O2.reviewCard() : ''}
+            ${O2.weatherCard ? O2.weatherCard(true) : ''}
 
             <div class="o2-section-head"><h3>Bugünün seansı</h3><button class="o2-link" onclick="O2.go('train')">Programı gör</button></div>
             ${O2.missedCard ? O2.missedCard() : ''}
@@ -309,7 +313,7 @@
             <div class="o2-section-head"><h3>Hızlı kayıt</h3><button class="o2-link" onclick="O2.moreLogsSheet()">Tümü</button></div>
             <div class="o2-quick">
                 <button onclick="O2.quickWater()"><i style="background:rgba(90,200,250,.12);color:var(--o2-blue)">${I('drop')}</i>+250 ml</button>
-                <button onclick="O2.logSheet('weight')"><i style="background:rgba(230,195,116,.12);color:var(--o2-gold)">${I('scale')}</i>Kilo</button>
+                <button onclick="O2.logSheet('weight')"><i style="background:rgba(var(--o2-gold-rgb),.12);color:var(--o2-gold)">${I('scale')}</i>Kilo</button>
                 <button onclick="O2.logSheet('sleep')"><i style="background:rgba(167,139,250,.12);color:var(--o2-violet)">${I('moon')}</i>Uyku</button>
                 <button onclick="O2.openCardio()"><i style="background:rgba(255,122,69,.12);color:var(--o2-orange)">${I('run')}</i>Kardiyo</button>
             </div>
@@ -524,7 +528,7 @@
         O2.sessions().forEach(s => items.push({
             t: s.endedAt, title: s.title, id: s.id, prs: (s.prs || []).length, route: s.route,
             sub: s.type === 'cardio'
-                ? `${O2.fmtNum(s.distanceKm, 2)} km · ${O2.fmtClock(s.durationSec)}${s.kind === 'ride' ? '' : ` · ${O2.fmtPace(s.paceSec)}/km`}`
+                ? !s.distanceKm ? `${O2.fmtClock(s.durationSec)} · ${O2.fmtNum(s.kcal)} kcal` : `${O2.fmtNum(s.distanceKm, 2)} km · ${O2.fmtClock(s.durationSec)}${s.kind === 'ride' ? '' : ` · ${O2.fmtPace(s.paceSec)}/km`}`
                 : `${O2.fmtClock(s.durationSec)} · ${O2.fmtNum(s.volume)} kg · ${s.setCount} set`
         }));
         (LS.get('olympus_past_workouts', []) || []).forEach(w => {
@@ -685,7 +689,7 @@
         const fatigueFill = (m) => {
             const f = 1 - rec[m];
             if (f <= .05) return 'rgba(61,220,151,.28)';
-            if (f < .4) return `rgba(230,195,116,${.35 + f})`;
+            if (f < .4) return O2.accent(.35 + f);
             return `rgba(255,122,69,${.4 + f * .6})`;
         };
         const bests = Object.entries(O2.bests()).sort((a, b) => b[1].e1rm - a[1].e1rm).slice(0, 6);
@@ -799,7 +803,7 @@
     function drawProgressCharts() {
         if (typeof Chart === 'undefined') return;
         if (O2.drawRecoveryChart) O2.drawRecoveryChart();
-        const gold = '#e6c374';
+        const gold = O2.accent();
         const grid = 'rgba(255,255,255,.05)';
         const tick = '#63636e';
         const base = {
@@ -816,7 +820,7 @@
             const weights = (LS.get('olympus_history', []) || []).map(h => ({ d: O2.parseDate(h.date), w: parseFloat(h.weight) })).filter(x => x.d && x.w).slice(-24);
             const ctx = wc.getContext('2d');
             const g = ctx.createLinearGradient(0, 0, 0, 190);
-            g.addColorStop(0, 'rgba(230,195,116,.35)'); g.addColorStop(1, 'rgba(230,195,116,0)');
+            g.addColorStop(0, O2.accent(.35)); g.addColorStop(1, O2.accent(0));
             O2.ui.charts.push(new Chart(ctx, {
                 type: 'line',
                 data: { labels: weights.map(x => x.d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })), datasets: [{ data: weights.map(x => x.w), borderColor: gold, backgroundColor: g, fill: true, tension: .38, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, pointBackgroundColor: gold }] },
@@ -830,7 +834,8 @@
             for (let i = 7; i >= 0; i--) weeks.push(O2.weekStats(i));
             const ctx = vc.getContext('2d');
             const g = ctx.createLinearGradient(0, 0, 0, 170);
-            g.addColorStop(0, '#f6dea0'); g.addColorStop(1, '#b9842c');
+            const [top, bottom] = O2.chartGradient();
+            g.addColorStop(0, top); g.addColorStop(1, bottom);
             O2.ui.charts.push(new Chart(ctx, {
                 type: 'bar',
                 data: { labels: weeks.map(w => w.start.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })), datasets: [{ data: weeks.map(w => Math.round(w.volume)), backgroundColor: weeks.map((w, i) => i === 7 ? g : 'rgba(255,255,255,.1)'), borderRadius: 8, borderSkipped: false, maxBarThickness: 26 }] },
@@ -1019,6 +1024,8 @@
                 <div class="o2-row is-tap" onclick="O2.goalSheet()"><div class="o2-row-idx">${I('scale')}</div><div class="o2-row-main"><h5>Hedef kilo</h5><p>${s.goalWeight ? `${O2.fmtNum(s.goalWeight, 1)} kg` : 'Belirlenmedi'}</p></div>${I('chev', 'chev')}</div>
             </div>
             <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:18px" onclick="O2.saveSettingsSheet()">Kaydet</button>
+
+            ${O2.seasonSettingsHTML()}
 
             <div class="o2-toggle-row" onclick="O2.toggleDilala()">
                 <div><h5>🌸 Dilala modu</h5><p>Özel program, diyet ve görevler. Açarken şifre sorulur.</p></div>

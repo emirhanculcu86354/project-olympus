@@ -162,6 +162,10 @@
         <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:16px" onclick="O2.shareCard('${esc(s.id)}')">${I('camera')}Paylaşım kartı oluştur</button>`;
 
     function cardioHTML(s) {
+        if (!s.distanceKm) return `
+            <p class="o2-detail-when">${esc(timeRange(s))}</p>
+            <div class="o2-grid-2" style="margin-top:12px">${stat('Süre', O2.fmtClock(s.durationSec))}${stat('Kalori (tahmini)', `${O2.fmtNum(s.kcal)}<small> kcal</small>`)}</div>
+            ${footer(s)}`;
         const splits = s.splits || [];
         const best = splits.length ? Math.min(...splits) : null;
         const prev = prevOf(s, x => x.type === 'cardio' && x.kind === s.kind && x.paceSec);
