@@ -1,0 +1,508 @@
+{
+ "updated": "2026-12-25",
+ "programs": [
+  {
+   "id": "tsk-astsubay",
+   "branch": "tsk",
+   "track": "astsubay",
+   "name": "MSB Muvazzaf Astsubay",
+   "site": "https://personeltemin.msb.gov.tr",
+   "cycles": [
+    {
+     "name": "2024 alımı",
+     "base": 2025,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2024-11-26",
+       "end": "2024-12-15",
+       "src": "https://memur365.com/kamu-personel-alimi/msb-astsubay-alimi-basvurusu-basladi-2024-2188h"
+      },
+      {
+       "k": "interview",
+       "start": "2025-05-05",
+       "end": "2025-05-17",
+       "note": "MEBS Okulu, Mamak / Ankara",
+       "src": "https://kariyerbankasi.net/msb-astsubay-mulakat-yer-ve-tarihleri-aciklandi/"
+      }
+     ]
+    },
+    {
+     "name": "2025 alımı",
+     "base": 2026,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2025-10-27",
+       "end": "2025-11-09",
+       "src": "https://www.isinolsa.com/msb-tsk-2025-yili-3645-astsubay-alimi-ilani/"
+      },
+      {
+       "k": "pre",
+       "start": "2025-12-12",
+       "end": "2025-12-21",
+       "official": true,
+       "note": "Ön incelemeyi geçenler sınav ücretini yatırdı",
+       "src": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=e30bd46f-d1d1-4f7c-802c-b02705b30ff8"
+      },
+      {
+       "k": "fitness",
+       "start": "2026-01-19",
+       "end": "2026-02-13",
+       "official": true,
+       "note": "Seçim aşaması faaliyetleri",
+       "src": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=3f291399-c5f4-4cca-bb9f-2b8b4dfe250d"
+      },
+      {
+       "k": "interview",
+       "start": "2026-05-04",
+       "end": "2026-05-14",
+       "note": "MEBS, Mamak / Ankara",
+       "src": "https://www.ilerigazetesi.com.tr/msb-astsubay-aliminda-mulakat-takvimi-aciklandi"
+      }
+     ]
+    },
+    {
+     "name": "2026 alımı",
+     "base": 2027,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-11-02",
+       "end": "2026-11-23",
+       "note": "3.906 kişilik kontenjan",
+       "src": "https://www.tv5.com.tr/msb-personel-temin-duyurusu-muvazzaf-astsubay-basvurulari-2-kasimda-basliyor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsk-msu",
+   "branch": "tsk",
+   "track": "msu",
+   "name": "MSÜ · Harp Okulu ve Astsubay MYO",
+   "site": "https://personeltemin.msb.gov.tr",
+   "cycles": [
+    {
+     "name": "2025-MSÜ",
+     "base": 2025,
+     "events": [
+      {
+       "k": "interview",
+       "start": "2025-07-01",
+       "end": "2025-07-29",
+       "note": "İkinci seçim aşamaları · Astsubay MYO 21-28 Temmuz",
+       "src": "https://www.aa.com.tr/tr/egitim/msu-askeri-ogrenci-temini-basvuru-sonuclari-yayimlandi/3610947"
+      }
+     ]
+    },
+    {
+     "name": "2026-MSÜ",
+     "base": 2026,
+     "events": [
+      {
+       "k": "interview",
+       "start": "2026-07-14",
+       "end": "2026-08-06",
+       "note": "İkinci seçim aşamaları · Astsubay MYO 31 Temmuz-6 Ağustos",
+       "src": "https://www.dunya.com/gundem/msu-mulakatlari-ne-zaman-ikinci-secim-asamasi-hangi-tarihte-basliyor-haberi-830136"
+      }
+     ]
+    },
+    {
+     "name": "2027-MSÜ",
+     "base": 2027,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2027-01-13",
+       "end": "2027-02-10",
+       "note": "Geç başvuru günü 16 Şubat 2027",
+       "src": "https://www.birgun.net/haber/2027-msu-ne-zaman-msu-sinavi-basvuru-ve-sinav-tarihleri-aciklandi-746931"
+      },
+      {
+       "k": "written",
+       "start": "2027-03-20",
+       "src": "https://www.birgun.net/haber/2027-msu-ne-zaman-msu-sinavi-basvuru-ve-sinav-tarihleri-aciklandi-746931"
+      },
+      {
+       "k": "pre",
+       "start": "2027-04-15",
+       "note": "ÖSYM sınav sonucu",
+       "src": "https://mezunkampusu.com.tr/haberler/msu-basvuru-takvimi-2027"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tsk-subay",
+   "branch": "tsk",
+   "track": "subay",
+   "name": "MSB Muvazzaf Subay",
+   "site": "https://personeltemin.msb.gov.tr",
+   "cycles": [
+    {
+     "name": "2025 alımı",
+     "base": 2026,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2025-10-14",
+       "end": "2025-10-26",
+       "src": "https://www.ensonhaber.com/msb-muvazzaf-subay-alimi-2025-basvuru-tarihleri-ve-ucreti-h1479263"
+      },
+      {
+       "k": "result",
+       "start": "2026-05-04",
+       "end": "2026-05-07",
+       "note": "Asıl aday kayıtları",
+       "src": "https://www.turkhavadis.com/2026-msb-subay-aday-sonuclari-aciklandi-kayit-tarihleri-belli-oldu"
+      }
+     ]
+    },
+    {
+     "name": "2026 alımı",
+     "base": 2027,
+     "events": [
+      {
+       "k": "apply",
+       "end": "2026-11-02",
+       "note": "Son başvuru günü",
+       "src": "https://gundemenot.com.tr/msb-muvazzaf-subay-basvurulari-2-kasima-kadar-surecek-10258559"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jan-asem",
+   "branch": "jandarma",
+   "track": "asem",
+   "name": "Jandarma Muvazzaf Astsubay",
+   "site": "https://www.jandarma.gov.tr",
+   "cycles": [
+    {
+     "name": "2025 alımı",
+     "base": 2025,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2024-12-30",
+       "end": "2025-01-15",
+       "official": true,
+       "src": "https://www.jandarma.gov.tr/kurumlar/jandarma.gov.tr/Duyurular/ARALIK/2025_Yili_JGnKligi_Muvazzaf_Sozlesmeli_Astsubay_Temini_Basvuru_Kilavuzu.pdf"
+      },
+      {
+       "k": "pre",
+       "start": "2025-02-24",
+       "src": "https://memur365.com/egitim/jandarma-subay-astsubay-alimi-basvuru-sonuclari-aciklandi-2025-5734h"
+      },
+      {
+       "k": "interview",
+       "start": "2025-05-13",
+       "end": "2025-07-02",
+       "approx": true,
+       "note": "Parkur ve mülakat, sınav çağrısı ile sonuç ilanı arasında yapıldı",
+       "src": "https://memur365.com/is-ilanlari/jandarma-subay-astsubay-alimi-sinava-cagri-duyurusu-yayinlandi-9416h"
+      },
+      {
+       "k": "result",
+       "start": "2025-07-02",
+       "src": "https://memur365.com/egitim/jandarma-astsubay-alimi-sonuclari-aciklandi-asem-basvuru-2025-11745h"
+      }
+     ]
+    },
+    {
+     "name": "2026 alımı",
+     "base": 2026,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-01-26",
+       "end": "2026-02-09",
+       "official": true,
+       "note": "3.395 kişilik kontenjan",
+       "src": "https://www.jandarma.gov.tr/2026-yili-muvazzafsozlesmeli-subayastsubay-temini"
+      },
+      {
+       "k": "pre",
+       "start": "2026-03-04",
+       "end": "2026-03-10",
+       "note": "Sınav ücreti yatırma",
+       "src": "https://kamupersonelialimi.com/sinavlar/3-395-jandarma-astsubay-alimi-en-dusuk-kpss-puanlari-sinav-asamalari-11475h"
+      },
+      {
+       "k": "result",
+       "start": "2026-07-01",
+       "end": "2026-07-31",
+       "official": true,
+       "approx": true,
+       "note": "Kılavuzdaki muhtemel geçici kayıt ayı",
+       "src": "https://www.jsga.edu.tr/kurumlar/jsga.edu.tr/Duyurular/2026/Ocak/subal-astsubay/2026-Yili-JGnKligi-Muvazzaf-Astsubay-Temini-Basvuru-Kilavuzu.pdf"
+      }
+     ]
+    },
+    {
+     "name": "2027 alımı",
+     "base": 2027,
+     "events": []
+    }
+   ],
+   "weights": "KPSS %40 · parkur %20 · VKİ %10 · mülakat %30. Parkur ve mülakatta en az 60 puan gerekir."
+  },
+  {
+   "id": "jan-jamyo",
+   "branch": "jandarma",
+   "track": "jamyo",
+   "name": "JAMYO · Astsubay MYO",
+   "site": "https://www.jsga.edu.tr",
+   "cycles": [
+    {
+     "name": "2025 alımı",
+     "base": 2025,
+     "events": [
+      {
+       "k": "apply",
+       "end": "2025-07-27",
+       "note": "Son başvuru günü",
+       "src": "https://www.isinolsa.com/jandarma-jamyo-ve-jsga-subay-astsubay-alimi/"
+      }
+     ]
+    },
+    {
+     "name": "2026 alımı",
+     "base": 2026,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-07-03",
+       "end": "2026-07-26",
+       "official": true,
+       "note": "323 kişilik kontenjan",
+       "src": "https://www.jsga.edu.tr/kurumlar/jsga.edu.tr/Duyurular/2026/temmuz/subay-temin/2_-2026-Yili-Jandarma-Astsubay-Meslek-Yuksekokulu-Ogrenci-Basvuru-Kilavuzu.pdf"
+      },
+      {
+       "k": "interview",
+       "start": "2026-08-01",
+       "end": "2026-08-31",
+       "official": true,
+       "approx": true,
+       "note": "Parkur ve mülakat için planlanan ay",
+       "src": "https://www.jsga.edu.tr/kurumlar/jsga.edu.tr/Duyurular/2026/temmuz/subay-temin/2_-2026-Yili-Jandarma-Astsubay-Meslek-Yuksekokulu-Ogrenci-Basvuru-Kilavuzu.pdf"
+      }
+     ]
+    },
+    {
+     "name": "2027 alımı",
+     "base": 2027,
+     "events": []
+    }
+   ],
+   "weights": "TYT %45 · OBP %5 · parkur %15 · mülakat %35."
+  },
+  {
+   "id": "jan-uzman",
+   "branch": "jandarma",
+   "track": "juzman",
+   "name": "Jandarma Uzman Erbaş",
+   "site": "https://www.jandarma.gov.tr",
+   "cycles": [
+    {
+     "name": "2027 alımı",
+     "base": 2027,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-11-23",
+       "end": "2026-12-07",
+       "official": true,
+       "note": "9.000 kişilik kontenjan",
+       "src": "https://www.jsga.edu.tr/kurumlar/jsga.edu.tr/Duyurular/2026/kasim/uzman-erbas/2027-UZMAN-ERBAS-BASVURU-KILAVUZU.pdf"
+      }
+     ]
+    }
+   ],
+   "weights": "Uygulama sınavı olmayan branşlarda: KPSS %50 · fiziki yeterlilik 35 puan · mülakat 15 puan."
+  },
+  {
+   "id": "jan-subay",
+   "branch": "jandarma",
+   "track": "jsga",
+   "name": "Jandarma Muvazzaf Subay",
+   "site": "https://www.jandarma.gov.tr",
+   "cycles": [
+    {
+     "name": "2027 alımı",
+     "base": 2027,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-10-12",
+       "end": "2026-10-26",
+       "official": true,
+       "note": "135 kişilik kontenjan",
+       "src": "https://www.jandarma.gov.tr/2027-yili-muvazzaf-subay-temini"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pol-pomem",
+   "branch": "polis",
+   "track": "pomem",
+   "name": "POMEM",
+   "site": "https://www.pa.edu.tr",
+   "cycles": [
+    {
+     "name": "32. dönem",
+     "base": 2025,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2024-11-21",
+       "end": "2024-12-09",
+       "official": true,
+       "src": "https://www.pa.edu.tr/duyuru/32-donem-pomem-giris-sinavi-aday-belirleme-on-basvuru-duyurusu"
+      },
+      {
+       "k": "fitness",
+       "start": "2025-01-20",
+       "approx": true,
+       "note": "Sağlık ve parkur tarihleri bu gün ilan edildi",
+       "src": "https://www.ntv.com.tr/amp/turkiye/galeri-32-donem-pomem-sonuc-tarihi-polis-akademisi-pomem-mulakatlari-ne-zaman,B8PkF0JJR0S3eQlBGkWMOg"
+      },
+      {
+       "k": "interview",
+       "start": "2025-06-10",
+       "approx": true,
+       "note": "Mülakat yerleri bu gün ilan edildi",
+       "src": "https://malatyasonsoz.com.tr/haber/25208388/32nci-donem-pomem-mulakat-sonuclari-ve-sinav-takvimi-aciklandi"
+      },
+      {
+       "k": "result",
+       "start": "2025-07-14",
+       "src": "https://www.isinolsa.com/33-donem-pomem-sonuclari-aciklandi-mi-asil-ve-yedek-liste-bekleniyor/"
+      }
+     ]
+    },
+    {
+     "name": "33. dönem",
+     "base": 2026,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2025-12-31",
+       "end": "2026-01-20",
+       "note": "10.000 kişilik kontenjan",
+       "src": "https://www.haberturk.com/2026-pomem-basvurusu-nasil-yapilir-10-bin-polis-alimi-icin-kontenjan-dagilimi-nasil-basvuru-sartlar-neler-son-basvuru-tarihi-ne-3853291"
+      },
+      {
+       "k": "pre",
+       "start": "2026-01-22",
+       "official": true,
+       "src": "https://x.com/paedutr/status/2014368502975471814"
+      },
+      {
+       "k": "fitness",
+       "start": "2026-03-25",
+       "approx": true,
+       "note": "Parkur yer ve tarihleri bu gün ilan edildi",
+       "src": "https://www.takvim.com.tr/memur/2026/03/25/33-donem-pomem-sinav-yerleri-aciklandi-10-bin-polis-alimi-yapilacak"
+      },
+      {
+       "k": "interview",
+       "end": "2026-06-21",
+       "note": "Mülakatların son günü",
+       "src": "https://www.isinolsa.com/33-donem-pomem-mulakatlari-deva-ediyor-polis-alimi-sonuclari-ne-zaman/"
+      },
+      {
+       "k": "result",
+       "start": "2026-06-23",
+       "src": "https://www.hurriyet.com.tr/yerel-haberler/ankara/33-donem-pomem-giris-sinavi-sonuclari-acikland-43216111"
+      }
+     ]
+    },
+    {
+     "name": "34. dönem",
+     "base": 2027,
+     "events": []
+    }
+   ],
+   "weights": "KPSS %25 · parkur %25 · mülakat %50. Parkurdan en az 60, mülakattan en az 70 puan gerekir."
+  },
+  {
+   "id": "pol-pmyo",
+   "branch": "polis",
+   "track": "pmyo",
+   "name": "PMYO",
+   "site": "https://www.pa.edu.tr",
+   "cycles": [
+    {
+     "name": "25. dönem",
+     "base": 2026,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-08-07",
+       "end": "2026-08-13",
+       "note": "3.250 kişilik kontenjan",
+       "src": "https://www.cnbce.com/haberler/pmyo-3-bin-250-polis-ogrencisi-alacak-2026-pmyo-basvuru-sartlari-ve-tarihleri-belli-oldu-h34553"
+      },
+      {
+       "k": "fitness",
+       "start": "2026-08-25",
+       "approx": true,
+       "note": "Parkur yer ve tarihleri bu günlerde ilan edildi",
+       "src": "https://www.ahaber.com.tr/memurlar/2026/08/25/pmyo-parkur-sinavi-ne-zaman-tarihler-belli-oldu"
+      },
+      {
+       "k": "interview",
+       "start": "2026-09-03",
+       "end": "2026-09-20",
+       "approx": true,
+       "note": "Aday sistemindeki mülakat işlem aralığı",
+       "src": "https://www.milligazete.com.tr/donem-pmyo-sonuclari-ne-zaman-mulakat-bitti-mi-sonuc-ekrani-nerede-nasil-bakilir"
+      },
+      {
+       "k": "result",
+       "start": "2026-09-22",
+       "src": "https://www.haberturk.com/bilgi/foto/pmyo-sonuclari-sorgulama-ekrani-2026-25-donem-pmyo-giris-sinavi-sonuclari-aciklandi-pmyo-mulakat-sinavi-sonuclari-nereden-ogrenilir-3914254"
+      }
+     ]
+    },
+    {
+     "name": "26. dönem",
+     "base": 2027,
+     "events": []
+    }
+   ],
+   "weights": "KPSS %25 · parkur %25 · mülakat %50. Parkurdan en az 60, mülakattan en az 70 puan gerekir."
+  },
+  {
+   "id": "pol-paem",
+   "branch": "polis",
+   "track": "paem",
+   "name": "PAEM · Komiser Yardımcısı",
+   "site": "https://www.pa.edu.tr",
+   "cycles": [
+    {
+     "name": "8. dönem",
+     "base": 2027,
+     "events": [
+      {
+       "k": "apply",
+       "start": "2026-12-23",
+       "end": "2026-12-28",
+       "note": "75 kişilik kontenjan · son gün saat 17.00",
+       "src": "https://www.sozcu.com.tr/egm-75-komiser-yardimcisi-alimi-basvurulari-ne-zaman-sartlari-neler-paem-8-donem-basvuru-ekrani-p392388"
+      }
+     ]
+    }
+   ],
+   "weights": "KPSS %25 · parkur %25 · mülakat %50. Parkurdan en az 60, mülakattan en az 70 puan gerekir."
+  }
+ ]
+}

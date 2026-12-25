@@ -17,6 +17,7 @@
             name: 'TSK', full: 'Türk Silahlı Kuvvetleri', color: '#9cc46b', classic: 'jandarma',
             site: 'https://personeltemin.msb.gov.tr', siteLabel: 'MSB Personel Temin',
             tracks: [
+                { id: 'astsubay', name: 'Muvazzaf Astsubay', sub: 'Ön lisans / lisans', test: 'fyt' },
                 { id: 'msu', name: 'MSÜ', sub: 'Harp okulu · Astsubay MYO', test: 'fyt' },
                 { id: 'uzman', name: 'Uzman Erbaş', sub: 'MSB dönem alımı', test: 'fyt' },
                 { id: 'sozlesmeli', name: 'Sözleşmeli Er', sub: 'MSB dönem alımı', test: 'fyt' },
@@ -27,6 +28,7 @@
             name: 'Jandarma', full: 'Jandarma Genel Komutanlığı', color: '#4fc3a1', classic: 'jandarma',
             site: 'https://www.jsga.edu.tr', siteLabel: 'JSGA duyuruları',
             tracks: [
+                { id: 'asem', name: 'Muvazzaf Astsubay', sub: 'ASEM · ön lisans / lisans', test: 'parkur' },
                 { id: 'jamyo', name: 'JAMYO', sub: 'Astsubay', test: 'parkur' },
                 { id: 'jsga', name: 'JSGA', sub: 'Subay / lisans', test: 'parkur' },
                 { id: 'juzman', name: 'Uzman Erbaş', sub: 'Jandarma', test: 'parkur' }
@@ -53,6 +55,10 @@
     const RUN400_M = Array.from({ length: 19 }, (_, i) => [70 + i, 100 - i * 5])     // 1:10 → 100 … 1:28 → 10
         .concat([[89, 5], [90, 0]]);
 
+    // Jandarma 2026 kılavuzları (ASEM Tablo-4, 22-29 yaş · JAMYO Tablo-2): her saniye 2,5 puan, 60 puanın altı 0 sayılır
+    const PARKUR_SOURCE = 'Jandarma 2026 Astsubay Temini Kılavuzu · Tablo-4 (22-29 yaş)';
+    const parkurTable = (full) => Array.from({ length: 17 }, (_, i) => [full + i, 100 - i * 2.5]).concat([[full + 17, 0]]);
+
     // better: 'low' süre (sn) · 'high' tekrar. pass = baraj, target = tam puan.
     // table: resmi puan tablosu (varsa normlar yerine o kullanılır), passPts: testten geçmek için gereken puan
     const EVENTS = {
@@ -63,7 +69,7 @@
         ],
         // Jandarma ve Polis alımlarında fiziki yeterlilik tek bir süreli parkurdur (şınav/mekik/koşu yok)
         parkur: [
-            { id: 'parkur', name: 'Fiziki yeterlilik parkuru', short: 'Parkur', note: '7 istasyon · ~70 m · tek deneme', unit: 'sn', better: 'low', pass: { m: 48, f: 53 }, target: { m: 40, f: 45 }, zero: { m: 50, f: 55 } }
+            { id: 'parkur', name: 'Fiziki yeterlilik parkuru', short: 'Parkur', note: '7 istasyon · ~70 m · tek deneme', unit: 'sn', better: 'low', pass: { m: 48, f: 53 }, target: { m: 40, f: 45 }, zero: { m: 50, f: 55 }, passPts: 60, branchTable: { jandarma: { m: parkurTable(40), f: parkurTable(45) } }, wholeSec: true }
         ]
     };
 
@@ -217,7 +223,7 @@
     const fmtSec = (s) => s >= 60 ? `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0').replace(/\.0$/, '')}` : `${(+s).toFixed(1)} sn`;
     const fmtVal = (ev, v) => v === undefined || v === null ? '—' : ev.unit === 'sn' ? fmtSec(v) : `${v}`;
 
-    const officialTable = (st, ev) => (ev.table && ev.table[st.gender]) || null;
+    const officialTable = (st, ev) => (ev.table && ev.table[st.gender]) || (ev.branchTable && ev.branchTable[st.branch] && ev.branchTable[st.branch][st.gender]) || null;
     const norm = (st, ev) => {
         const table = officialTable(st, ev);
         if (table) {
@@ -234,8 +240,8 @@
     function score(ev, v, n) {
         if (v === null || v === undefined) return null;
         if (n.table) {
-            // Koşuda salise bir sonraki saniyeye yuvarlanır (1:10.4 → 1:11 satırı)
-            if (ev.better === 'low') { const s = Math.ceil(v - 1e-6); const r = n.table.find(x => s <= x[0]); return r ? r[1] : 0; }
+            // TSK koşusunda salise bir sonraki saniyeye yuvarlanır (1:10.4 → 1:11 satırı); Jandarma parkurunda salise dikkate alınmaz
+            if (ev.better === 'low') { const s = ev.wholeSec ? Math.floor(v + 1e-6) : Math.ceil(v - 1e-6); const r = n.table.find(x => s <= x[0]); return r ? r[1] : 0; }
             const r = n.table.find(x => v >= x[0]);
             return r ? r[1] : 0;
         }
@@ -300,8 +306,9 @@
     }
 
     // Boy & VKİ: ilanlarda genelde VKİ 18-27 aralığı ve asgari boy aranır (tahmini, düzenlenebilir)
-    const BODY_DEFAULT = { bmiMin: 18, bmiMax: 27, height: { m: 167, f: 160 } };
-    const bodyNorm = (st) => ({ ...BODY_DEFAULT, ...(st.body || {}), height: { ...BODY_DEFAULT.height, ...((st.body || {}).height || {}) } });
+    const BODY_DEFAULT = { bmiMin: 18, bmiMax: 27, height: { m: 167, f: 162 } };
+    const BODY_JANDARMA = { ...BODY_DEFAULT, bmiMin: 17, bmiMax: 27.4 }; // 2026 kılavuzu: 17 ≤ VKİ < 27,5
+    const bodyNorm = (st) => { const d = st.branch === 'jandarma' ? BODY_JANDARMA : BODY_DEFAULT; return { ...d, ...(st.body || {}), height: { ...d.height, ...((st.body || {}).height || {}) } }; };
     function bodyCheck(st) {
         const p = LS.get('olympus_profile', {}) || {};
         const h = parseFloat(p.height), w = parseFloat(p.w);
@@ -374,6 +381,9 @@
                     <strong>${d.left === null ? '—' : d.left < 0 ? 'Geçti' : d.left === 0 ? 'Bugün' : d.left}</strong>
                     <span>${d.left !== null && d.left > 0 ? 'gün kaldı' : st.dates[d.k] ? esc(O2.prettyDate(st.dates[d.k])) : 'Tarih ekle'}</span>
                 </button>`).join('')}</div>
+
+            ${O2.examCalendarHTML ? O2.examCalendarHTML() : ''}
+            ${O2.interviewReportCard ? O2.interviewReportCard() : ''}
 
             <div class="o2-section-head"><h3>Fiziki yeterlilik</h3><button class="o2-link" onclick="O2.acadNormsSheet()">${officialTable(st, evs[0]) ? 'Puan tablosu' : 'Normlar'}</button></div>
             <div class="o2-card" style="padding:6px 18px 16px">
@@ -773,8 +783,9 @@
                     const label = ev.better === 'low' ? fmtSec(r[0]) :(t[i - 1] && t[i - 1][0] - r[0] > 1 ? `${r[0]}-${t[i - 1][0] - 1}` : r[0]);
                     return `<div class="${r[1] === ev.passPts ? 'pass' : ''} ${my === r[1] ? 'on' : ''}"><span>${label}</span><span>${r[1]}</span></div>`;
                 }).join('')}</div>`; };
-            O2.sheet('FYT puan tablosu', `
-            <p style="margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--o2-text-3)">${FYT_SOURCE} (erkek). Sarı satır baraj (10 puan), altın çerçeve senin son sonucun. Koşuda salise bir üst saniyeye sayılır.</p>
+            const parkur = trackOf(st).test === 'parkur';
+            O2.sheet(parkur ? 'Parkur puan tablosu' : 'FYT puan tablosu', `
+            <p style="margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--o2-text-3)">${parkur ? PARKUR_SOURCE : FYT_SOURCE} (${st.gender === 'm' ? 'erkek' : 'kadın'}). Sarı satır baraj (${evs[0].passPts} puan), altın çerçeve senin son sonucun. ${parkur ? 'Salise dikkate alınmaz. 30 yaş ve üstünde süreler 1-5 sn daha esnektir.' : 'Koşuda salise bir üst saniyeye sayılır.'}</p>
             <div class="o2-acad-tables">${evs.map(col).join('')}</div>`);
             return;
         }
@@ -1165,6 +1176,9 @@
         O2.go('train');
         O2.toast('Akademi programı aktif', 'shield');
     };
+
+    // Takvim (js/51) ve mülakat raporu (js/52) için ortak erişim
+    O2.acad = { state, update, branchOf, trackOf, eventsOf, norm, score, passPts, myTests, latest, best, fmtVal, prep, bodyCheck, docList, daysLeft };
 
     // Bugün ekranı ve e-posta hatırlatıcısı için kısa özet
     O2.academySummary = () => {
