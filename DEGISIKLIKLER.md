@@ -3,7 +3,7 @@
 - `ios/App/App/OlympusNative.swift` + `js/58-ios-ozellikler.js`: titreşim, ekran kapalıyken koşu, Face ID kilidi, canlı antrenman sayacı ve dinlenme bildirimi.
 - `ios/App/OlympusWidget/`: "Bugün" widget'ı ve Dinamik Ada. Ücretsiz hesapta ortak depo olmadığından widget bilgilerini kendi ayarından alır.
 - Kestirmeler ve Siri: su ekle, antrenmanı başlat, sağlık verisi gönder.
-- Bulut denemesinde Dinamik Ada görüldü. Arka plan konumu henüz doğrulanmadı.
+- Bulut denemesinde Dinamik Ada görüldü. Konum: sanal iPhone yalnızca ilk noktayı iletiyor (düz CLLocationManager dahil dört ayarda aynı); hareketli ve arka planda takip gerçek telefonda denenmeli.
 
 # Saat uygulaması — 2026-12-26
 
