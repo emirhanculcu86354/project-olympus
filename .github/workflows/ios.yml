@@ -89,12 +89,13 @@ jobs:
           bekle() { for i in $(seq 1 "$2"); do grep -q "$1" shots/konsol.txt && return; sleep 1; done; echo "beklenen yazı gelmedi: $1"; }
           bekle "DENEME takip" 120
           # Kuzeye saniyede yaklaşık 5 m
-          (for i in $(seq 1 150); do xcrun simctl location "$UDID" set "$(python3 -c "print(f'{39.92+$i*0.000045:.6f},32.85')")"; sleep 1; done) &
-          bekle "DENEME konum on plan" 60; shot 1
+          (for i in $(seq 1 150); do xcrun simctl location "$UDID" set "$(python3 -c "print(f'{39.92+$i*0.000045:.6f},32.85')")" 2>>shots/hareket.txt; echo "$i $? $(date +%T)" >> shots/hareket.txt; sleep 1; done) &
+          bekle "DENEME hazir" 60; shot 1
           # Uygulama arka planda: Dinamik Ada ve konum toplama
           xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; sleep 20; shot 2
-          xcrun simctl launch "$UDID" com.project.olympus >/dev/null; bekle "DENEME konum arka" 40; shot 3
+          xcrun simctl launch "$UDID" com.project.olympus >/dev/null; bekle "DENEME bosluk" 40; shot 3
           xcrun simctl spawn "$UDID" log show --last 4m --style compact --predicate 'process == "locationd" AND eventMessage CONTAINS "com.project.olympus"' 2>/dev/null | grep -iE "auth|background|start" | cut -c1-260 | tail -12
           xcrun simctl spawn "$UDID" launchctl list | grep -c "com.project.olympus" || echo "UYGULAMA KAPANMIŞ"
+          echo "--- hareket"; head -3 shots/hareket.txt; tail -3 shots/hareket.txt
           echo "--- konsol"; grep -E "DENEME|rror" shots/konsol.txt | cut -c1-400 | head -60
           for t in 1 2 3; do echo "GORUNTU$t-BASLA"; base64 -i "shots/$t.jpg" | fold -w 2000; echo "GORUNTU$t-BITTI"; done

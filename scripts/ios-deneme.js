@@ -14,19 +14,19 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         await wait(500);
         const S = O2.activeSession();
         log('canli', await N.showWorkout({ title: 'İtme', exercise: S.exercises[0].name, detail: 'Set 2/4', done: 1, total: 28, startedAt: S.startedAt, restUntil: Date.now() + 90000 }));
-        let n = 0; const times = [];
-        O2.nativeTrack.start(p => { n++; times.push(Math.round(p.timestamp / 1000)); }, e => log('konum hatasi', e));
-        let web = 0, webHata = null;
-        navigator.geolocation.watchPosition(() => web++, e => { webHata = e.code + ' ' + e.message; }, { enableHighAccuracy: true });
+        // Eklentiyi arayüzü atlayarak ölç: her satır, son sorgudan beri gelen ham noktalar
+        let all = [], tur = 0;
+        const al = async (ad) => { const r = await N.takePoints(); all.push(...r.points); log('konum ' + ad, { yeni: r.points.length, toplam: all.length, hata: r.error, red: r.denied, son: r.points.slice(-1)[0] || null }); };
+        await N.startTrack();
         log('takip', 'basladi');
-        await wait(20000);
-        log('konum on plan', { yerel: n, web, webHata });
+        for (; tur < 5; tur++) { await wait(5000); await al('on' + tur); }
         document.addEventListener('visibilitychange', async () => {
-            if (document.hidden) { window.__n = n; return; }
-            await wait(3000);
-            const gaps = times.slice(1).map((t, i) => t - times[i]);
-            log('konum arka plandan sonra', { once: window.__n, sonra: n, web, km: document.getElementById('o2-c-dist') ? document.getElementById('o2-c-dist').textContent : null, enUzunBosluk: Math.max(...gaps) });
+            if (document.hidden) return log('arkaya gecti', all.length);
+            await al('arkadan donus');
+            const t = all.map(p => p.t / 1000);
+            log('bosluk', { enUzun: Math.round(Math.max(0, ...t.slice(1).map((x, i) => x - t[i]))), sure: Math.round(t[t.length - 1] - t[0]) });
         });
+        log('hazir', 1);
     } catch (e) { log('HATA', String(e && e.stack || e)); }
 }, 9000));
 fs.appendFileSync(page, `\n<script>(${test})()</script>\n`);

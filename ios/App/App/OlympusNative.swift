@@ -67,11 +67,13 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     private var manager: CLLocationManager?
     private var points: [CLLocation] = []
     private var denied = false
+    private var lastError = 0
 
     @objc func startTrack(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             self.points = []
             self.denied = false
+            self.lastError = 0
             let m = self.manager ?? CLLocationManager()
             self.manager = m
             m.delegate = self
@@ -93,7 +95,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
                 ["lat": p.coordinate.latitude, "lon": p.coordinate.longitude, "acc": p.horizontalAccuracy, "t": p.timestamp.timeIntervalSince1970 * 1000]
             }
             self.points = []
-            call.resolve(["points": taken, "denied": self.denied])
+            call.resolve(["points": taken, "denied": self.denied, "error": self.lastError])
         }
     }
 
@@ -107,10 +109,13 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        lastError = 0
         points.append(contentsOf: locations.filter { $0.horizontalAccuracy >= 0 })
     }
 
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        lastError = (error as NSError).code
+    }
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
