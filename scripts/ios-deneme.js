@@ -17,12 +17,13 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         // Eklentiyi arayüzü atlayarak ölç: her satır, son sorgudan beri gelen ham noktalar
         let all = [], tur = 0;
         const al = async (ad) => { const r = await N.takePoints(); all.push(...r.points); log('konum ' + ad, { yeni: r.points.length, toplam: all.length, hata: r.error, red: r.denied, son: r.points.slice(-1)[0] || null }); };
+        await N.probe();
         await N.startTrack();
         log('takip', 'basladi');
-        for (; tur < 5; tur++) { await wait(5000); await al('on' + tur); }
+        for (; tur < 5; tur++) { await wait(5000); await al('on' + tur); log('ayarlar', await N.probe()); }
         document.addEventListener('visibilitychange', async () => {
             if (document.hidden) return log('arkaya gecti', all.length);
-            await al('arkadan donus');
+            await al('arkadan donus'); log('ayarlar', await N.probe());
             const t = all.map(p => p.t / 1000);
             log('bosluk', { enUzun: Math.round(Math.max(0, ...t.slice(1).map((x, i) => x - t[i]))), sure: Math.round(t[t.length - 1] - t[0]) });
         });

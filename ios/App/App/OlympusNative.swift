@@ -24,8 +24,33 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
         CAPPluginMethod(name: "takePoints", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "probe", returnType: CAPPluginReturnPromise)
     ]
+
+    /// Yalnız bulut denemesinde: farklı konum ayarlarının kaç nokta aldığını karşılaştırır
+    @objc func probe(_ call: CAPPluginCall) {
+        #if DEBUG
+        DispatchQueue.main.async {
+            if self.probes.isEmpty {
+                self.probes = [
+                    LocationProbe("yalin") { _ in },
+                    LocationProbe("mesafe3") { $0.distanceFilter = 3; $0.desiredAccuracy = kCLLocationAccuracyBest },
+                    LocationProbe("fitness") { $0.activityType = .fitness },
+                    LocationProbe("arkaplan") { $0.allowsBackgroundLocationUpdates = true; $0.pausesLocationUpdatesAutomatically = false }
+                ]
+            }
+            var out: JSObject = ["izin": Int(self.probes[0].manager.authorizationStatus.rawValue), "tam": self.probes[0].manager.accuracyAuthorization == .fullAccuracy]
+            for p in self.probes { out[p.name] = "\(p.count) nokta, hata \(p.error), son \(p.last)" }
+            call.resolve(out)
+        }
+        #else
+        call.resolve([:])
+        #endif
+    }
+    #if DEBUG
+    private var probes: [LocationProbe] = []
+    #endif
 
     // MARK: Titreşim
     @objc func haptic(_ call: CAPPluginCall) {
@@ -158,3 +183,28 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
         }
     }
 }
+
+#if DEBUG
+private class LocationProbe: NSObject, CLLocationManagerDelegate {
+    let name: String
+    let manager = CLLocationManager()
+    var count = 0
+    var error = 0
+    var last = "-"
+
+    init(_ name: String, _ setup: (CLLocationManager) -> Void) {
+        self.name = name
+        super.init()
+        manager.delegate = self
+        setup(manager)
+        manager.startUpdatingLocation()
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        count += locations.count
+        if let l = locations.last { last = "\(l.coordinate.latitude) dogruluk \(l.horizontalAccuracy)" }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { self.error = (error as NSError).code }
+}
+#endif

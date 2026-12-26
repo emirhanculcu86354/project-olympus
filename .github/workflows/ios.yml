@@ -85,11 +85,11 @@ jobs:
           xcrun simctl privacy "$UDID" grant location com.project.olympus
           mkdir -p shots
           shot() { xcrun simctl io "$UDID" screenshot "shots/$1.png" >/dev/null 2>&1; sips -Z 700 -s format jpeg -s formatOptions 60 "shots/$1.png" --out "shots/$1.jpg" >/dev/null; }
+          # Kuzeye saniyede yaklaşık 5 m
+          (for i in $(seq 1 400); do xcrun simctl location "$UDID" set "$(python3 -c "print(f'{39.92+$i*0.000045:.6f},32.85')")" 2>>shots/hareket.txt; echo "$i $? $(date +%T)" >> shots/hareket.txt; sleep 1; done) &
           xcrun simctl launch --console-pty "$UDID" com.project.olympus > shots/konsol.txt 2>&1 &
           bekle() { for i in $(seq 1 "$2"); do grep -q "$1" shots/konsol.txt && return; sleep 1; done; echo "beklenen yazı gelmedi: $1"; }
           bekle "DENEME takip" 120
-          # Kuzeye saniyede yaklaşık 5 m
-          (for i in $(seq 1 150); do xcrun simctl location "$UDID" set "$(python3 -c "print(f'{39.92+$i*0.000045:.6f},32.85')")" 2>>shots/hareket.txt; echo "$i $? $(date +%T)" >> shots/hareket.txt; sleep 1; done) &
           bekle "DENEME hazir" 60; shot 1
           # Uygulama arka planda: Dinamik Ada ve konum toplama
           xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; sleep 20; shot 2
