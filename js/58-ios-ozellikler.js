@@ -120,7 +120,7 @@
     O2.toggleIosLive = () => { setPref({ live: !prefs().live }); if (!prefs().live) quiet(N.endWorkout()); shown = ''; O2.iosFeaturesSheet(); };
 
     // ---------- Ekranlar ----------
-    const steps = (list) => `<div class="o2-card" style="padding:4px 16px"><div class="o2-list">${list.map(([t, d], i) => `<div class="o2-row"><div class="o2-row-idx">${i + 1}</div><div class="o2-row-main"><h5>${t}</h5><p style="white-space:normal">${d}</p></div></div>`).join('')}</div></div>`;
+    const steps = (list) => `<div class="o2-card" style="padding:4px 16px"><div class="o2-list">${list.map(([t, d], i) => `<div class="o2-row"><div class="o2-row-idx">${i + 1}</div><div class="o2-row-main"><h5 style="white-space:normal">${t}</h5><p style="white-space:normal">${d}</p></div></div>`).join('')}</div></div>`;
     O2.iosFeaturesSheet = () => {
         const p = prefs();
         O2.sheet('iPhone özellikleri', `
