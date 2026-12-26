@@ -1,0 +1,59 @@
+import AppIntents
+
+/// Kestirmeler uygulaması Sağlık verisini okuyup bu eyleme verir; böylece Olympus'un HealthKit yetkisi gerekmez.
+@available(iOS 17.0, *)
+struct SendHealthIntent: AppIntent {
+    static var title: LocalizedStringResource = "Sağlık verisi gönder"
+    static var description = IntentDescription("Bugünün adım, nabız, uyku, kalori ve kilo değerlerini Olympus'a kaydeder. Bilmediğin alanı boş bırak.")
+
+    @Parameter(title: "Adım") var steps: Double?
+    @Parameter(title: "Dinlenik nabız") var heartRate: Double?
+    @Parameter(title: "Uyku") var sleep: Double?
+    @Parameter(title: "Aktif kalori") var calories: Double?
+    @Parameter(title: "Kilo") var weight: Double?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Olympus'a sağlık verisi gönder") {
+            \.$steps
+            \.$heartRate
+            \.$sleep
+            \.$calories
+            \.$weight
+        }
+    }
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let values: [String: Double?] = ["steps": steps, "rhr": heartRate, "sleep": sleep, "kcal": calories, "weight": weight]
+        let filled = values.compactMapValues { $0 }.filter { $0.value > 0 }
+        guard !filled.isEmpty else { return .result(dialog: "Gönderilecek değer yok") }
+        Inbox.update { all in
+            let day = Inbox.today()
+            var health = all["health"] as? [String: [String: Double]] ?? [:]
+            health[day] = (health[day] ?? [:]).merging(filled) { $1 }
+            all["health"] = health
+        }
+        return .result(dialog: "Olympus'a \(filled.count) değer gönderildi")
+    }
+}
+
+@available(iOS 17.0, *)
+struct StartWorkoutIntent: AppIntent {
+    static var title: LocalizedStringResource = "Antrenmanı başlat"
+    static var description = IntentDescription("Olympus'u açıp bugünün antrenmanını başlatır.")
+    static var openAppWhenRun = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        Inbox.update { $0["start"] = true }
+        return .result()
+    }
+}
+
+@available(iOS 17.0, *)
+struct OlympusShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: AddWaterIntent(), phrases: ["\(.applicationName) su ekle"], shortTitle: "Su ekle", systemImageName: "drop.fill")
+        AppShortcut(intent: StartWorkoutIntent(), phrases: ["\(.applicationName) antrenmanı başlat"], shortTitle: "Antrenmanı başlat", systemImageName: "dumbbell.fill")
+        AppShortcut(intent: SendHealthIntent(), phrases: ["\(.applicationName) sağlık verisi gönder"], shortTitle: "Sağlık verisi gönder", systemImageName: "heart.fill")
+    }
+}

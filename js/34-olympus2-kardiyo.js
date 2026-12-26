@@ -64,7 +64,9 @@
         O2.closeSheet(true);
         C = { id: 'o2c_' + Date.now(), kind, startedAt: Date.now(), movingMs: 0, lastTick: Date.now(), paused: false, distance: 0, route: [], splits: [], lastPoint: null, accuracy: null };
         openLayer();
-        watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
+        // iPhone uygulamasında konum telefon kilitliyken de toplanır (js/58)
+        if (O2.nativeTrack) O2.nativeTrack.start(onPosition, onGeoError);
+        else watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
         O2.haptic([30, 60, 30]);
     };
 
@@ -92,7 +94,8 @@
             if (Math.floor(C.distance / 1000) > Math.floor(before / 1000)) {
                 const km = Math.floor(C.distance / 1000);
                 const prevTotal = C.splits.reduce((a, s) => a + s, 0);
-                C.splits.push(Math.round(C.movingMs / 1000 - prevTotal));
+                // Süre, ölçümün alındığı ana göre: arka planda biriken noktalar sonradan toplu işlenir
+                C.splits.push(Math.max(1, Math.round((C.movingMs + pos.timestamp - C.lastTick) / 1000 - prevTotal)));
                 O2.haptic([60, 80, 60]);
                 O2.toast(`${km}. km · ${O2.fmtPace(C.splits[C.splits.length - 1])}`, 'run');
             }
@@ -169,8 +172,9 @@
         $('o2-c-kcal').textContent = O2.fmtNum(km * bodyWeight() * KINDS[C.kind].kcalPerKgKm);
     }
 
-    O2.cardioTogglePause = () => {
+    O2.cardioTogglePause = async () => {
         if (!C) return;
+        if (O2.nativeTrack) { await O2.nativeTrack.drain(); if (!C) return; }
         C.paused = !C.paused;
         C.lastTick = Date.now();
         if (!C.paused) C.lastPoint = null; // duraklama sırasında yürünen yolu sayma
@@ -180,7 +184,8 @@
 
     O2.isCardioOpen = () => !$('o2-cardio').classList.contains('hidden');
 
-    O2.cardioFinish = () => {
+    O2.cardioFinish = async () => {
+        if (O2.nativeTrack) await O2.nativeTrack.drain();
         if (!C) return closeLayer();
         if (C.distance < 50) {
             if (!confirm('50 metreden kısa bir aktivite kaydedilmez. Kapatılsın mı?')) return;
@@ -217,6 +222,7 @@
     function closeLayer() {
         if (watchId !== null) navigator.geolocation.clearWatch(watchId);
         watchId = null;
+        if (O2.nativeTrack) O2.nativeTrack.stop();
         clearInterval(ticker);
         if (map) { map.remove(); map = null; }
         if (wakeLock) { wakeLock.release().catch(() => { }); wakeLock = null; }

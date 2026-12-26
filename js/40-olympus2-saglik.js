@@ -52,6 +52,29 @@
         }
     };
 
+    // Kestirmeler'den gelen günlük değerler (iPhone, js/58): akla yatkın olmayanlar atlanır, yazılan kayıt sayısı döner
+    O2.healthApply = (dayKey, v) => {
+        const d = O2.parseDate(dayKey);
+        if (!d || !v) return 0;
+        let n = 0;
+        const put = (key, val, lo, hi) => { if (val >= lo && val <= hi) { upsert(key, d, val); n++; } };
+        put('olympus_cardio_history', Math.round(+v.steps), 1, 100000);
+        put('olympus_active_kcal_history', Math.round(+v.kcal), 1, 8000);
+        put('olympus_bpm_history', Math.round(+v.rhr), 26, 150);
+        // Kestirmeler uykuyu saat, dakika ya da saniye olarak verebilir
+        const h = +v.sleep > 1440 ? v.sleep / 3600 : +v.sleep > 24 ? v.sleep / 60 : +v.sleep;
+        put('olympus_sleep_history', Math.round(h * 10) / 10, 1, 16);
+        if (+v.weight >= 30 && +v.weight <= 250) {
+            const kg = String(Math.round(v.weight * 10) / 10), date = d.toLocaleDateString('tr-TR'), hist = LS.get('olympus_history', []) || [];
+            const last = hist[hist.length - 1];
+            if (last && last.date === date) last.weight = kg; else hist.push({ date, weight: kg });
+            LS.set('olympus_history', hist);
+            LS.set('olympus_profile', { ...(LS.get('olympus_profile', {}) || {}), w: kg });
+            n++;
+        }
+        return n;
+    };
+
     // Apple Sağlık uykuyu evre evre ve birden çok kaynaktan (saat + telefon) verir: çakışan dilimler bir kez sayılır
     function sleepByDay(samples, byDay) {
         const spans = samples.filter(s => /^(asleep|rem|deep|light|core|sleeping)/i.test(String(s.sleepState || '')))

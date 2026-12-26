@@ -1047,6 +1047,7 @@
             <div class="o2-section-head" style="margin-top:26px"><h3>Akademi & veri</h3></div>
             <div class="o2-list">
                 <div class="o2-row is-tap" onclick="O2.openAcademyHub()"><div class="o2-row-idx">${I('shield')}</div><div class="o2-row-main"><h5>Olympus Akademi</h5><p>TSK · Jandarma · Polis sınav ve mülakat hazırlığı</p></div>${I('chev', 'chev')}</div>
+                ${O2.iosFeaturesSheet ? `<div class="o2-row is-tap" onclick="O2.iosFeaturesSheet()"><div class="o2-row-idx">${I('spark')}</div><div class="o2-row-main"><h5>iPhone özellikleri</h5><p>Face ID kilidi, canlı sayaç, widget, Siri</p></div>${I('chev', 'chev')}</div>` : ''}
                 <div class="o2-row is-tap" onclick="O2.healthSheet()"><div class="o2-row-idx">${I('heart')}</div><div class="o2-row-main"><h5>${O2.healthName ? O2.healthName() : 'Sağlık verileri'}</h5><p>${O2.healthSupported && O2.healthSupported() ? 'Adım, nabız, uyku ve kilo otomatik gelsin' : 'Telefon uygulamasında adım, nabız, uyku'}</p></div>${I('chev', 'chev')}</div>
                 <div class="o2-row is-tap" onclick="O2.backupSheet()"><div class="o2-row-idx">${I('settings')}</div><div class="o2-row-main"><h5>Veri & yedek</h5><p>${user ? 'Bulut yedeği açık · uygulamayı silsen de veriler kalır' : 'Misafir · yedek için giriş yap'}</p></div>${I('chev', 'chev')}</div>
             </div>

@@ -1,0 +1,155 @@
+import ActivityKit
+import Capacitor
+import CoreLocation
+import LocalAuthentication
+import UIKit
+
+/// Uygulamanın kendi eklentisini kaydeden köprü denetleyicisi (SceneDelegate bunu açar)
+class OlympusBridgeController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(OlympusNative())
+    }
+}
+
+/// JavaScript karşılığı: js/58-ios-ozellikler.js
+@objc(OlympusNative)
+class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
+    let identifier = "OlympusNative"
+    let jsName = "OlympusNative"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnNone),
+        CAPPluginMethod(name: "takeInbox", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "startTrack", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "takePoints", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "stopTrack", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise)
+    ]
+
+    // MARK: Titreşim
+    @objc func haptic(_ call: CAPPluginCall) {
+        let kind = call.getString("kind") ?? "light"
+        DispatchQueue.main.async {
+            switch kind {
+            case "success": UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case "heavy": UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+            case "medium": UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
+        }
+    }
+
+    // MARK: Kestirmeler, Siri, widget
+    @objc func takeInbox(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            // Arka planda alınırsa JavaScript işleyemeden askıya alınabilir; kayıt kaybolmasın
+            guard UIApplication.shared.applicationState != .background else { return call.resolve([:]) }
+            guard let data = try? JSONSerialization.data(withJSONObject: Inbox.take()),
+                  let object = try? JSONSerialization.jsonObject(with: data) as? JSObject else { return call.resolve([:]) }
+            call.resolve(object)
+        }
+    }
+
+    // MARK: Face ID
+    @objc func unlock(_ call: CAPPluginCall) {
+        let context = LAContext()
+        var error: NSError?
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+            return call.resolve(["ok": false, "available": false])
+        }
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Olympus'un kilidini aç") { ok, _ in
+            call.resolve(["ok": ok, "available": true])
+        }
+    }
+
+    // MARK: Arka planda konum
+    private var manager: CLLocationManager?
+    private var points: [CLLocation] = []
+    private var denied = false
+
+    @objc func startTrack(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.points = []
+            self.denied = false
+            let m = self.manager ?? CLLocationManager()
+            self.manager = m
+            m.delegate = self
+            m.desiredAccuracy = kCLLocationAccuracyBest
+            m.distanceFilter = 3
+            m.activityType = .fitness
+            m.pausesLocationUpdatesAutomatically = false
+            m.allowsBackgroundLocationUpdates = true
+            m.showsBackgroundLocationIndicator = true
+            if m.authorizationStatus == .notDetermined { m.requestWhenInUseAuthorization() }
+            m.startUpdatingLocation()
+            call.resolve()
+        }
+    }
+
+    @objc func takePoints(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let taken = self.points.map { p -> JSObject in
+                ["lat": p.coordinate.latitude, "lon": p.coordinate.longitude, "acc": p.horizontalAccuracy, "t": p.timestamp.timeIntervalSince1970 * 1000]
+            }
+            self.points = []
+            call.resolve(["points": taken, "denied": self.denied])
+        }
+    }
+
+    @objc func stopTrack(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.manager?.stopUpdatingLocation()
+            self.manager?.allowsBackgroundLocationUpdates = false
+            self.points = []
+            call.resolve()
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        points.append(contentsOf: locations.filter { $0.horizontalAccuracy >= 0 })
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
+    }
+
+    // MARK: Canlı antrenman
+    @objc func showWorkout(_ call: CAPPluginCall) {
+        guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else { return call.resolve(["shown": false]) }
+        let rest = call.getDouble("restUntil").map { Date(timeIntervalSince1970: $0 / 1000) }
+        let state = WorkoutAttributes.ContentState(
+            exercise: call.getString("exercise") ?? "",
+            detail: call.getString("detail") ?? "",
+            done: call.getInt("done") ?? 0,
+            total: max(1, call.getInt("total") ?? 1),
+            restUntil: rest
+        )
+        let title = call.getString("title") ?? "Antrenman"
+        let started = Date(timeIntervalSince1970: (call.getDouble("startedAt") ?? Date().timeIntervalSince1970 * 1000) / 1000)
+        // Dinlenme bitince içerik "eskimiş" sayılır; ekran o anda "Sete başla" gösterir
+        let content = ActivityContent(state: state, staleDate: rest)
+        Task {
+            if let current = Activity<WorkoutAttributes>.activities.first(where: { $0.activityState == .active || $0.activityState == .stale }) {
+                await current.update(content)
+                return call.resolve(["shown": true])
+            }
+            do {
+                _ = try Activity.request(attributes: WorkoutAttributes(title: title, startedAt: started), content: content)
+                call.resolve(["shown": true])
+            } catch {
+                call.resolve(["shown": false, "error": error.localizedDescription])
+            }
+        }
+    }
+
+    @objc func endWorkout(_ call: CAPPluginCall) {
+        guard #available(iOS 16.2, *) else { return call.resolve() }
+        Task {
+            for activity in Activity<WorkoutAttributes>.activities { await activity.end(nil, dismissalPolicy: .immediate) }
+            call.resolve()
+        }
+    }
+}

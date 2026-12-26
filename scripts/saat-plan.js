@@ -1,4 +1,4 @@
-// Saatteki antrenman planını uygulamanın kendi programlarından üretir (js/04 içindeki programData).
+// Saatteki antrenman planını (ve iPhone widget'ındaki gün adlarını) uygulamanın kendi programlarından üretir (js/04 içindeki programData).
 // Kullanım: node scripts/saat-plan.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..');
@@ -27,4 +27,6 @@ const out = ['p1', 'p2', 'p3'].map(p => data[p].map(day));
 out.flat().forEach(s => { if (/[^\x20-\x7eçğıöşüÇĞİÖŞÜ]/.test(s)) throw new Error('Saatte gösterilemeyen karakter: ' + s); });
 const dest = path.join(root, 'saat/entry/src/main/js/default/common/plan.js');
 fs.writeFileSync(dest, `// Otomatik üretildi: node scripts/saat-plan.js\n// Gün: "ad;hareket|set|hedef;…" (hareket yoksa dinlenme günü)\nexport var PLAN = ${JSON.stringify(out, null, 1)};\n`);
+// iPhone widget'ı yalnızca gün adlarını gösterir
+fs.writeFileSync(path.join(root, 'ios/App/OlympusWidget/Plan.swift'), `// Otomatik üretildi: node scripts/saat-plan.js\nlet workoutPlan: [[String]] = ${JSON.stringify(out.map(p => p.map(d => d.split(';')[0])), null, 4)}\n`);
 console.log(`saat planı: ${out.map(p => p.length).join('+')} gün, ${fs.statSync(dest).size} bayt`);

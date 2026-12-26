@@ -70,6 +70,7 @@ const APP_SHELL = [
   'js/55-olympus3-dokunus.js',
   'js/56-ios-uygulama.js',
   'js/57-saat.js',
+  'js/58-ios-ozellikler.js',
   'data/sinav-takvimi.json',
   'manifest.json',
   'icon.png'
