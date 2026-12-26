@@ -6,11 +6,11 @@ struct SendHealthIntent: AppIntent {
     static var title: LocalizedStringResource = "Sağlık verisi gönder"
     static var description = IntentDescription("Bugünün adım, nabız, uyku, kalori ve kilo değerlerini Olympus'a kaydeder. Bilmediğin alanı boş bırak.")
 
-    @Parameter(title: "Adım") var steps: Double?
-    @Parameter(title: "Dinlenik nabız") var heartRate: Double?
-    @Parameter(title: "Uyku") var sleep: Double?
-    @Parameter(title: "Aktif kalori") var calories: Double?
-    @Parameter(title: "Kilo") var weight: Double?
+    @Parameter(title: "Adım") var steps: [Double]?
+    @Parameter(title: "Dinlenik nabız") var heartRate: [Double]?
+    @Parameter(title: "Uyku") var sleep: [Double]?
+    @Parameter(title: "Aktif kalori") var calories: [Double]?
+    @Parameter(title: "Kilo") var weight: [Double]?
 
     static var parameterSummary: some ParameterSummary {
         Summary("Olympus'a sağlık verisi gönder") {
@@ -23,7 +23,11 @@ struct SendHealthIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        let values: [String: Double?] = ["steps": steps, "rhr": heartRate, "sleep": sleep, "kcal": calories, "weight": weight]
+        // Kestirmeler tek değer de, "Sağlık Örnekleri" listesinin tamamını da verebilir
+        let values: [String: Double?] = [
+            "steps": steps?.reduce(0, +), "rhr": heartRate?.last, "sleep": sleep?.reduce(0, +),
+            "kcal": calories?.reduce(0, +), "weight": weight?.last
+        ]
         let filled = values.compactMapValues { $0 }.filter { $0.value > 0 }
         guard !filled.isEmpty else { return .result(dialog: "Gönderilecek değer yok") }
         Inbox.update { all in

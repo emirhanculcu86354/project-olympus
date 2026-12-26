@@ -66,6 +66,7 @@ const APP_SHELL = [
   'js/51-olympus2-takvim.js',
   'js/52-olympus2-mulakat-rapor.js',
   'js/53-olympus2-sorular.js',
+  'js/59-olympus2-sorular-ek.js',
   'js/54-olympus2-mulakat-salonu.js',
   'js/55-olympus3-dokunus.js',
   'js/56-ios-uygulama.js',

@@ -58,6 +58,42 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
+		<string>audio</string>
+	</array>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>start</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Antrenmanı başlat</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>dumbbell.fill</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>today</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Bugünün soruları</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>rectangle.stack.fill</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>salon</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Mülakat Salonu</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>person.3.fill</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>water</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>250 ml su ekle</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>drop.fill</string>
+		</dict>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

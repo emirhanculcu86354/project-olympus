@@ -15,6 +15,7 @@
     };
 
     if (!O2.isIOSApp()) return;
+    document.documentElement.classList.add('ios-app');
 
     // Google, Apple ve GitHub uygulama içi pencerede girişe izin vermiyor: aynı e-postaya şifre belirlenir
     const google = document.getElementById('google-login-btn');

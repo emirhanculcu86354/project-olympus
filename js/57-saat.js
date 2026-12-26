@@ -91,7 +91,7 @@
             clearInterval(timer);
             const u = waiting;
             waiting = null;
-            if (ready) O2.watchImport(u);
+            if (ready) (/^olympus:\/\/saglik/.test(u) && O2.healthImport ? O2.healthImport : O2.watchImport)(u);
         }, 700);
     }
     document.addEventListener('DOMContentLoaded', () => {

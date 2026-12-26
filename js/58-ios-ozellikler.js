@@ -86,8 +86,46 @@
             O2.toast([n && `${n} sağlık verisi`, ml && `${O2.fmtNum(ml)} ml su`].filter(Boolean).join(' ve ') + ' eklendi', n ? 'heart' : 'drop');
             if (O2.ui && ['today', 'progress'].includes(O2.ui.tab) && !O2.isSheetOpen()) O2.render();
         }
-        if (box.start) { O2.open(); O2.handleAction('start'); }
+        const act = box.start ? 'start' : box.action;
+        if (act === 'water') { O2.addWater(250); O2.toast('250 ml su eklendi', 'drop'); O2.render(); }
+        else if (act === 'start') { O2.open(); O2.handleAction('start'); }
+        else if (act === 'salon') { O2.open(); O2.interviewStudio(); }
+        else if (act === 'today') { O2.open(); O2.acadPractice(false, 'today'); }
     }
+
+    // Hazır kestirmenin açtığı bağlantı: olympus://saglik?d=<bölümler>. Her bölüm "##ad" ile başlar, altında satır satır örnekler vardır.
+    const num = (t) => { const x = String(t).replace(/[^\d.,]/g, ''); return parseFloat(/^\d{1,3}(\.\d{3})+$/.test(x) ? x.replace(/\./g, '') : x.includes(',') ? x.replace(/\./g, '').replace(',', '.') : x) || 0; };
+    const hours = (t) => {
+        t = String(t);
+        const c = t.match(/(\d+):(\d+)(?::(\d+))?/);
+        if (c) return c[3] !== undefined ? +c[1] + c[2] / 60 + c[3] / 3600 : c[1] / 60 + c[2] / 3600;
+        const h = t.match(/([\d.,]+)\s*(?:sa|h)/i), m = t.match(/([\d.,]+)\s*(?:dk|dak|min)/i);
+        return h || m ? (h ? num(h[1]) : 0) + (m ? num(m[1]) / 60 : 0) : num(t) / 3600;
+    };
+    // Telefon ve saat aynı adımı ayrı ayrı yazar: kaynak başına topla, en yükseğini al
+    const bySource = (vals, src) => { const o = {}; vals.forEach((v, i) => { const k = src[i] || '-'; o[k] = (o[k] || 0) + num(v); }); return Math.max(0, ...Object.values(o)); };
+    O2.healthParse = (url) => {
+        let d = '';
+        try { d = new URL(url.replace(/^olympus:\/\//, 'https://x/')).searchParams.get('d') || ''; } catch (e) { return {}; }
+        const sec = {};
+        d.split('##').slice(1).forEach(p => { const [k, ...rows] = p.split(/\r?\n/); sec[k.trim()] = rows.map(x => x.trim()).filter(Boolean); });
+        const g = (k) => sec[k] || [], last = (k) => num(g(k).slice(-1)[0] || 0), v = {};
+        v.steps = bySource(g('adim'), g('adim-kaynak'));
+        v.kcal = bySource(g('kalori'), g('kalori-kaynak'));
+        v.rhr = last('nabiz');
+        v.weight = last('kilo');
+        const asleep = {};
+        g('uyku').forEach((t, i) => { if (/uyanık|awake|yatak|bed/i.test(g('uyku-tur')[i] || '')) return; const k = g('uyku-kaynak')[i] || '-'; asleep[k] = (asleep[k] || 0) + hours(t); });
+        v.sleep = Math.round(Math.max(0, ...Object.values(asleep)) * 10) / 10;
+        return v;
+    };
+    O2.healthImport = (url) => {
+        const v = O2.healthParse(url), n = O2.healthApply(O2.dayKey(), v);
+        if (!n) { O2.toast('Kestirme çalıştı ama değer gelmedi · Sağlık iznini kontrol et', 'heart'); return; }
+        LS.set('oly2_health_shortcut', Date.now());
+        O2.toast([v.steps && `${O2.fmtNum(v.steps)} adım`, v.sleep && `${O2.fmtNum(v.sleep, 1)} sa uyku`, v.rhr && `${Math.round(v.rhr)} nabız`, v.weight && `${O2.fmtNum(v.weight, 1)} kg`].filter(Boolean).slice(0, 3).join(' · ') + ' geldi', 'heart');
+        O2.render();
+    };
 
     // ---------- Face ID kilidi (ekran perdesi; verileri şifrelemez) ----------
     const prefs = () => ({ lock: false, live: true, ...(JSON.parse(localStorage.getItem('ios_prefs') || '{}')) }); // cihaza özel, buluta yazılmaz
@@ -138,14 +176,24 @@
         O2.sheet('Apple Sağlık', `
             <div class="o2-card o2-card-glow" style="margin-bottom:14px"><div class="o2-coach"><div class="o2-backup-orb ${last ? 'on' : ''}">${I('heart')}</div>
                 <div style="flex:1"><h4>${last ? 'Veri geliyor' : 'Henüz veri gelmedi'}</h4><p>${last ? `Son aktarım: ${new Date(last).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : 'Ücretsiz kurulum Apple Sağlık\'a doğrudan bağlanamıyor. Veriyi Kestirmeler uygulaması getirir; bir kez kurman yeterli.'}</p></div></div></div>
+            <div class="o2-section-head"><h3>Adım sayısını bağla</h3></div>
             ${steps([
-                ['Kestirmeler\'i aç, + ile yeni kestirme oluştur', '"Sağlık Örneklerini Bul" eylemini ekle. Tür: Adımlar. Başlangıç Tarihi: bugün'],
-                ['"İstatistikleri Hesapla" ekle', 'İşlem: Toplam'],
-                ['"Sağlık verisi gönder" ekle (Olympus Training)', 'Adım alanına bir önceki sonucu koy'],
-                ['Çalıştır', 'Sağlık izni sorulursa İzin Ver. Sonra Olympus\'u aç, adımların gelir'],
-                ['Kendiliğinden çalışsın', 'Otomasyon → + → Günün Saati (örn. 22:00) → Hemen Çalıştır → bu kestirme']
+                ['Kestirmeler uygulamasını aç', 'Sağ üstteki + işaretine dokun. Boş bir kestirme açılır.'],
+                ['Arama kutusuna "Sağlık" yaz', '"Sağlık Örneklerini Bul" eylemine dokun. Ekrana bir kutu eklenir.'],
+                ['Kutudaki filtreleri ayarla', '"Tür" yanındaki değere dokunup Adımlar\'ı seç. "Başlangıç Tarihi" satırını "bugün" yap.'],
+                ['Aramaya "Olympus" yaz', '"Sağlık verisi gönder" eylemine dokun. İlk kutunun altına eklenir.'],
+                ['Kutudaki "Adım" alanına dokun', 'Klavyenin üstünde beliren "Sağlık Örnekleri" değişkenini seç. Alanları görmüyorsan kutudaki oka dokun.'],
+                ['Sağ alttaki ▶ düğmesine bas', 'Sağlık izni sorulursa İzin Ver. "Olympus\'a 1 değer gönderildi" yazmalı.'],
+                ['Olympus\'u aç', 'Birkaç saniye içinde "sağlık verisi eklendi" bildirimi çıkar.']
             ])}
-            <p style="margin:12px 2px 0;font-size:12.5px;line-height:1.55;color:var(--o2-text-2)">Önce yalnız adımla dene. Çalışınca aynı iki eylemi dinlenik nabız ve kilo (İşlem: Ortalama), aktif kalori (Toplam) için tekrarlayıp aynı "Sağlık verisi gönder" eyleminin alanlarına bağla. Menü adları iOS sürümüne göre az farklı olabilir.</p>
+            <p style="margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--o2-text-2)"><b>Adım iki katı görünüyorsa</b> telefon ve saat ayrı ayrı sayıyordur: 3. adımda "Filtre Ekle" ile Kaynak olarak yalnız birini seç.</p>
+            <div class="o2-section-head" style="margin-top:22px"><h3>Her gün kendiliğinden</h3></div>
+            ${steps([
+                ['Kestirmeler → alttaki Otomasyon', '+ → Günün Saati → örneğin 22:00 → Her Gün'],
+                ['"Hemen Çalıştır"ı seç', 'Böylece her akşam onay sormaz.'],
+                ['Az önceki kestirmeni seç', 'Telefon o saatte kilitliyse Sağlık verisi okunamayabilir; telefonu kullandığın bir saat seç.']
+            ])}
+            <p style="margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--o2-text-2)">Uyku, nabız ve kilo için aynı kestirmeye yeni bir "Sağlık Örneklerini Bul" ekleyip (Tür: Dinlenme Kalp Atış Hızı, Ağırlık…) "Sağlık verisi gönder" kutusundaki ilgili alana bağla. Uykuyu elle girmek daha kolaydır.</p>
             <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:16px" onclick="location.href='shortcuts://create-shortcut'">Kestirmeler'i aç</button>
             <button class="o2-link" style="display:block;margin:14px auto 0" onclick="O2.healthConnect()">Doğrudan bağlanmayı dene (ücretli geliştirici hesabı)</button>`);
     };
@@ -159,6 +207,7 @@
             if (hiddenAt && Date.now() - hiddenAt > 60000) lock(); else ask();
             if (onPos) drain();
             inbox();
+            setTimeout(inbox, 1500); // simge kısayolu, uygulama öne geldikten hemen sonra yazılır
         });
     });
 })();

@@ -43,6 +43,7 @@
         if (!O2.isStudioOpen()) return;
         if (!force && onClose && onClose() === false) return;
         token++;
+        if (L) { hush(); L = null; }
         quiet(); stopMic(); stopCamera();
         onClose = null;
         $('o2-studio').className = 'o2-studio hidden';
@@ -120,7 +121,21 @@
     // ==========================================
     // 🗂️ SORU KARTLARI
     // ==========================================
-    const TITLES = { own: 'Hedefine özel', hot: 'Sık sorulanlar' };
+    const TITLES = { own: 'Hedefine özel', hot: 'Sık sorulanlar', today: 'Bugünün soruları' };
+    // Aralıklı tekrar: üst üste bilinen kart giderek seyrek, bilinmeyen ertesi gün yeniden gelir
+    const GAP = [1, 1, 3, 7, 16, 35], DAY = 864e5, DAILY = 10;
+    const streakOf = (c) => c.s === undefined ? (c.r === 1 ? 1 : 0) : c.s;
+    O2.acadToday = () => {
+        const A = O2.acad, st = A.state(), all = A.questions(st, false), today = O2.dayKey();
+        const doneToday = all.filter(q => { const c = st.cards[q.id]; return c && O2.dayKey(new Date(c.t || 0)) === today; }).length;
+        const due = all.filter(q => { const c = st.cards[q.id]; return c && O2.startOfDay(new Date((c.t || 0) + GAP[Math.min(5, streakOf(c))] * DAY)) <= O2.startOfDay(); })
+            .sort((a, b) => (st.cards[a.id].t || 0) - (st.cards[b.id].t || 0));
+        // Yeni kartlar: önce hedefe özel ve sık sorulanlar; gün içinde sıra değişmesin diye kimliğe göre
+        const mix = (q) => { let h = 7; for (const ch of q.id + today) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h / 2 ** 32 - (q.own ? .5 : 0) - (q.reported ? .3 : 0); };
+        const fresh = all.filter(q => !st.cards[q.id]).sort((a, b) => mix(a) - mix(b));
+        const room = Math.max(0, DAILY - doneToday), old = due.slice(0, Math.min(room, 7));
+        return { list: [...old, ...fresh].slice(0, room), due: due.length, done: doneToday, goal: DAILY };
+    };
     let deck = null;
     // topic: konu adı, 'own' ya da 'hot' · onlyId: tek soru · list: hazır liste (yanlışları tekrar)
     O2.acadPractice = (mock = false, topic = '', onlyId = '', ids = null) => {
@@ -128,9 +143,9 @@
         const A = O2.acad, st = A.state();
         const all = A.byTopic(A.questions(st, topic === 'Genel kültür' || !!onlyId || !!ids), topic);
         const rank = (q) => { const c = st.cards[q.id]; return !c ? 1 : c.r === 0 ? 0 : 2 + (c.t || 0) / 1e13; };
-        const list = onlyId ? all.filter(q => q.id === onlyId) : ids ? all.filter(q => ids.includes(q.id))
+        const list = topic === 'today' ? O2.acadToday().list : onlyId ? all.filter(q => q.id === onlyId) : ids ? all.filter(q => ids.includes(q.id))
             : all.map(q => ({ q, k: rank(q) + Math.random() * .5 - (q.own ? .2 : 0) })).sort((a, b) => a.k - b.k).map(x => x.q).slice(0, 20);
-        if (!list.length) { O2.toast('Bu konuda soru yok', 'list'); return; }
+        if (!list.length) { O2.toast(topic === 'today' ? 'Bugünün soruları tamam' : 'Bu konuda soru yok', topic === 'today' ? 'check' : 'list'); return; }
         deck = { list, i: 0, open: false, topic, res: [] };
         A.update(s => A.markDay(s), false);
         drawCard();
@@ -180,7 +195,7 @@
     O2.acadRate = (r) => {
         if (!deck || !deck.open) return;
         const q = deck.list[deck.i];
-        O2.acad.update(st => { const c = st.cards[q.id] || { n: 0 }; st.cards[q.id] = { r, n: c.n + 1, t: Date.now() }; }, false);
+        O2.acad.update(st => { const c = st.cards[q.id] || { n: 0 }; st.cards[q.id] = { r, n: c.n + 1, t: Date.now(), s: r ? Math.min(5, (c.n ? streakOf(c) : 0) + 1) : 0 }; }, false);
         deck.res.push(r);
         deck.open = false; // çift dokunuş iki kart atlamasın
         O2.haptic(r ? [10, 30, 10] : 10);
@@ -226,6 +241,70 @@
         layer().querySelectorAll('.o2-ring-bar[data-off]').forEach(el => { el.style.strokeDashoffset = el.dataset.off; });
         layer().querySelectorAll('.o2-bar i[data-w]').forEach(el => { el.style.width = el.dataset.w; });
     }));
+
+    // ==========================================
+    // 🎧 SESLİ ÇALIŞMA (soruyu okur, cevap için bekler, örnek cevabı okur)
+    // ==========================================
+    const native = () => O2.isIOSApp && O2.isIOSApp() && window.Capacitor.Plugins.OlympusNative;
+    let L = null, listenerSet = false;
+    O2.acadListen = () => {
+        const A = O2.acad, st = A.state(), all = A.questions(st, false).filter(q => q.a.length < 420);
+        const rank = (q) => { const c = st.cards[q.id]; return (!c ? 1 : c.r ? 2 : 0) + Math.random() - (q.own ? .4 : 0); };
+        const list = all.map(q => ({ q, k: rank(q) })).sort((a, b) => a.k - b.k).slice(0, 15).map(x => x.q);
+        L = { list, i: 0, part: 'q', on: true, wait: (A.state().listenWait || 10), timer: null };
+        const N = native();
+        if (N && !listenerSet) {
+            listenerSet = true;
+            N.addListener('spoken', (e) => { if (!L) return; L.i = L.from + (e.index >> 1); L.part = e.index % 2 ? 'a' : 'q'; drawListen(); });
+            N.addListener('spokenEnd', () => { if (L) listenDone(); });
+        }
+        A.update(s => A.markDay(s), false);
+        drawListen();
+        playListen();
+    };
+    function playListen() {
+        if (!L) return;
+        clearTimeout(L.timer);
+        const N = native();
+        if (N) {
+            L.from = L.i;
+            const items = L.list.slice(L.i).flatMap(q => [{ text: q.q, after: L.wait }, { text: 'Örnek cevap. ' + q.a, after: 2.5 }]);
+            N.speakQueue({ items }).catch(e => { console.warn('Ses başlatılamadı:', e); O2.toast('Ses başlatılamadı', 'bolt'); });
+            return;
+        }
+        const my = L, q = L.list[L.i];
+        if (!q) return listenDone();
+        const go = (fn, sec) => { my.timer = setTimeout(() => { if (L === my && L.on) fn(); }, sec * 1000); };
+        L.part = 'q'; drawListen();
+        speak(q.q, { end: () => { if (L !== my || !L.on) return; go(() => { L.part = 'a'; drawListen(); speak('Örnek cevap. ' + q.a, { end: () => { if (L === my && L.on) go(() => { L.i++; playListen(); }, 2.5); } }); }, L.wait); } });
+    }
+    const hush = () => { if (L) clearTimeout(L.timer); quiet(); const N = native(); if (N) N.speakStop().catch(() => { }); };
+    function drawListen() {
+        const q = L && L.list[L.i];
+        if (!q) return;
+        show(`
+            ${head('Sesli çalışma', `${L.i + 1} / ${L.list.length}`)}
+            <div class="o2-st-bar"><i style="width:${L.i / L.list.length * 100}%"></i></div>
+            <main class="o2-st-body"><article class="o2-fc" style="cursor:default">
+                <div class="o2-chips"><span class="o2-chip">${esc(q.cat)}</span></div>
+                <h2>${esc(q.q)}</h2>
+                ${L.part === 'a' ? `<div class="o2-fc-a"><small>Örnek cevap</small><p>${esc(q.a)}</p></div>` : `<p class="o2-fc-hint">${L.wait} saniyen var, sesli cevapla</p>`}
+            </article></main>
+            <footer class="o2-st-foot">
+                <button class="o2-btn o2-btn-ghost" onclick="O2.listenWait()">Süre: ${L.wait} sn</button>
+                <button class="o2-btn o2-btn-gold" onclick="O2.listenToggle()">${I(L.on ? 'pause' : 'play')}${L.on ? 'Duraklat' : 'Devam'}</button>
+                <button class="o2-btn o2-btn-ghost" onclick="O2.listenNext()">Sonraki</button>
+            </footer>`, { cls: 'cards' });
+    }
+    O2.listenToggle = () => { if (!L) return; L.on = !L.on; if (L.on) { drawListen(); playListen(); } else { hush(); drawListen(); } };
+    O2.listenNext = () => { if (!L) return; hush(); L.i++; L.part = 'q'; if (L.i >= L.list.length) return listenDone(); L.on = true; drawListen(); playListen(); };
+    O2.listenWait = () => { if (!L) return; L.wait = { 5: 10, 10: 20, 20: 5 }[L.wait] || 10; O2.acad.update(s => { s.listenWait = L.wait; }, false); hush(); L.on = true; L.part = 'q'; drawListen(); playListen(); };
+    function listenDone() {
+        const n = L.list.length;
+        hush(); L = null;
+        show(`${head('Tur tamam', 'Sesli çalışma')}<main class="o2-st-body"><div class="o2-st-result"><h2>${n} soru dinledin</h2></div></main>
+            <footer class="o2-st-foot"><button class="o2-btn o2-btn-ghost" onclick="O2.studioClose()">Bitir</button><button class="o2-btn o2-btn-gold" onclick="O2.acadListen()">Yeni tur</button></footer>`);
+    }
 
     // ==========================================
     // 🎖️ RÜTBE & TEŞKİLAT TESTİ

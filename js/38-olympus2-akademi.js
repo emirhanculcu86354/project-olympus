@@ -270,6 +270,7 @@
 
         const tab = O2.ui.acadTab || 'mulakat';
         const lastIv = (LS.get('oly2_ai_interviews', []) || []).filter(x => x.score).slice(-1)[0];
+        const today = tab === 'mulakat' && O2.acadToday ? O2.acadToday() : null;
         const mulakat = () => `
             <section class="o2-salon" onclick="O2.interviewStudio()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')O2.interviewStudio()">
                 <div class="o2-salon-lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -278,6 +279,14 @@
                 <p>Üç üye sorar, cevabını dinler, eksik görürse üstüne gider. Puanını en sonda öğrenirsin.</p>
                 <div class="o2-salon-foot"><span class="o2-btn o2-btn-gold">${I('play')}Salona gir</span>${lastIv ? `<div><strong>${lastIv.score}</strong><small>son puanın</small></div>` : ''}</div>
             </section>
+            ${today ? `<div class="o2-card is-tap o2-today" onclick="O2.acadPractice(false, 'today')">
+                <div class="o2-today-n"><strong>${Math.min(today.done, today.goal)}</strong><small>/${today.goal}</small></div>
+                <div class="o2-row-main"><h4>${today.done >= today.goal ? 'Bugünün soruları tamam' : 'Bugünün soruları'}</h4><p>${today.done >= today.goal ? 'Yarın yenileri gelecek' : today.due ? `${today.due} kart tekrar zamanında` : 'Bilmediklerin daha sık gelir'}</p></div>${I('chev', 'chev')}
+            </div>
+            <div class="o2-card is-tap o2-today" onclick="O2.acadListen()">
+                <div class="o2-today-n">${I('sound')}</div>
+                <div class="o2-row-main"><h4>Sesli çalışma</h4><p>Yürürken dinle: soru, bekleme, örnek cevap</p></div>${I('chev', 'chev')}
+            </div>` : ''}
             <div class="o2-grid-3 o2-acad-tools">
                 <button class="o2-card is-tap" onclick="O2.acadQuiz()"><i style="color:var(--o2-gold)">${I('medal')}</i><h4>Rütbe testi</h4><p>${st.quiz[st.branch] ? `En iyi ${st.quiz[st.branch]}/10` : '10 soru'}</p></button>
                 <button class="o2-card is-tap" onclick="O2.acadNewsDeck && O2.acadNewsDeck()"><i style="color:var(--o2-green)">${I('bolt')}</i><h4>Güncel olaylar</h4><p>Yeni kart üret</p></button>

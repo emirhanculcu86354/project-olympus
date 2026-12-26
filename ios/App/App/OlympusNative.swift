@@ -1,4 +1,5 @@
 import ActivityKit
+import AVFoundation
 import Capacitor
 import CoreLocation
 import LocalAuthentication
@@ -13,7 +14,7 @@ class OlympusBridgeController: CAPBridgeViewController {
 
 /// JavaScript karşılığı: js/58-ios-ozellikler.js
 @objc(OlympusNative)
-class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
+class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVSpeechSynthesizerDelegate {
     let identifier = "OlympusNative"
     let jsName = "OlympusNative"
     let pluginMethods: [CAPPluginMethod] = [
@@ -25,6 +26,8 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
         CAPPluginMethod(name: "stopTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "speakQueue", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "speakStop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "probe", returnType: CAPPluginReturnPromise)
     ]
 
@@ -144,6 +147,56 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
+    }
+
+    // MARK: Sesli çalışma (ekran kapalıyken de sürer: UIBackgroundModes → audio)
+    private var synthesizer: AVSpeechSynthesizer?
+    private var queue: [AVSpeechUtterance] = []
+
+    @objc func speakQueue(_ call: CAPPluginCall) {
+        let items = call.getArray("items", JSObject.self) ?? []
+        DispatchQueue.main.async {
+            self.silence()
+            do {
+                try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+                try AVAudioSession.sharedInstance().setActive(true)
+            } catch { return call.reject(error.localizedDescription) }
+            let s = AVSpeechSynthesizer()
+            s.delegate = self
+            self.synthesizer = s
+            self.queue = items.map { item in
+                let u = AVSpeechUtterance(string: item["text"] as? String ?? "")
+                u.voice = AVSpeechSynthesisVoice(language: "tr-TR")
+                u.postUtteranceDelay = (item["after"] as? NSNumber)?.doubleValue ?? 1
+                return u
+            }
+            self.queue.forEach { s.speak($0) }
+            call.resolve()
+        }
+    }
+
+    @objc func speakStop(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.silence()
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            call.resolve()
+        }
+    }
+
+    private func silence() {
+        synthesizer?.delegate = nil
+        synthesizer?.stopSpeaking(at: .immediate)
+        synthesizer = nil
+        queue = []
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        guard let i = queue.firstIndex(where: { $0 === utterance }) else { return }
+        notifyListeners("spoken", data: ["index": i])
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        if utterance === queue.last { notifyListeners("spokenEnd", data: [:]) }
     }
 
     // MARK: Canlı antrenman
