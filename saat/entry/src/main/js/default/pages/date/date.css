@@ -1,0 +1,4 @@
+.page { width: 466px; height: 466px; flex-direction: column; justify-content: center; align-items: center; background-color: #000000; }
+.t { width: 300px; height: 44px; text-align: center; font-size: 30px; color: #e6c374; }
+.p { width: 400px; height: 240px; color: #808080; selected-color: #ffffff; }
+.ok { width: 220px; height: 76px; margin-top: 10px; border-radius: 38px; background-color: #e6c374; color: #171104; font-size: 34px; }

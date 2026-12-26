@@ -1,0 +1,5 @@
+<div class="page" onswipe="onSwipe">
+    <text class="t">Mülakat tarihi</text>
+    <picker-view class="p" type="date" start="2026-1-1" end="2030-12-31" selected="{{ sel }}" onchange="change"></picker-view>
+    <input class="ok" type="button" value="Kaydet" onclick="done"></input>
+</div>

@@ -31,3 +31,7 @@ Thumbs.db
 /out/
 /Payload/
 *.ipa
+
+# Saat derlemesi
+saat/build/
+/ohos/

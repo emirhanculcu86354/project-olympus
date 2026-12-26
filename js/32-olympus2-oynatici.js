@@ -629,6 +629,8 @@
         if (typeof toggleAct === 'function') { try { toggleAct(3, true); } catch (e) { } }
     }
 
+    O2.writeLegacySession = writeLegacy; // saatten gelen seanslar (js/57)
+
     function discard() {
         localStorage.removeItem('oly2_active_session');
         S = null;

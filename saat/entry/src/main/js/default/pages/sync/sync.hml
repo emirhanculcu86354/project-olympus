@@ -1,0 +1,8 @@
+<div class="page" onswipe="onSwipe">
+    <text class="t">Kamerayla okut</text>
+    <div class="box">
+        <qrcode if="{{ url }}" class="qr" value="{{ url }}"></qrcode>
+    </div>
+    <text class="s">{{ info }}</text>
+    <input class="ok" type="button" value="Aktarıldı" onclick="clear"></input>
+</div>

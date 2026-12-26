@@ -1,0 +1,15 @@
+.page { width: 466px; height: 466px; background-color: #000000; }
+.col { flex-direction: column; justify-content: center; align-items: center; background-color: transparent; }
+.ring { width: 466px; height: 466px; center-x: 233px; center-y: 233px; radius: 222px; start-angle: 0; total-angle: 360; stroke-width: 12px; color: #e6c374; background-color: #26221a; }
+.ring2 { width: 466px; height: 466px; center-x: 233px; center-y: 233px; radius: 222px; start-angle: 0; total-angle: 360; stroke-width: 12px; color: #5ac8fa; background-color: #16242c; }
+.row { width: 380px; height: 90px; margin-top: 10px; flex-direction: row; justify-content: center; align-items: center; }
+.gold { width: 260px; height: 44px; text-align: center; font-size: 30px; color: #e6c374; }
+.blue { width: 260px; height: 44px; text-align: center; font-size: 30px; color: #5ac8fa; }
+.name { width: 380px; height: 50px; text-align: center; font-size: 38px; color: #ffffff; text-overflow: ellipsis; }
+.big { width: 380px; height: 86px; text-align: center; font-size: 64px; color: #ffffff; }
+.huge { width: 380px; height: 120px; text-align: center; font-size: 96px; color: #ffffff; }
+.sub { width: 350px; height: 44px; text-align: center; font-size: 30px; color: #a9a9b4; text-overflow: ellipsis; }
+.main { width: 270px; height: 84px; margin-top: 8px; border-radius: 42px; background-color: #e6c374; color: #171104; font-size: 36px; }
+.skip { width: 136px; height: 84px; border-radius: 42px; background-color: #5ac8fa; color: #04131b; font-size: 32px; }
+.small { width: 84px; height: 84px; margin-left: 6px; margin-right: 6px; border-radius: 42px; background-color: #22222a; color: #ffffff; font-size: 30px; }
+.link { width: 240px; height: 52px; margin-top: 6px; text-align: center; font-size: 30px; color: #a9a9b4; }

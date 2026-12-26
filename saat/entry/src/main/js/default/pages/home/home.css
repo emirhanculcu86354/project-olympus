@@ -1,0 +1,15 @@
+.page { width: 466px; height: 466px; background-color: #000000; }
+.face { width: 466px; height: 466px; flex-direction: column; justify-content: center; align-items: center; }
+.ring { width: 466px; height: 466px; center-x: 233px; center-y: 233px; radius: 222px; start-angle: 0; total-angle: 360; stroke-width: 12px; color: #5ac8fa; background-color: #16242c; }
+.row { width: 400px; height: 90px; flex-direction: row; justify-content: center; align-items: center; }
+.arrow { width: 64px; height: 80px; text-align: center; font-size: 60px; color: #a9a9b4; }
+.title { width: 266px; height: 52px; text-align: center; font-size: 38px; color: #ffffff; text-overflow: ellipsis; }
+.gold { width: 240px; height: 50px; text-align: center; font-size: 30px; color: #e6c374; }
+.blue { width: 240px; height: 50px; text-align: center; font-size: 30px; color: #5ac8fa; }
+.sub { width: 330px; height: 44px; text-align: center; font-size: 30px; color: #a9a9b4; }
+.rest { width: 330px; height: 88px; margin-top: 14px; text-align: center; font-size: 30px; color: #3ddc97; }
+.big { width: 400px; height: 96px; text-align: center; font-size: 72px; color: #ffffff; }
+.main { width: 270px; height: 88px; margin-top: 14px; border-radius: 44px; background-color: #e6c374; color: #171104; font-size: 38px; }
+.add { width: 220px; height: 84px; border-radius: 42px; background-color: #5ac8fa; color: #04131b; font-size: 34px; }
+.small { width: 84px; height: 84px; margin-right: 14px; border-radius: 42px; background-color: #22222a; color: #ffffff; font-size: 38px; }
+.link { width: 260px; height: 56px; margin-top: 10px; text-align: center; font-size: 30px; color: #a9a9b4; }

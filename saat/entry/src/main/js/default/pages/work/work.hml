@@ -1,0 +1,36 @@
+<stack class="page" onswipe="onSwipe">
+    <progress if="{{ mode !== 'rest' }}" class="ring" type="arc" percent="{{ pct }}"></progress>
+    <progress if="{{ mode === 'rest' }}" class="ring2" type="arc" percent="{{ restPct }}"></progress>
+    <div if="{{ mode === 'set' }}" class="page col">
+        <text class="gold">{{ counter }}</text>
+        <text class="name">{{ exName }}</text>
+        <text class="big">{{ target }}</text>
+        <text class="sub">{{ setText }}</text>
+        <input class="main" type="button" value="{{ doneText }}" onclick="tapDone"></input>
+        <text class="link" onclick="skipEx">Hareketi geç</text>
+    </div>
+    <div if="{{ mode === 'rest' }}" class="page col">
+        <text class="blue">{{ restTitle }}</text>
+        <text class="huge">{{ clock }}</text>
+        <text class="sub">{{ nextText }}</text>
+        <div class="row">
+            <input class="small" type="button" value="-15" onclick="addRest(-15)"></input>
+            <input class="skip" type="button" value="{{ skipText }}" onclick="endRest"></input>
+            <input class="small" type="button" value="+15" onclick="addRest(15)"></input>
+        </div>
+    </div>
+    <div if="{{ mode === 'ask' }}" class="page col">
+        <text class="name">Bitirelim mi?</text>
+        <text class="sub">{{ total }} set yaptın</text>
+        <input class="main" type="button" value="Bitir" onclick="finish"></input>
+        <text class="link" onclick="back">Devam et</text>
+        <text class="link" onclick="leave">Sonra sürdür</text>
+    </div>
+    <div if="{{ mode === 'end' }}" class="page col">
+        <text class="gold">Tebrikler</text>
+        <text class="big">{{ total }} set</text>
+        <text class="sub">{{ minutes }} dakika</text>
+        <input class="main" type="button" value="Aktar" onclick="openSync"></input>
+        <text class="link" onclick="goHome">Kapat</text>
+    </div>
+</stack>

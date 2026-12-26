@@ -1,0 +1,32 @@
+<swiper class="page" index="0" loop="false" vertical="true" onswipe="onSwipe">
+    <div class="face">
+        <text class="gold" onclick="nextPhase">{{ phaseText }}</text>
+        <div class="row">
+            <text class="arrow" onclick="moveDay(-1)">‹</text>
+            <text class="title">{{ name }}</text>
+            <text class="arrow" onclick="moveDay(1)">›</text>
+        </div>
+        <text class="sub">{{ info }}</text>
+        <input if="{{ canStart }}" class="main" type="button" value="{{ startText }}" onclick="start"></input>
+        <text if="{{ !canStart }}" class="rest">Bugün toparlan</text>
+        <text class="link" onclick="openSync">{{ syncText }}</text>
+    </div>
+    <stack class="face">
+        <progress class="ring" type="arc" percent="{{ waterPct }}"></progress>
+        <div class="face">
+            <text class="blue">Su</text>
+            <text class="big">{{ waterText }}</text>
+            <text class="sub">hedef 3 L</text>
+            <div class="row">
+                <input class="small" type="button" value="-" onclick="water(-250)"></input>
+                <input class="add" type="button" value="+250 ml" onclick="water(250)"></input>
+            </div>
+        </div>
+    </stack>
+    <div class="face" onclick="openDate">
+        <text class="gold">Mülakat</text>
+        <text class="big">{{ examText }}</text>
+        <text class="sub">{{ examSub }}</text>
+        <text class="link">Tarihi değiştir</text>
+    </div>
+</swiper>
