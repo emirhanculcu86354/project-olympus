@@ -222,17 +222,7 @@
     // ==========================================
     // 📷 FOTOĞRAFTAN KALORİ (Gemini görsel)
     // ==========================================
-    O2.geminiVision = async (prompt, base64, mime = 'image/jpeg') => {
-        const key = (localStorage.getItem('OLY_API_KEY') || '').trim();
-        if (!key) throw new Error('Gemini anahtarı yok');
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${key}`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }] }] })
-        });
-        if (!res.ok) throw new Error('Gemini hata ' + res.status);
-        const j = await res.json();
-        return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(p => p.text || '').join('');
-    };
+    O2.geminiVision = (prompt, base64, mime = 'image/jpeg') => askGeminiAI(prompt, { json: true, parts: [{ inline_data: { mime_type: mime, data: base64 } }] });
     const shrink = (file, max = 900) => new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
@@ -289,79 +279,7 @@
         O2.toast(`${picks.length} yiyecek · ${picks.reduce((a, x) => a + x.kcal, 0)} kcal eklendi`, 'fuel');
     };
 
-    // ==========================================
-    // 🎤 AI MÜLAKAT KOMİSYONU (takip sorulu, puanlı)
-    // ==========================================
-    let panel = null;
     const acad = () => LS.get('oly2_academy', null) || {};
-    O2.aiPanel = async () => {
-        if (!hasKey()) return needKey();
-        const s = O2.academySummary ? O2.academySummary() : null;
-        panel = { log: [], done: false, context: s && O2.interviewContext ? O2.interviewContext() : '', who: s ? `${s.branch} ${s.track}` : 'kamu kurumu', busy: false };
-        O2.sheet('AI mülakat komisyonu', `
-            <div class="o2-chat" id="o2-chat"></div>
-            <div id="o2-chat-input">
-                <textarea class="o2-input" id="o2-chat-text" rows="3" style="height:auto;padding:12px;margin-top:12px" placeholder="Cevabını yaz ya da mikrofona söyle"></textarea>
-                <div class="o2-grid-2" style="margin-top:10px">
-                    ${SR ? `<button class="o2-btn o2-btn-ghost" id="o2-chat-mic" onclick="O2.aiPanelMic()">${I('mic')}Konuş</button>` : '<span></span>'}
-                    <button class="o2-btn o2-btn-gold" onclick="O2.aiPanelSend()">Cevapla</button>
-                </div>
-            </div>`);
-        await panelTurn();
-    };
-    const chatPaint = () => {
-        const el = $('o2-chat');
-        if (!el) return;
-        el.innerHTML = panel.log.map(m => `<div class="o2-chat-msg ${m.role}"><small>${m.role === 'k' ? 'Komisyon' : 'Sen'}</small><p>${esc(m.text).replace(/\n/g, '<br>')}</p></div>`).join('') + (panel.busy ? '<div class="o2-chat-msg k"><p>…</p></div>' : '');
-        el.scrollTop = el.scrollHeight;
-    };
-    async function panelTurn() {
-        panel.busy = true; chatPaint();
-        const transcript = panel.log.map(m => `${m.role === 'k' ? 'KOMİSYON' : 'ADAY'}: ${m.text}`).join('\n');
-        const asked = panel.log.filter(m => m.role === 'k').length;
-        const prompt = `Sen ${panel.who} mülakat komisyonu başkanısın. Gerçek bir mülakattaki gibi ciddi, kısa ve net konuş. Kurallar: Toplam 5 ana soru sor (kişisel, kurum bilgisi, mevzuat, güncel olay, durum sorusu karışık). Örnek soruları kelimesi kelimesine tekrarlama, aynı tarzda sor. Emin olmadığın tarih ve isimleri doğru cevap gibi sunma. Adayın cevabı eksik ya da yüzeyselse aynı konuda en fazla 1 kısa takip sorusu sor. Her mesajda yalnızca TEK soru sor, cevabı kendin verme. ${asked >= 7 ? '5 ana soru bitti: şimdi "DEĞERLENDİRME:" ile başlayan, 100 üzerinden puan ve 3 maddelik kısa geri bildirim yaz, başka soru sorma.' : ''}
-${panel.context}
-Şimdiye kadarki konuşma:
-${transcript || '(henüz başlamadı — adaya kısaca hoş geldin de ve ilk soruyu sor)'}
-Komisyonun sıradaki mesajı:`;
-        try {
-            const text = String(await askGeminiAI(prompt) || '').replace(/^\s*KOMİSYON:\s*/i, '').trim();
-            panel.log.push({ role: 'k', text });
-            if (/DEĞERLENDİRME/i.test(text)) {
-                panel.done = true;
-                const score = (text.match(/(\d{1,3})\s*\/\s*100|(\d{1,3})\s*puan/i) || []).slice(1).find(Boolean);
-                const list = LS.get('oly2_ai_interviews', []) || [];
-                list.push({ d: O2.dayKey(), who: panel.who, score: score ? +score : null });
-                LS.set('oly2_ai_interviews', list.slice(-30));
-                const a = acad(); if (a.days && !a.days.includes(O2.dayKey())) { a.days.push(O2.dayKey()); LS.set('oly2_academy', a); }
-                const inp = $('o2-chat-input'); if (inp) inp.innerHTML = `<button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:12px" onclick="O2.aiPanel()">Yeni mülakat</button>`;
-            } else say(text);
-        } catch (e) {
-            panel.log.push({ role: 'k', text: 'Bağlantı sorunu: ' + (e.message || 'yanıt alınamadı') });
-        }
-        panel.busy = false; chatPaint();
-    }
-    O2.aiPanelSend = async () => {
-        if (!panel || panel.busy || panel.done) return;
-        const box = $('o2-chat-text');
-        const text = box.value.trim();
-        if (!text) { O2.toast('Cevabını yaz ya da söyle', 'chat'); return; }
-        if ('speechSynthesis' in window) speechSynthesis.cancel();
-        panel.log.push({ role: 'a', text: text.slice(0, 800) });
-        box.value = '';
-        await panelTurn();
-    };
-    let panelRec = null;
-    O2.aiPanelMic = () => {
-        if (panelRec) { try { panelRec.stop(); } catch (e) { } return; }
-        if ('speechSynthesis' in window) speechSynthesis.cancel();
-        panelRec = new SR();
-        panelRec.lang = 'tr-TR'; panelRec.continuous = true; panelRec.interimResults = true;
-        const box = $('o2-chat-text'), base = box.value ? box.value + ' ' : '';
-        panelRec.onresult = (e) => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; if ($('o2-chat-text')) $('o2-chat-text').value = base + t; };
-        panelRec.onend = () => { panelRec = null; const b = $('o2-chat-mic'); if (b) b.classList.remove('on'); };
-        try { panelRec.start(); $('o2-chat-mic').classList.add('on'); } catch (e) { panelRec = null; }
-    };
 
     // 📰 Güncel olaylar destesi (AI üretir, Akademi kartlarına eklenir)
     O2.acadNewsDeck = async () => {

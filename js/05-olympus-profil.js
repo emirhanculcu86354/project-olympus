@@ -91,7 +91,7 @@ window.renderProgressGallery = function () {
 
     container.innerHTML = '';
     if (photos.length === 0) {
-        container.innerHTML = '<p style="color:#888; font-size:12px; margin:auto; padding:20px 0; font-style:italic;">Formunu belgelemek için bir fotoğraf ekle.</p>';
+        container.innerHTML = '<p style="color:var(--x-text-3); font-size:12px; margin:auto; padding:20px 0;">Formunu belgelemek için bir fotoğraf ekle.</p>';
         return;
     }
 
@@ -276,7 +276,7 @@ window.loadProfileData = function () {
     grid.innerHTML = '';
 
     if (!p) {
-        grid.innerHTML = '<p style="color:#888; font-size:12px; grid-column:span 2; text-align:center;">Ölçüm verisi yok. Takip merkezinden girin.</p>';
+        grid.innerHTML = '<p style="color:var(--x-text-3); font-size:12px; grid-column:span 2; text-align:center;">Ölçüm verisi yok. Takip merkezinden girin.</p>';
     } else {
         const metrics = [
             { key: 'w', label: 'Kilo', unit: 'kg' },
@@ -313,7 +313,7 @@ window.loadProfileData = function () {
                 grid.innerHTML += `
                     <div class="read-only-stat">
                         <span>${m.label}</span> 
-                        <strong style="color:var(--goldnova); font-size:18px;">${currentVal} <small style="font-size:11px; color:#888;">${m.unit}</small></strong>
+                        <strong style="color:var(--goldnova); font-size:18px;">${currentVal} <small style="font-size:11px; color:var(--x-text-3);">${m.unit}</small></strong>
                         ${trendHTML}
                     </div>
                 `;
@@ -339,27 +339,27 @@ window.openAnatomy = function () {
     container.innerHTML = `
         <div style="margin-bottom: 25px;">
             <h4 style="color:var(--goldnova); font-size:12px; margin-bottom:5px;">AĞIRLIK DEĞİŞİMİ (KG)</h4>
-            <div style="position: relative; height: 160px; background:#151515; padding:10px; border-radius:10px;"><canvas id="chart-weight"></canvas></div>
+            <div style="position: relative; height: 160px; background:var(--x-surface); padding:10px; border-radius:10px;"><canvas id="chart-weight"></canvas></div>
         </div>
         <div style="margin-bottom: 25px;">
             <h4 style="color:var(--goldnova); font-size:12px; margin-bottom:5px;">ADIM & KARDİYO (GÜNLÜK)</h4>
-            <div style="position: relative; height: 160px; background:#151515; padding:10px; border-radius:10px;"><canvas id="chart-cardio"></canvas></div>
+            <div style="position: relative; height: 160px; background:var(--x-surface); padding:10px; border-radius:10px;"><canvas id="chart-cardio"></canvas></div>
         </div>
         <div style="margin-bottom: 25px;">
             <h4 style="color:var(--goldnova); font-size:12px; margin-bottom:5px;">UYKU & TOPARLANMA (SAAT)</h4>
-            <div style="position: relative; height: 160px; background:#151515; padding:10px; border-radius:10px;"><canvas id="chart-sleep"></canvas></div>
+            <div style="position: relative; height: 160px; background:var(--x-surface); padding:10px; border-radius:10px;"><canvas id="chart-sleep"></canvas></div>
         </div>
         <div style="margin-bottom: 25px;">
             <h4 style="color:var(--goldnova); font-size:12px; margin-bottom:5px;">GÜNLÜK KALORİ (KCAL)</h4>
-            <div style="position: relative; height: 160px; background:#151515; padding:10px; border-radius:10px;"><canvas id="chart-cal"></canvas></div>
+            <div style="position: relative; height: 160px; background:var(--x-surface); padding:10px; border-radius:10px;"><canvas id="chart-cal"></canvas></div>
         </div>
         <div style="margin-bottom: 25px;">
             <h4 style="color:var(--goldnova); font-size:12px; margin-bottom:5px;">YAĞ ORANI (%)</h4>
-            <div style="position: relative; height: 160px; background:#151515; padding:10px; border-radius:10px;"><canvas id="chart-fat"></canvas></div>
+            <div style="position: relative; height: 160px; background:var(--x-surface); padding:10px; border-radius:10px;"><canvas id="chart-fat"></canvas></div>
         </div>
         <div style="margin-bottom: 25px;">
             <h4 style="color:var(--goldnova); font-size:12px; margin-bottom:5px;">İDMAN HACMİ (1RM)</h4>
-            <div style="position: relative; height: 160px; background:#151515; padding:10px; border-radius:10px;"><canvas id="chart-volume"></canvas></div>
+            <div style="position: relative; height: 160px; background:var(--x-surface); padding:10px; border-radius:10px;"><canvas id="chart-volume"></canvas></div>
         </div>
     `;
 
@@ -503,11 +503,11 @@ window.updateAnatomyView = function () {
             });
 
             if (filteredList.length === 0) {
-                listEl.innerHTML = '<li style="color:#888;">Henüz dinlenik durumdasın.</li>';
+                listEl.innerHTML = '<li style="color:var(--x-text-3);">Henüz dinlenik durumdasın.</li>';
             } else {
                 filteredList.forEach(item => {
                     let statusIcon = item.state === 'red' ? '🔥 Kırmızı' : (item.state === 'orange' ? '⚡ Turuncu' : '✅ Yeşil');
-                    listEl.innerHTML += `<li style="border-bottom: 1px dashed #333; padding: 4px 0;"><strong>${item.name}:</strong> <span style="color:#aaa; font-size:11px;">${statusIcon}</span></li>`;
+                    listEl.innerHTML += `<li style="border-bottom: 1px dashed var(--x-line-2); padding: 4px 0;"><strong>${item.name}:</strong> <span style="color:var(--x-text-2); font-size:11px;">${statusIcon}</span></li>`;
                 });
             }
         }

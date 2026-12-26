@@ -195,7 +195,7 @@
                 <small style="font-size:11px;color:var(--o2-text-3)">Son 8 haftanın seans sayısı · ${num(m.weeks.reduce((a, w) => a + w.km, 0))} km kardiyo</small>
             </div>
             <div class="o2-section-head"><h3>Mülakat hazırlığı</h3></div>
-            <div class="o2-card">${cells([['Bilinen kart', `${m.prep.known}/${m.prep.qTotal}`], ['Rütbe testi', m.quiz ? `${m.quiz}/10` : '—'], ['AI mülakat', m.ai.length ? `${m.ai[m.ai.length - 1].score}` : '—'], ['Son 14 gün', `${m.prep.active} gün`]])}
+            <div class="o2-card">${cells([['Bilinen kart', `${m.prep.known}/${m.prep.qTotal}`], ['Rütbe testi', m.quiz ? `${m.quiz}/10` : '—'], ['Son mülakat', m.ai.length ? `${m.ai[m.ai.length - 1].score}` : '—'], ['Son 14 gün', `${m.prep.active} gün`]])}
                 ${m.weightsText ? `<p class="o2-rep-note">${esc(m.weightsText)}</p>` : ''}</div>`);
     };
 
@@ -251,7 +251,7 @@
                 ${m.weights.length > 1 ? `<div style="margin-top:10px;font-size:11px;color:${C.muted}">Son tartımlar (kg)</div>${kpis(m.weights.slice(-5).map(w => [shortDate(w.d), num(w.v)]))}` : ''}
                 ${vbars(m.weeks.map(w => ({ h: w.sessions, top: w.sessions, label: w.label, c: T.accent })), 60)}<div style="margin-top:6px;font-size:11px;color:${C.muted}">Haftalık seans sayısı · 8 haftada ${num(m.weeks.reduce((a, w) => a + w.km, 0))} km kardiyo</div>`)}
             ${h('Mülakat hazırlığı')}${card(`${kpis([['Bilinen kart', `${m.prep.known}/${m.prep.qTotal}`], ['Rütbe testi', m.quiz ? `${m.quiz}/10` : '—'], ['Çalışılan gün (14)', m.prep.active]])}
-                ${m.ai.length ? `<div style="margin-top:10px;font-size:11px;color:${C.muted}">AI mülakat puanları</div>${vbars(m.ai.map(x => ({ h: x.score, top: x.score, label: shortDate(O2.parseDate(x.d)), c: T.accent })), 60)}` : ''}
+                ${m.ai.length ? `<div style="margin-top:10px;font-size:11px;color:${C.muted}">Mülakat Salonu puanları</div>${vbars(m.ai.map(x => ({ h: x.score, top: x.score, label: shortDate(O2.parseDate(x.d)), c: T.accent })), 60)}` : ''}
                 ${m.weightsText ? p(`<b>Puanlama:</b> ${esc(m.weightsText)}`) : ''}`)}
             ${m.next.length ? h('Sıradaki aşamalar') + card(m.next.slice(0, 5).map(x => p(`<b style="color:${C.text}">${esc(x.label)}</b> · ${esc(x.text)}${x.est ? ' (tahmin)' : ''}`)).join('')) : ''}`;
     }

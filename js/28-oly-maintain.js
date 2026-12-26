@@ -47,14 +47,16 @@ function renderMaintTab(tab) {
     let html = '';
 
     const getPrioColor = (p) => p === 'kritik' ? 'var(--m-red)' : (p === 'orta' ? 'var(--m-amber)' : 'var(--m-muted)');
-    const getStatusColor = (s) => s === 'tamamlandı' ? 'var(--m-green)' : (s === 'devam ediyor' ? 'var(--m-blue)' : '#6B4FA0');
+    const getStatusColor = (s) => s === 'tamamlandı' ? 'var(--m-green)' : (s === 'devam ediyor' ? 'var(--m-blue)' : '#b9a5f5');
 
-    if (tab === 'home') {
+    if (tab === 'home' || tab === 'isler') {
+        const isHome = tab === 'home';
+        const open = maintWorkOrders.filter(wo => wo.durum !== 'tamamlandı').length;
         html += `
-            <div style="padding: 16px; background: var(--m-ink); color: #fff; width: 100%; box-sizing: border-box;">
-                <div style="font-size: 22px; font-weight: 700;">2 açık iş emrin var</div>
+            <div style="padding: 16px; background: var(--x-surface); color: var(--x-text); width: 100%; box-sizing: border-box;">
+                <div style="font-size: 22px; font-weight: 700;">${isHome ? `${open} açık iş emrin var` : 'Tüm iş emirleri'}</div>
             </div>
-            <div class="maint-section-title">ÖNCELİKLİ İŞLER</div>
+            <div class="maint-section-title">${isHome ? 'Öncelikli işler' : `${maintWorkOrders.length} kayıt`}</div>
         `;
         maintWorkOrders.forEach(wo => {
             html += `
@@ -62,7 +64,7 @@ function renderMaintTab(tab) {
                     <div class="maint-wo-prio-bar" style="background: ${getPrioColor(wo.oncelik)}"></div>
                     <div style="flex: 1; min-width: 0;">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                            <span style="font-family: monospace; font-size: 11.5px; color: var(--m-muted);">${wo.id}</span>
+                            <span style="font-family: var(--x-font); font-size: 11.5px; color: var(--m-muted);">${wo.id}</span>
                             <span class="maint-pill" style="background: ${getStatusColor(wo.durum)}">${wo.durum}</span>
                         </div>
                         <div style="font-size: 14.5px; font-weight: 600; color: var(--m-ink);">${wo.ekipman}</div>
@@ -77,7 +79,7 @@ function renderMaintTab(tab) {
         html += `
             <div style="padding: 16px;">
                 <div class="maint-section-title" style="padding: 0 0 8px 0;">EKİPMAN</div>
-                <select style="width: 100%; border: 1px solid var(--m-line); border-radius: 8px; padding: 12px; margin-bottom: 16px; background: #fff; font-size: 15px; color: var(--m-ink); outline: none;">
+                <select style="width: 100%; border: 1px solid var(--m-line); border-radius: 8px; padding: 12px; margin-bottom: 16px; background: var(--x-surface); font-size: 15px; color: var(--m-ink); outline: none;">
                     <option>Ekipman seçin...</option>
                     <option>Chiller-1</option>
                     <option>VRV-3 Dış Ünite</option>
@@ -85,15 +87,15 @@ function renderMaintTab(tab) {
 
                 <div class="maint-section-title" style="padding: 0 0 8px 0;">ÖNCELİK</div>
                 <div style="display: flex; gap: 8px; margin-bottom: 16px;">
-                    <button style="flex: 1; border: 1.5px solid var(--m-line); background: #fff; color: var(--m-ink); border-radius: 8px; padding: 10px 0; font-weight: 700;">Düşük</button>
-                    <button style="flex: 1; border: 1.5px solid var(--m-amber); background: var(--m-amber); color: #fff; border-radius: 8px; padding: 10px 0; font-weight: 700;">Orta</button>
-                    <button style="flex: 1; border: 1.5px solid var(--m-line); background: #fff; color: var(--m-ink); border-radius: 8px; padding: 10px 0; font-weight: 700;">Kritik</button>
+                    <button style="flex: 1; border: 1.5px solid var(--m-line); background: var(--x-surface); color: var(--m-ink); border-radius: 8px; padding: 10px 0; font-weight: 700;">Düşük</button>
+                    <button style="flex: 1; border: 1.5px solid var(--m-amber); background: var(--m-amber); color: #101014; border-radius: 8px; padding: 10px 0; font-weight: 700;">Orta</button>
+                    <button style="flex: 1; border: 1.5px solid var(--m-line); background: var(--x-surface); color: var(--m-ink); border-radius: 8px; padding: 10px 0; font-weight: 700;">Kritik</button>
                 </div>
 
                 <div class="maint-section-title" style="padding: 0 0 8px 0;">AÇIKLAMA</div>
-                <textarea placeholder="Arızayı tarif edin..." style="width: 100%; min-height: 100px; border: 1px solid var(--m-line); border-radius: 8px; padding: 12px; background: #fff; font-size: 15px; color: var(--m-ink); outline: none; resize: vertical; margin-bottom: 20px; box-sizing: border-box;"></textarea>
+                <textarea placeholder="Arızayı tarif edin..." style="width: 100%; min-height: 100px; border: 1px solid var(--m-line); border-radius: 8px; padding: 12px; background: var(--x-surface); font-size: 15px; color: var(--m-ink); outline: none; resize: vertical; margin-bottom: 20px; box-sizing: border-box;"></textarea>
 
-                <button style="width: 100%; background: var(--m-red); color: #fff; border: none; border-radius: 8px; padding: 14px 0; font-size: 14.5px; font-weight: 700; cursor: pointer;">Arızayı Bildir</button>
+                <button style="width: 100%; background: var(--m-red); color: #101014; border: none; border-radius: 8px; padding: 14px 0; font-size: 14.5px; font-weight: 700; cursor: pointer;">Arızayı Bildir</button>
             </div>
         `;
     }
@@ -107,7 +109,7 @@ function renderMaintTab(tab) {
                         <div style="font-size: 14.5px; font-weight: 600; color: var(--m-ink);">${p.ad}</div>
                         <div style="font-size: 12px; color: ${isLow ? 'var(--m-red)' : 'var(--m-muted)'}; margin-top: 4px; font-weight: ${isLow ? '700' : '400'};">${p.stok} adet stokta ${isLow ? '— kritik!' : ''}</div>
                     </div>
-                    <button style="border: 1px solid var(--m-blue); color: var(--m-blue); background: #fff; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">+ Talep</button>
+                    <button style="border: 1px solid var(--m-blue); color: var(--m-blue); background: var(--x-surface); border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">+ Talep</button>
                 </div>
             `;
         });

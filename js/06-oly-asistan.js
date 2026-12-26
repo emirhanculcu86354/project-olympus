@@ -10,6 +10,8 @@ window.handleOlyKey = function (event) {
     }
 };
 
+// Sohbetin son mesajları: Oly önceki soruyu hatırlasın
+let olyHistory = [];
 window.sendOlyMessage = async function () {
     const input = document.getElementById('oly-input');
     const text = input.value.trim();
@@ -18,18 +20,22 @@ window.sendOlyMessage = async function () {
     // Kullanıcı mesajını ekrana yaz
     appendOlyMessage(text, 'oly-user');
     input.value = '';
+    olyHistory = [...olyHistory, { role: 'user', text }].slice(-11);
+    if (olyHistory[0].role === 'model') olyHistory.shift();
 
     // "Oly yazıyor..." animasyonu ekle
     const typingIndicator = appendOlyMessage('Oly düşünüyor...', 'oly-typing');
 
     try {
         // GERÇEK GEMINI API ENTEGRASYONU
-        const responseText = await askGeminiAI(text);
+        const responseText = await askGeminiAI('', { system: OLY_SYSTEM, messages: olyHistory });
+        olyHistory.push({ role: 'model', text: responseText });
         typingIndicator.remove(); // Göstergeyi sil
         appendOlyMessage(responseText, 'oly-ai');
     } catch (error) {
         typingIndicator.remove();
-        appendOlyMessage('Ufak bir bağlantı sorunu yaşadım. Tekrar dener misin?', 'oly-ai');
+        olyHistory.pop();
+        appendOlyMessage(error.message || 'Ufak bir bağlantı sorunu yaşadım. Tekrar dener misin?', 'oly-ai');
         console.error(error);
     }
 };
@@ -38,7 +44,7 @@ function appendOlyMessage(text, className) {
     const container = document.getElementById('oly-messages-container');
     const msg = document.createElement('div');
     msg.className = `oly-message ${className}`;
-    msg.innerHTML = text;
+    msg.innerHTML = escapeHTML(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[*-]\s+/gm, '• ').replace(/\n/g, '<br>');
     container.appendChild(msg);
     scrollToBottomOly();
     return msg;
@@ -51,60 +57,71 @@ function scrollToBottomOly() {
 
 // OLY AYARLARINI GÜNCELLEME
 window.updateOlyKey = function () {
+    if (window.O2 && O2.geminiKeySheet) return O2.geminiKeySheet();
     const newKey = prompt("Lütfen Gemini API anahtarınızı girin:", localStorage.getItem('OLY_API_KEY') || "");
-    if (newKey) {
-        localStorage.setItem('OLY_API_KEY', newKey);
-        alert("Anahtar güncellendi! Oly artık hazır.");
-    }
+    if (newKey) localStorage.setItem('OLY_API_KEY', newKey.trim());
 };
 
-// OLY AI MOTORU (GEMINI 3.5 FLASH - En Güncel Sürüm)
-async function askGeminiAI(userPrompt) {
-    let apiKey = localStorage.getItem('OLY_API_KEY');
+// ==========================================
+// 🤖 GEMINI MOTORU
+// ==========================================
+// Rol ve sınırlar her zaman çağıranın verdiği "system" metniyle belirlenir. Spor asistanı Oly'nin talimatı yalnızca
+// Oly sohbetinde kullanılır; başka özelliklere (mülakat, plan, diyet) eklenmez.
+const OLY_SYSTEM = "Sen Olympus Training uygulamasının asistanı Oly'sin. Fitness, beslenme, anatomi, antrenman programı ve motivasyon konularında Türkçe, samimi ve net cevap ver. Kısa paragraflar kullan. Tıbbi teşhis koyma; ağrı ve sakatlıkta doktora yönlendir.";
+const GEMINI_NEUTRAL = "Türkçe yanıt ver. İstenen role, biçime ve uzunluğa tam uy. Emin olmadığın bilgiyi uydurma.";
+// İlk yanıt veren model hatırlanır; model kaldırılırsa (404) sıradaki denenir
+const GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash'];
+let geminiModel = localStorage.getItem('OLY_GEMINI_MODEL');
 
-    if (!apiKey || apiKey === "null") {
+// opts: system (rol) · messages [{ role: 'user' | 'model', text }] (verilirse prompt sona eklenir) · json · temperature · parts (görsel) · key
+async function askGeminiAI(prompt, opts = {}) {
+    const key = (opts.key || localStorage.getItem('OLY_API_KEY') || '').trim();
+    if (!key || key === 'null') {
         updateOlyKey();
-        apiKey = localStorage.getItem('OLY_API_KEY');
+        throw new Error('Yapay zekâ için önce Gemini anahtarını gir.');
     }
+    const contents = (opts.messages || []).map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+    if (prompt) contents.push({ role: 'user', parts: [{ text: prompt }, ...(opts.parts || [])] });
+    const generationConfig = {};
+    if (opts.temperature !== undefined) generationConfig.temperature = opts.temperature;
+    if (opts.json) generationConfig.responseMimeType = 'application/json';
+    const body = JSON.stringify({ systemInstruction: { parts: [{ text: opts.system || GEMINI_NEUTRAL }] }, contents, generationConfig });
 
-    if (!apiKey) throw new Error("Anahtar girilmedi.");
-
-    apiKey = apiKey.trim();
-
-    const systemInstruction = "Sen Project Olympus uygulamasının resmi yapay zeka asistanı Oly'sin. Görevin kullanıcılara sadece fitness, beslenme, anatomi, idman programları ve motivasyon konularında destek olmaktır. Türkçe, samimi ve net cevaplar ver.";
-
-    // DİKKAT: Modeli listedeki en güncel sürüm olan 'gemini-3.5-flash' olarak değiştirdik!
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
-
-    try {
-        const response = await fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                contents: [
-                    {
-                        role: "user",
-                        parts: [{ text: `${systemInstruction}\n\nSoru: ${userPrompt}` }]
-                    }
-                ]
-            })
-        });
-
-        if (!response.ok) {
-            const errorData = await response.json();
-            console.error("Google API Detaylı Hata:", errorData);
-            throw new Error(`Bağlantı hatası: ${response.status} - Hata detayı için F12 konsoluna bak.`);
+    const models = [...new Set([geminiModel, ...GEMINI_MODELS].filter(Boolean))];
+    for (const model of models) {
+        const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 45000);
+        let res;
+        try {
+            res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body, signal: abort.signal
+            });
+        } catch (e) {
+            throw new Error(abort.signal.aborted ? 'Yapay zekâ zamanında yanıt vermedi. Tekrar dene.' : 'Yapay zekâya ulaşılamadı. İnternet bağlantını kontrol et.');
+        } finally { clearTimeout(timer); }
+        if (res.status === 404) continue;
+        if (!res.ok) {
+            const detail = await res.json().catch(() => ({}));
+            console.error('Gemini hatası:', res.status, detail);
+            const reason = JSON.stringify(detail);
+            if (/API_KEY_INVALID|API key/i.test(reason) || res.status === 401 || res.status === 403) throw new Error('Gemini anahtarın geçersiz ya da yetkisiz. Ayarlar → Yapay zekâ anahtarı bölümünden yenile.');
+            if (res.status === 429) throw new Error('Gemini kullanım sınırına ulaştın. Biraz bekleyip tekrar dene.');
+            if (res.status >= 500) throw new Error('Gemini şu an yoğun. Birazdan tekrar dene.');
+            throw new Error(`Yapay zekâ isteği kabul etmedi (${res.status}).`);
         }
-
-        const data = await response.json();
-        return data.candidates[0].content.parts[0].text;
-
-    } catch (error) {
-        console.error("Oly Motor Hatası:", error);
-        throw error;
+        const data = await res.json();
+        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+        const text = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();
+        if (!text) throw new Error('Yapay zekâ boş yanıt verdi. Soruyu değiştirip tekrar dene.');
+        if (geminiModel !== model) { geminiModel = model; localStorage.setItem('OLY_GEMINI_MODEL', model); }
+        return text;
     }
+    throw new Error('Kullanılabilir Gemini modeli bulunamadı. Uygulamanın güncellenmesi gerekiyor.');
+}
+// JSON isteyen çağrılar: kod bloğu ya da fazladan metin gelse de nesneyi/diziyi ayıklar
+async function askGeminiJSON(prompt, opts = {}) {
+    const text = await askGeminiAI(prompt, { ...opts, json: true });
+    const m = text.match(/[{[][\s\S]*[}\]]/);
+    try { return JSON.parse(m ? m[0] : text); } catch (e) { throw new Error('Yapay zekânın yanıtı okunamadı. Tekrar dene.'); }
 }
 
 // ==========================================

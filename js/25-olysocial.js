@@ -90,16 +90,16 @@ window.publishSocialPost = function() {
             <div class="social-post-header">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <img src="${myAvatar}" style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
-                    <span style="font-weight: 700; font-size: 14px; color: #111;">${myName}</span>
+                    <span style="font-weight: 700; font-size: 14px; color: var(--x-text);">${myName}</span>
                 </div>
-                <span style="color: #888; font-weight: bold; letter-spacing: 2px;">...</span>
+                <span style="color: var(--x-text-2); font-weight: bold; letter-spacing: 2px;">...</span>
             </div>
             <img src="${postImg}" class="social-post-img" style="max-height:400px;">
             <div class="social-post-body">
-                <p style="margin: 0 0 10px 0; font-size: 13px; color: #333; line-height: 1.5;">${caption}</p>
-                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #888;">
-                    <span style="font-weight: 600; cursor:pointer;" onclick="openSocialComments()">💬 <span class="comment-count">0</span> comments</span>
-                    <span style="font-weight: 600; display:flex; align-items:center; gap:5px; cursor:pointer;" onclick="likeSocialPost(this)"><span class="like-count">0</span> likes <span class="like-icon" style="color: #ff4069; font-size: 16px; transition: 0.2s;">🤍</span></span>
+                <p style="margin: 0 0 10px 0; font-size: 13px; color: var(--x-text); line-height: 1.5;">${caption}</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--x-text-2);">
+                    <span style="font-weight: 600; cursor:pointer;" onclick="openSocialComments()">💬 <span class="comment-count">0</span> yorum</span>
+                    <span style="font-weight: 600; display:flex; align-items:center; gap:5px; cursor:pointer;" onclick="likeSocialPost(this)"><span class="like-count">0</span> beğeni <span class="like-icon" style="color: #ff4069; font-size: 16px; transition: 0.2s;">🤍</span></span>
                 </div>
             </div>
         </div>
@@ -177,9 +177,9 @@ window.sendSocialComment = function() {
         list.innerHTML += `
             <div style="display:flex; gap:10px; animation: slideInRight 0.3s ease;">
                 <img src="${myAvatar}" style="width:30px; height:30px; border-radius:50%; object-fit:cover;">
-                <div style="background:#f0f2f5; padding:10px; border-radius:12px; border-top-left-radius:2px;">
-                    <strong style="font-size:12px; color:#111;">${myName}</strong>
-                    <p style="margin:2px 0 0 0; font-size:12px; color:#333;">${text}</p>
+                <div style="background:var(--x-surface-2); padding:10px; border-radius:12px; border-top-left-radius:2px;">
+                    <strong style="font-size:12px; color:var(--x-text);">${myName}</strong>
+                    <p style="margin:2px 0 0 0; font-size:12px; color:var(--x-text);">${text}</p>
                 </div>
             </div>
         `;
@@ -232,19 +232,19 @@ window.openSocialFollowList = async function(typeTitle) {
     // Küçük harfe çevirip veritabanındaki (following / followers) anahtar kelimesini buluyoruz
     const dbKey = typeTitle.toLowerCase(); 
 
-    listContainer.innerHTML = '<p style="color:#888; font-size:12px; text-align:center; margin-top:20px;">Yükleniyor...</p>';
+    listContainer.innerHTML = '<p style="color:var(--x-text-2); font-size:12px; text-align:center; margin-top:20px;">Yükleniyor...</p>';
 
     try {
         const myDoc = await db.collection("users").doc(auth.currentUser.uid).get();
         if (!myDoc.exists) {
-            listContainer.innerHTML = '<p style="color:#888; font-size:12px; text-align:center;">Liste boş.</p>';
+            listContainer.innerHTML = '<p style="color:var(--x-text-2); font-size:12px; text-align:center;">Liste boş.</p>';
             return;
         }
 
         const listIds = myDoc.data()[dbKey] || [];
 
         if (listIds.length === 0) {
-            listContainer.innerHTML = '<p style="color:#888; font-size:12px; text-align:center;">Kimse bulunamadı.</p>';
+            listContainer.innerHTML = '<p style="color:var(--x-text-2); font-size:12px; text-align:center;">Kimse bulunamadı.</p>';
             return;
         }
 
@@ -258,7 +258,7 @@ window.openSocialFollowList = async function(typeTitle) {
                 // Eğer "Takip Ettiklerim (Following)" açıldıysa Remove (Takipten Çık) butonu koyalım
                 let actionBtn = '';
                 if(dbKey === 'following') {
-                    actionBtn = `<button onclick="unfollowUserFromSocial('${uid}')" style="background:#f0f2f5; border:none; color:#ff4444; padding:6px 15px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer;">Unfollow</button>`;
+                    actionBtn = `<button onclick="unfollowUserFromSocial('${uid}')" style="background:var(--x-surface-2); border:none; color:#ff4444; padding:6px 15px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer;">Unfollow</button>`;
                 }
 
                 listContainer.innerHTML += `
@@ -266,7 +266,7 @@ window.openSocialFollowList = async function(typeTitle) {
                         <div style="display:flex; align-items:center; gap:10px;">
                             <img src="${escapeHTML(uData.photo || 'icon.png')}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
                             <div>
-                                <h4 style="margin:0; font-size:14px; color:#111;">${escapeHTML(uData.name)}</h4>
+                                <h4 style="margin:0; font-size:14px; color:var(--x-text);">${escapeHTML(uData.name)}</h4>
                             </div>
                         </div>
                         ${actionBtn}
@@ -423,8 +423,8 @@ window.loadSocialInboxFriends = async function() {
     
     if (!activeStoriesContainer || !chatListContainer) return;
 
-    activeStoriesContainer.innerHTML = '<p style="color:#aaa; font-size:11px; padding:10px;">Yükleniyor...</p>';
-    chatListContainer.innerHTML = '<p style="color:#aaa; font-size:11px; text-align:center; margin-top:20px;">Sohbetler yükleniyor...</p>';
+    activeStoriesContainer.innerHTML = '<p style="color:var(--x-text-2); font-size:11px; padding:10px;">Yükleniyor...</p>';
+    chatListContainer.innerHTML = '<p style="color:var(--x-text-2); font-size:11px; text-align:center; margin-top:20px;">Sohbetler yükleniyor...</p>';
 
     try {
         const myDoc = await db.collection("users").doc(auth.currentUser.uid).get();
@@ -446,19 +446,19 @@ window.loadSocialInboxFriends = async function() {
         htmlStories += `
             <div class="social-story-node" onclick="openSocialChat('${myUid}', 'Saved Notes', '${myAvatar}')">
                 <div class="story-ring active"><img src="${myAvatar}"></div>
-                <span class="story-name">You</span>
+                <span class="story-name">Sen</span>
                 <div class="online-dot" style="background:#27ae60;"></div>
             </div>
         `;
         
         htmlChats += `
-            <div class="social-chat-item" onclick="openSocialChat('${myUid}', 'Saved Notes', '${myAvatar}')" style="background: rgba(75, 107, 251, 0.05); border-left: 3px solid #4b6bfb; cursor:pointer;">
+            <div class="social-chat-item" onclick="openSocialChat('${myUid}', 'Saved Notes', '${myAvatar}')" style="background: rgba(75, 107, 251, 0.05); border-left: 3px solid var(--goldnova); cursor:pointer;">
                 <img src="${myAvatar}">
                 <div class="chat-info">
                     <div style="display: flex; justify-content: space-between;">
-                        <h4 style="color:#4b6bfb;">Saved Notes</h4><span class="time">Şimdi</span>
+                        <h4 style="color:var(--goldnova);">Saved Notes</h4><span class="time">Şimdi</span>
                     </div>
-                    <p style="color: #111; font-weight: bold;">Kendine not bırak 📝</p>
+                    <p style="color: var(--x-text); font-weight: bold;">Kendine not bırak 📝</p>
                 </div>
             </div>
         `;
@@ -489,7 +489,7 @@ window.loadSocialInboxFriends = async function() {
                                 <div style="display: flex; justify-content: space-between;">
                                     <h4>${safeName}</h4><span class="time">Sohbet</span>
                                 </div>
-                                <p style="color: #888;">Mesajlaşmak için dokun...</p>
+                                <p style="color: var(--x-text-2);">Mesajlaşmak için dokun...</p>
                             </div>
                         </div>
                     `;
@@ -550,7 +550,7 @@ window.closeSocialChat = function() {
 // 4. FIREBASE MESAJ DİNLEYİCİSİ (CANLI AKIŞ)
 window.listenForSocialChatMessages = function(chatId) {
     const container = document.getElementById('social-chat-messages');
-    container.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; margin-top:20px;">Sohbet yükleniyor...</p>';
+    container.innerHTML = '<p style="text-align:center; color:var(--x-text-2); font-size:12px; margin-top:20px;">Sohbet yükleniyor...</p>';
 
     // Varsa eski dinleyiciyi temizle
     if (socialChatUnsubscribe) socialChatUnsubscribe();
@@ -562,7 +562,7 @@ window.listenForSocialChatMessages = function(chatId) {
             container.innerHTML = '';
 
             if (snapshot.empty) {
-                container.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; margin-top:20px;">İlk mesajı gönder!</p>';
+                container.innerHTML = '<p style="text-align:center; color:var(--x-text-2); font-size:12px; margin-top:20px;">İlk mesajı gönder!</p>';
                 return;
             }
 
@@ -585,7 +585,7 @@ window.listenForSocialChatMessages = function(chatId) {
                         <div class="social-chat-bubble ${bubbleClass}">
                             ${formattedText}
                         </div>
-                        <span style="font-size:10px; color:#aaa; margin-top:4px;">${timeStr} ${isMe ? '✓✓' : ''}</span>
+                        <span style="font-size: 11.5px; color:var(--x-text-2); margin-top:4px;">${timeStr} ${isMe ? '✓✓' : ''}</span>
                     </div>
                 `;
 
@@ -634,7 +634,7 @@ window.sendSocialChatMessage = async function() {
             <div class="social-chat-bubble social-chat-sent" style="animation: slideInRight 0.3s ease;">
                 ${text.replace(/\n/g, '<br>')}
             </div>
-            <span style="font-size:10px; color:#aaa; margin-top:4px;">Şimdi ✓✓</span>
+            <span style="font-size: 11.5px; color:var(--x-text-2); margin-top:4px;">Şimdi ✓✓</span>
         </div>
     `;
     
@@ -670,7 +670,7 @@ window.sendSocialChatMessage = async function() {
                     <div class="social-chat-bubble social-chat-received" style="animation: slideInRight 0.3s ease;">
                         ${replyMsg}
                     </div>
-                    <span style="font-size:10px; color:#aaa; margin-top:4px;">Şimdi</span>
+                    <span style="font-size: 11.5px; color:var(--x-text-2); margin-top:4px;">Şimdi</span>
                 </div>
             `;
             msgContainer.scrollTop = msgContainer.scrollHeight;

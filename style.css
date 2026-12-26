@@ -6625,7 +6625,7 @@ body.polis-theme {
    💳 MOCKUP BANKA UYGULAMASI (KUSURSUZ TASARIM & YÜZEN CAM NAV)
    ========================================== */
 .bank-wrapper {
-    background-color: #ffffff !important;
+    background-color: var(--x-surface) !important;
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -6741,7 +6741,7 @@ body.polis-theme {
 
 /* Beyaz İşlem Kartı Alanı */
 .bank-transactions-sec {
-    background-color: #ffffff;
+    background-color: var(--x-surface);
     border-radius: 0;
     /* Dalga hallediyor, yanlardan sızıntı yapmasın diye sıfırlandı */
     flex: 1;
@@ -6767,7 +6767,7 @@ body.polis-theme {
 
 .bank-trans-title {
     font-weight: 700;
-    color: #125e5e;
+    color: #6fd6cc;
     font-size: 16px;
 }
 
@@ -6794,13 +6794,13 @@ body.polis-theme {
 .bank-trans-icon {
     width: 45px;
     height: 45px;
-    background-color: #f0f4f4;
+    background-color: var(--x-surface-2);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 18px;
-    color: #666;
+    color: var(--x-text-2);
     flex-shrink: 0;
 }
 
@@ -6816,28 +6816,28 @@ body.polis-theme {
 .bank-trans-name {
     font-size: 14px;
     font-weight: 700;
-    color: #333;
+    color: var(--x-text);
     margin-bottom: 4px;
 }
 
 .bank-trans-date {
     font-size: 11px;
-    color: #999;
+    color: var(--x-text-2);
     font-weight: 500;
 }
 
 .bank-trans-amount {
     font-size: 15px;
     font-weight: 800;
-    color: #333;
+    color: var(--x-text);
 }
 
 .bank-trans-amount.negative {
-    color: #333;
+    color: var(--x-text);
 }
 
 .bank-trans-amount.positive {
-    color: #125e5e;
+    color: #6fd6cc;
 }
 
 /* 💳 KARTLAR VE İSTATİSTİKLER */
@@ -6874,7 +6874,7 @@ body.polis-theme {
 
 .bank-list-title {
     font-weight: 700;
-    color: #125e5e;
+    color: #6fd6cc;
     font-size: 16px;
 }
 
@@ -6913,7 +6913,7 @@ body.polis-theme {
     border: none;
     padding: 6px 14px;
     border-radius: 12px;
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -6947,13 +6947,13 @@ body.polis-theme {
 .bank-donut-inner {
     width: 54px;
     height: 54px;
-    background: #ffffff;
+    background: var(--x-surface);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 13px;
-    color: #333;
+    color: var(--x-text);
     font-weight: bold;
 }
 
@@ -7000,7 +7000,7 @@ body.polis-theme {
 }
 
 .bank-nav-btn.active {
-    color: #125e5e;
+    color: #6fd6cc;
     /* Turkuaz Tema Rengi */
 }
 
@@ -7012,7 +7012,7 @@ body.polis-theme {
 }
 
 .bank-nav-btn .text {
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: 700;
 }
 
@@ -7036,10 +7036,10 @@ body.polis-theme {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background: #fff;
+    background: var(--x-surface);
     padding: 10px 15px;
     border-radius: 12px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--x-line-2);
     cursor: pointer;
     transition: 0.2s;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
@@ -7047,14 +7047,14 @@ body.polis-theme {
 
 .bank-trans-item:active {
     transform: scale(0.97);
-    background: #f9f9f9;
+    background: var(--x-surface-2);
 }
 
 /* Bekleyen İşlem Stili */
 .bank-trans-item.pending {
     opacity: 0.7;
-    border: 1px dashed #ccc;
-    background: #fafafa;
+    border: 1px dashed var(--x-line-2);
+    background: var(--x-surface-2);
 }
 
 /* Kartlar Sayfası Düzeni */
@@ -7095,7 +7095,7 @@ body.polis-theme {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background: #fff;
+    background: var(--x-surface);
     padding: 15px;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
@@ -7143,7 +7143,7 @@ body.polis-theme {
 }
 
 .bar-lbl {
-    font-size: 10px;
+    font-size: 11.5px;
     color: #a0a0a0;
     font-weight: bold;
 }
@@ -7178,10 +7178,10 @@ body.polis-theme {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background: #fff;
+    background: var(--x-surface);
     padding: 12px 15px;
     border-radius: 16px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--x-line-2);
     cursor: pointer;
     transition: 0.2s;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
@@ -7190,12 +7190,12 @@ body.polis-theme {
 
 .bank-trans-item:active {
     transform: scale(0.97);
-    background: #f9f9f9;
+    background: var(--x-surface-2);
 }
 
 .bank-trans-item.pending {
     opacity: 0.8;
-    border: 1px dashed #ccc;
+    border: 1px dashed var(--x-line-2);
     background: #fcfcfc;
 }
 
@@ -7258,7 +7258,7 @@ body.polis-theme {
 
 .bank-trans-item:active {
     transform: scale(0.95);
-    background: #f0f4f4;
+    background: var(--x-surface-2);
 }
 
 /* ==========================================
@@ -7288,17 +7288,17 @@ body.polis-theme {
     align-items: center;
     gap: 15px;
     padding: 15px;
-    background: #fff;
+    background: var(--x-surface);
     border-radius: 16px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
     cursor: pointer;
     transition: 0.2s;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--x-line-2);
 }
 
 .bank-profile-item:active {
     transform: scale(0.97);
-    background: #f9f9f9;
+    background: var(--x-surface-2);
 }
 
 .bank-profile-icon {
@@ -7392,7 +7392,7 @@ body.polis-theme {
     height: 85px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #125e5e;
+    border: 3px solid #2b8f88;
     padding: 2px;
     margin-bottom: 12px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
@@ -7401,13 +7401,13 @@ body.polis-theme {
 .bank-profile-name {
     font-size: 20px;
     font-weight: 800;
-    color: #333;
+    color: var(--x-text);
     margin: 0 0 2px 0;
 }
 
 .bank-profile-title {
     font-size: 12px;
-    color: #888;
+    color: var(--x-text-2);
     font-weight: 500;
 }
 
@@ -7418,10 +7418,10 @@ body.polis-theme {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #fff;
+    background: var(--x-surface);
     padding: 15px;
     border-radius: 12px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--x-line-2);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
 }
 
@@ -7433,15 +7433,15 @@ body.polis-theme {
 
 .bank-card-detail-info h4 {
     margin: 0 0 4px 0;
-    color: #333;
+    color: var(--x-text);
     font-size: 14px;
 }
 
 .bank-card-detail-info p {
     margin: 0;
-    color: #888;
+    color: var(--x-text-2);
     font-size: 11px;
-    font-family: monospace;
+    font-family: var(--x-font);
 }
 
 .bank-card-detail-right {
@@ -7450,13 +7450,13 @@ body.polis-theme {
 
 .bank-card-detail-right span {
     display: block;
-    color: #aaa;
-    font-size: 10px;
+    color: var(--x-text-2);
+    font-size: 11.5px;
     margin-bottom: 2px;
 }
 
 .bank-card-detail-right strong {
-    color: #125e5e;
+    color: #6fd6cc;
     font-size: 13px;
 }
 /* =========================================================
@@ -7948,7 +7948,7 @@ body {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--x-line-2);
 }
 .social-stories-container::-webkit-scrollbar { display: none; }
 
@@ -7964,7 +7964,7 @@ body {
     height: 65px;
     border-radius: 50%;
     padding: 3px; /* Halka kalınlığı */
-    background: #e0e0e0; /* Varsayılan gri (okunmuş) */
+    background: var(--x-surface-2); /* Varsayılan gri (okunmuş) */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -7973,8 +7973,8 @@ body {
     background: linear-gradient(45deg, #00d2ff, #c084fc, #ff4069); /* Renkli degrade halka */
 }
 .social-story-ring.add-story {
-    background: #fff;
-    border: 2px dashed #ccc;
+    background: var(--x-surface);
+    border: 2px dashed var(--x-line-2);
     padding: 0;
 }
 .social-story-ring img {
@@ -7982,20 +7982,20 @@ body {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #fff; /* İçerideki beyaz boşluk */
+    border: 2px solid var(--x-surface); /* İçerideki beyaz boşluk */
 }
 .social-story-name {
     font-size: 11px;
-    color: #555;
+    color: var(--x-text-2);
     font-weight: 600;
 }
 
 /* Feed Post Kartı */
 .social-post-card-light {
-    background: #fff;
+    background: var(--x-surface);
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    border: 1px solid #f5f5f5;
+    border: 1px solid var(--x-line-2);
     overflow: hidden;
 }
 .social-post-header {
@@ -8017,7 +8017,7 @@ body {
 .social-search-bar {
     display: flex;
     align-items: center;
-    background: #f0f2f5;
+    background: var(--x-surface-2);
     padding: 12px 15px;
     border-radius: 12px;
     gap: 10px;
@@ -8027,21 +8027,21 @@ body {
     background: transparent;
     width: 100%;
     font-size: 14px;
-    color: #111;
+    color: var(--x-text);
     outline: none;
 }
-.social-search-bar input::placeholder { color: #999; }
+.social-search-bar input::placeholder { color: var(--x-text-2); }
 
 .social-explore-tabs {
     display: flex;
     justify-content: space-between;
     padding: 0 20px;
     margin-bottom: 15px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--x-line-2);
 }
 .social-explore-tabs span {
     font-size: 13px;
-    color: #888;
+    color: var(--x-text-2);
     font-weight: 600;
     padding-bottom: 10px;
     position: relative;
@@ -8078,15 +8078,15 @@ body {
     object-fit: cover;
 }
 .social-masonry-quote {
-    background: #fff;
+    background: var(--x-surface);
     padding: 15px;
     border-radius: 16px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    border: 1px solid #f5f5f5;
+    border: 1px solid var(--x-line-2);
 }
 .social-masonry-quote p {
     font-size: 12px;
-    color: #333;
+    color: var(--x-text);
     font-weight: 600;
     line-height: 1.5;
     margin: 0;
@@ -8111,9 +8111,9 @@ body {
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    border: 4px solid #fff;
+    border: 4px solid var(--x-surface);
     object-fit: cover;
-    background: #fff;
+    background: var(--x-surface);
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 .social-profile-tags {
@@ -8122,8 +8122,8 @@ body {
     margin-top: 10px;
 }
 .social-profile-tags span {
-    background: #f0f2f5;
-    color: #555;
+    background: var(--x-surface-2);
+    color: var(--x-text-2);
     font-size: 11px;
     font-weight: 600;
     padding: 4px 10px;
@@ -8142,12 +8142,12 @@ body {
     align-items: center;
 }
 .social-profile-stats strong {
-    color: #111;
+    color: var(--x-text);
     font-size: 18px;
     font-weight: 900;
 }
 .social-profile-stats span {
-    color: #888;
+    color: var(--x-text-2);
     font-size: 11px;
     font-weight: 600;
     margin-top: 2px;
@@ -8200,12 +8200,12 @@ body {
     align-items: center;
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     z-index: 12050;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--x-line-2);
 }
 .social-nav-btn {
     background: transparent;
     border: none;
-    color: #999;
+    color: var(--x-text-2);
     font-size: 24px;
     cursor: pointer;
     transition: 0.2s;
@@ -8240,7 +8240,7 @@ body {
     gap: 8px;
 }
 .social-input-group label {
-    color: #666;
+    color: var(--x-text-2);
     font-size: 13px;
     font-weight: 600;
 }
@@ -8252,23 +8252,23 @@ body {
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #888;
+    color: var(--x-text-2);
     font-size: 16px;
 }
 .social-input-wrapper input {
     width: 100%;
     padding: 16px 15px 16px 45px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--x-line-2);
     border-radius: 14px;
-    background: #f8f9fa;
-    color: #111;
+    background: var(--x-surface-2);
+    color: var(--x-text);
     font-size: 14px;
     box-sizing: border-box;
     outline: none;
 }
 .social-primary-btn {
     width: 100%;
-    background: #4b6bfb;
+    background: var(--goldnova);
     color: #fff;
     border: none;
     padding: 16px;
@@ -8287,7 +8287,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: calc(env(safe-area-inset-top) + 15px) 20px 10px;
-    background: #fff;
+    background: var(--x-surface);
 }
 .social-stories-list {
     display: flex;
@@ -8295,7 +8295,7 @@ body {
     padding: 15px 20px;
     overflow-x: auto;
     scrollbar-width: none;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--x-line-2);
 }
 .social-stories-list::-webkit-scrollbar { display: none; }
 .social-story-node {
@@ -8311,18 +8311,18 @@ body {
     height: 60px;
     border-radius: 50%;
     padding: 2px;
-    background: #e0e0e0;
+    background: var(--x-surface-2);
     display: flex;
     justify-content: center;
     align-items: center;
 }
 .story-ring.active {
-    background: linear-gradient(45deg, #00d2ff, #4b6bfb, #ff4069);
+    background: linear-gradient(45deg, #00d2ff, var(--goldnova), #ff4069);
 }
 .story-ring.add {
-    background: #fff;
-    border: 2px dashed #ccc;
-    color: #aaa;
+    background: var(--x-surface);
+    border: 2px dashed var(--x-line-2);
+    color: var(--x-text-2);
     font-size: 24px;
     padding: 0;
 }
@@ -8331,11 +8331,11 @@ body {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #fff;
+    border: 2px solid var(--x-surface);
 }
 .story-name {
     font-size: 11px;
-    color: #333;
+    color: var(--x-text);
     font-weight: 600;
 }
 .online-dot {
@@ -8351,10 +8351,10 @@ body {
 
 /* Feed & Search */
 .social-feed-card {
-    background: #fff;
+    background: var(--x-surface);
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-    border: 1px solid #f5f5f5;
+    border: 1px solid var(--x-line-2);
     overflow: hidden;
 }
 .feed-header {
@@ -8384,7 +8384,7 @@ body {
 .social-search-box {
     display: flex;
     align-items: center;
-    background: #f0f2f5;
+    background: var(--x-surface-2);
     padding: 12px 16px;
     border-radius: 12px;
     gap: 10px;
@@ -8394,7 +8394,7 @@ body {
     background: transparent;
     width: 100%;
     font-size: 14px;
-    color: #111;
+    color: var(--x-text);
     outline: none;
 }
 
@@ -8415,18 +8415,18 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
-.filter-item.active { color: #111; }
+.filter-item.active { color: var(--x-text); }
 .filter-icon { font-size: 24px; }
 .social-slider {
     width: 100%;
     margin-top: 30px;
-    accent-color: #111;
+    accent-color: var(--goldnova);
 }
 
 /* Inbox / Chat List */
 .social-toggle-tabs {
     display: flex;
-    background: #f0f2f5;
+    background: var(--x-surface-2);
     border-radius: 12px;
     padding: 4px;
     margin-bottom: 20px;
@@ -8437,13 +8437,13 @@ body {
     border: none;
     border-radius: 10px;
     background: transparent;
-    color: #888;
+    color: var(--x-text-2);
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
 }
 .social-toggle-tabs button.active {
-    background: #111;
+    background: var(--x-surface-3);
     color: #fff;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
@@ -8453,7 +8453,7 @@ body {
     align-items: center;
     gap: 15px;
     padding: 10px;
-    background: #fff;
+    background: var(--x-surface);
     border-radius: 12px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     border: 1px solid #f9f9f9;
@@ -8464,9 +8464,9 @@ body {
     border-radius: 50%;
 }
 .chat-info { flex: 1; }
-.chat-info h4 { margin: 0 0 5px 0; font-size: 14px; color: #111; }
-.chat-info p { margin: 0; font-size: 12px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
-.chat-info .time { font-size: 10px; color: #aaa; font-weight: bold; }
+.chat-info h4 { margin: 0 0 5px 0; font-size: 14px; color: var(--x-text); }
+.chat-info p { margin: 0; font-size: 12px; color: var(--x-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+.chat-info .time { font-size: 11.5px; color: var(--x-text-2); font-weight: bold; }
 
 /* Profile View */
 .profile-cover-img {
@@ -8486,21 +8486,21 @@ body {
     width: 90px;
     height: 90px;
     border-radius: 50%;
-    border: 4px solid #fff;
+    border: 4px solid var(--x-bg);
     object-fit: cover;
-    background: #fff;
+    background: var(--x-surface-2);
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
-.profile-fullname { margin: 10px 0 2px 0; font-size: 22px; font-weight: 800; color: #111; }
-.profile-username { color: #666; font-size: 13px; font-weight: 600; }
+.profile-fullname { margin: 10px 0 2px 0; font-size: 22px; font-weight: 800; color: var(--x-text); }
+.profile-username { color: var(--x-text-2); font-size: 13px; font-weight: 600; }
 .profile-tags-row { display: flex; gap: 10px; margin-top: 10px; }
-.profile-tags-row span { background: #f0f2f5; color: #555; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px; }
-.profile-edit-btn { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #ddd; background: #fff; font-weight: 700; color: #111; font-size: 13px; }
-.profile-settings-btn { padding: 12px; border-radius: 8px; border: 1px solid #ddd; background: #fff; font-size: 16px; }
+.profile-tags-row span { background: var(--x-surface-3); color: var(--x-text-2); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px; }
+.profile-edit-btn { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--x-line-2); background: var(--x-surface-2); font-weight: 700; color: var(--x-text); font-size: 13px; }
+.profile-settings-btn { padding: 12px; border-radius: 8px; border: 1px solid var(--x-line-2); background: var(--x-surface-2); font-size: 16px; }
 .profile-stats-row { display: flex; justify-content: space-around; width: 100%; margin: 25px 0; }
 .stat-box { display: flex; flex-direction: column; align-items: center; }
-.stat-box strong { color: #111; font-size: 18px; font-weight: 900; }
-.stat-box span { color: #888; font-size: 11px; font-weight: 600; margin-top: 2px; }
+.stat-box strong { color: var(--x-text); font-size: 18px; font-weight: 900; }
+.stat-box span { color: var(--x-text-2); font-size: 11px; font-weight: 600; margin-top: 2px; }
 
 .profile-photo-grid {
     display: grid;
@@ -8519,11 +8519,11 @@ body {
     left: 0;
     width: 100%;
     height: 70px;
-    background: #fff;
+    background: var(--x-surface);
     display: flex;
     justify-content: space-around;
     align-items: center;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--x-line-2);
     z-index: 12050;
     padding-bottom: env(safe-area-inset-bottom);
 }
@@ -8538,13 +8538,13 @@ body {
     align-items: center;
 }
 .social-nav-item.active {
-    color: #111; /* Aktif ikon simsiyah */
+    color: var(--x-text); /* Aktif ikon simsiyah */
 }
 .social-nav-add {
     width: 50px;
     height: 50px;
-    background: #f8f9fa;
-    color: #111;
+    background: var(--x-surface-2);
+    color: var(--x-text);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -8552,7 +8552,7 @@ body {
     font-size: 28px;
     font-weight: 300;
     cursor: pointer;
-    border: 1px solid #eee;
+    border: 1px solid var(--x-line-2);
     transform: translateY(-15px); /* Ortadan yukarı taşar */
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
@@ -8576,15 +8576,15 @@ body {
 }
 
 .social-chat-received {
-    background: #fff;
-    color: #111;
+    background: var(--x-surface);
+    color: var(--x-text);
     align-self: flex-start;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--x-line-2);
     border-bottom-left-radius: 4px;
 }
 
 .social-chat-sent {
-    background: #4b6bfb;
+    background: var(--goldnova);
     color: #fff;
     align-self: flex-end;
     border-bottom-right-radius: 4px;
@@ -8807,15 +8807,15 @@ body {
    🛠️ OLY-MAINTAIN V2 STİLLERİ (REACT KLON)
    ========================================== */
 :root {
-    --m-ink: #1C2B39;
-    --m-muted: #5B6B78;
-    --m-line: #E1E5E8;
-    --m-bg: #F5F6F7;
-    --m-surface: #FFFFFF;
-    --m-blue: #2B6CB0;
-    --m-amber: #B4750C;
-    --m-red: #B91C1C;
-    --m-green: #1F7A4D;
+    --m-ink: #f5f5f7;
+    --m-muted: #a9a9b4;
+    --m-line: rgba(255, 255, 255, .1);
+    --m-bg: #050506;
+    --m-surface: #111115;
+    --m-blue: #7cc4ff;
+    --m-amber: #f0b45a;
+    --m-red: #ff7a7e;
+    --m-green: #3ddc97;
 }
 
 /* Alt Menü Butonları */
@@ -8842,7 +8842,7 @@ body {
     stroke-width: 2.4;
 }
 .maint-nav-btn span {
-    font-size: 10px;
+    font-size: 11.5px;
     font-weight: 500;
 }
 .maint-nav-btn.active span {
@@ -8874,7 +8874,7 @@ body {
     transition: background 0.2s;
 }
 .maint-wo-row:active {
-    background: #f0f2f5;
+    background: var(--x-surface-2);
 }
 .maint-wo-prio-bar {
     width: 4px;
@@ -8886,7 +8886,7 @@ body {
     font-size: 11px;
     padding: 3px 8px;
     border-radius: 4px;
-    color: #fff;
+    color: #101014;
     white-space: nowrap;
     font-weight: 600;
 }

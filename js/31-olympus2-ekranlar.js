@@ -55,6 +55,7 @@
         swords: '<path d="m14.5 17.5 6-6V5h-6.5l-6 6M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5 3.5 12.5V19H10l6-6"/>',
         bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
         ruler: '<path d="M3 17 17 3l4 4L7 21Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+        sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
         mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
         snow: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/>'
     };
@@ -170,6 +171,7 @@
     };
 
     O2.go = (tab, silent) => {
+        shownTab = null; // sekme değişimi: giriş animasyonu oynasın
         O2.ui.tab = tab;
         if (tab !== 'today') markLayer();
         document.querySelectorAll('.o2-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -178,6 +180,7 @@
         $('o2-view').scrollTo({ top: 0 });
     };
 
+    let shownTab = null;
     O2.render = () => {
         O2.ui.charts.forEach(c => { try { c.destroy(); } catch (e) { } });
         O2.ui.charts = [];
@@ -187,7 +190,15 @@
             builder: () => O2.renderBuilder(), profile: () => O2.renderProfile(), library: () => O2.renderLibrary(),
             academy: () => O2.renderAcademy(), flow: () => O2.renderFlow()
         };
-        view.innerHTML = `<div class="o2-page">${renderers[O2.ui.tab]()}</div>`;
+        // Aynı sekme yenileniyorsa (gün seçme, işaretleme) ekran yerinden oynamaz: animasyon yok, kaydırma korunur
+        const still = shownTab === O2.ui.tab && !!view.firstElementChild;
+        const top = view.scrollTop, strips = still ? [...view.querySelectorAll('.o2-chips, .o2-segment, .o2-hscroll')].map(x => x.scrollLeft) : [];
+        shownTab = O2.ui.tab;
+        view.innerHTML = `<div class="o2-page ${still ? 'still' : ''}">${renderers[O2.ui.tab]()}</div>`;
+        if (still) {
+            view.scrollTop = top;
+            view.querySelectorAll('.o2-chips, .o2-segment, .o2-hscroll').forEach((x, i) => { if (strips[i]) x.scrollLeft = strips[i]; });
+        }
         animateRings(view);
         if (O2.ui.tab === 'progress') drawProgressCharts();
         if (O2.ui.tab === 'academy' && O2.drawAcademyChart) O2.drawAcademyChart();
@@ -1021,6 +1032,7 @@
             </div>
             <div class="o2-list">
                 <div class="o2-row is-tap" onclick="O2.remindersSheet()"><div class="o2-row-idx">${I('bell')}</div><div class="o2-row-main"><h5>Bildirimler</h5><p>Antrenman, akış, öğün, Akademi, su · telefon + e-posta</p></div>${I('chev', 'chev')}</div>
+                <div class="o2-row is-tap" onclick="O2.geminiKeySheet()"><div class="o2-row-idx">${I('spark')}</div><div class="o2-row-main"><h5>Yapay zekâ anahtarı</h5><p>${localStorage.getItem('OLY_API_KEY') ? 'Kayıtlı' : 'Girilmedi · komisyon ve AI planlar için gerekli'}</p></div>${I('chev', 'chev')}</div>
                 <div class="o2-row is-tap" onclick="O2.goalSheet()"><div class="o2-row-idx">${I('scale')}</div><div class="o2-row-main"><h5>Hedef kilo</h5><p>${s.goalWeight ? `${O2.fmtNum(s.goalWeight, 1)} kg` : 'Belirlenmedi'}</p></div>${I('chev', 'chev')}</div>
             </div>
             <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:18px" onclick="O2.saveSettingsSheet()">Kaydet</button>
@@ -1061,6 +1073,30 @@
             <p style="margin:22px 0 0;text-align:center;font-size:11px;color:var(--o2-text-3);letter-spacing:.4px">Olympus Training · Project Olympus</p>`);
     };
 
+    // 🔑 Gemini anahtarı: girer girmez küçük bir istekle denenir
+    O2.geminiKeySheet = () => {
+        const has = !!localStorage.getItem('OLY_API_KEY');
+        O2.sheet('Yapay zekâ anahtarı', `
+            <p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--o2-text-2)">Mülakat komisyonu, diyet planı ve fotoğraftan kalori Google Gemini ile çalışır. Anahtar ücretsiz alınır ve yalnızca bu cihazda saklanır.</p>
+            <a class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:14px" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Anahtar al (Google AI Studio)</a>
+            <div class="o2-field" style="margin-top:16px"><label>Anahtar</label><input class="o2-input" id="o2-gem-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${has ? 'Kayıtlı · değiştirmek için yapıştır' : 'Anahtarını yapıştır'}"></div>
+            <p id="o2-gem-msg" role="status" style="min-height:20px;margin:0 0 10px;font-size:13px;color:var(--o2-text-2)"></p>
+            <button class="o2-btn o2-btn-gold o2-btn-block" id="o2-gem-save" onclick="O2.saveGeminiKey()">Dene ve kaydet</button>
+            ${has ? '<button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:8px" onclick="localStorage.removeItem(\'OLY_API_KEY\'); O2.closeSheet(); O2.toast(\'Anahtar silindi\')">Anahtarı sil</button>' : ''}`);
+    };
+    O2.saveGeminiKey = async () => {
+        const key = $('o2-gem-key').value.trim() || localStorage.getItem('OLY_API_KEY') || '', msg = $('o2-gem-msg'), btn = $('o2-gem-save');
+        if (!key) { msg.textContent = 'Önce anahtarını yapıştır.'; return; }
+        btn.disabled = true; msg.textContent = 'Deneniyor…';
+        try {
+            await askGeminiAI('Yalnızca "hazır" yaz.', { key });
+            localStorage.setItem('OLY_API_KEY', key);
+            O2.closeSheet();
+            O2.toast('Yapay zekâ hazır', 'spark');
+            if (O2.onGeminiReady) O2.onGeminiReady();
+        } catch (e) { msg.textContent = e.message; btn.disabled = false; }
+    };
+
     O2.saveSettingsSheet = () => {
         const start = $('o2-set-start').value;
         if (start) localStorage.setItem('olympus_start_date', start);
@@ -1073,11 +1109,18 @@
         O2.closeSheet(); O2.render(); O2.toast('Ayarlar kaydedildi', 'settings');
     };
 
+    // Eski Akademi ekranına giden bütün yollar yeni Akademi'yi açar
     O2.openAcademy = (mode) => {
+        const app = $('app-content');
+        if (app) { app.classList.add('hidden'); app.style.display = ''; }
+        ['hub-screen', 'security-screen'].forEach(id => $(id) && $(id).classList.add('hidden'));
+        $('oly2-screen').classList.remove('hidden');
         O2.closeSheet(true);
-        window.securityReturnScreen = 'oly2-screen';
-        if (typeof triggerSecurityMode === 'function') triggerSecurityMode(mode);
+        if (O2.acad && ['polis', 'jandarma'].includes(mode) && O2.acad.state().branch !== mode) O2.acadBranch(mode);
+        O2.go('academy');
     };
+    window.openSecurityMode = (type) => O2.openAcademy(type);
+    window.toggleSecurityMode = (type) => O2.openAcademy(type);
 
     // ==========================================
     // ✅ GÜNLÜK GÖREVLER (klasik ekranla ortak: olympus_acts)
