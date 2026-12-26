@@ -17,6 +17,10 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         // Eklentiyi arayüzü atlayarak ölç: her satır, son sorgudan beri gelen ham noktalar
         let all = [], tur = 0;
         const al = async (ad) => { const r = await N.takePoints(); all.push(...r.points); log('konum ' + ad, { yeni: r.points.length, toplam: all.length, hata: r.error, red: r.denied, son: r.points.slice(-1)[0] || null }); };
+        log('adim', await N.steps({ days: 7 }));
+        let sozler = 0; N.addListener('spoken', () => sozler++);
+        await N.speakQueue({ items: [{ text: 'Bir', after: 1 }, { text: 'İki', after: 1 }, { text: 'Üç', after: 1 }] });
+        setTimeout(() => log('ses', sozler), 15000);
         await N.probe();
         await N.startTrack();
         log('takip', 'basladi');

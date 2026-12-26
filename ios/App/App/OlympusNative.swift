@@ -2,6 +2,7 @@ import ActivityKit
 import AVFoundation
 import Capacitor
 import CoreLocation
+import CoreMotion
 import LocalAuthentication
 import UIKit
 
@@ -26,6 +27,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         CAPPluginMethod(name: "stopTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "steps", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speakQueue", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speakStop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "probe", returnType: CAPPluginReturnPromise)
@@ -147,6 +149,33 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
+    }
+
+    // MARK: Adım sayacı (telefonun kendi sayacı son 7 günü tutar)
+    private let pedometer = CMPedometer()
+
+    @objc func steps(_ call: CAPPluginCall) {
+        guard CMPedometer.isStepCountingAvailable() else { return call.resolve(["available": false]) }
+        let count = min(7, max(1, call.getInt("days") ?? 7))
+        let calendar = Calendar.current, now = Date(), today = calendar.startOfDay(for: now)
+        let format = DateFormatter()
+        format.calendar = Calendar(identifier: .gregorian)
+        format.locale = Locale(identifier: "en_US_POSIX")
+        format.dateFormat = "yyyy-MM-dd"
+        Task {
+            var days: [JSObject] = []
+            for back in 0..<count {
+                guard let start = calendar.date(byAdding: .day, value: -back, to: today),
+                      let next = calendar.date(byAdding: .day, value: 1, to: start) else { continue }
+                let steps: Int? = await withCheckedContinuation { done in
+                    self.pedometer.queryPedometerData(from: start, to: min(next, now)) { data, _ in done.resume(returning: data?.numberOfSteps.intValue) }
+                }
+                // Bugün okunamıyorsa izin yoktur; eski günlerin boş olması olağan
+                if steps == nil && back == 0 { return call.resolve(["available": true]) }
+                if let steps, steps > 0 { days.append(["day": format.string(from: start), "steps": steps]) }
+            }
+            call.resolve(["available": true, "days": days])
+        }
     }
 
     // MARK: Sesli çalışma (ekran kapalıyken de sürer: UIBackgroundModes → audio)

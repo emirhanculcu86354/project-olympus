@@ -291,7 +291,7 @@
                 ${L.part === 'a' ? `<div class="o2-fc-a"><small>Örnek cevap</small><p>${esc(q.a)}</p></div>` : `<p class="o2-fc-hint">${L.wait} saniyen var, sesli cevapla</p>`}
             </article></main>
             <footer class="o2-st-foot">
-                <button class="o2-btn o2-btn-ghost" onclick="O2.listenWait()">Süre: ${L.wait} sn</button>
+                <button class="o2-btn o2-btn-ghost" onclick="O2.listenWait()">${L.wait} sn</button>
                 <button class="o2-btn o2-btn-gold" onclick="O2.listenToggle()">${I(L.on ? 'pause' : 'play')}${L.on ? 'Duraklat' : 'Devam'}</button>
                 <button class="o2-btn o2-btn-ghost" onclick="O2.listenNext()">Sonraki</button>
             </footer>`, { cls: 'cards' });

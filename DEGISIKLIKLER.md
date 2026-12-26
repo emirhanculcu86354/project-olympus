@@ -1,3 +1,10 @@
+# Mülakat ve tam ekran — 2026-12-27
+
+- **157 yeni mülakat sorusu** (`js/59`); hedef başına 132-155 soru. "Bugünün soruları": aralıklı tekrar (1, 3, 7, 16, 35 gün). "Sesli çalışma": soruyu okur, bekler, örnek cevabı okur; iPhone uygulamasında ekran kapalıyken de.
+- iPhone uygulaması tam ekran (üst siyah şerit yalnız PWA'da kaldı).
+- Adımlar iPhone'un kendi sayacından (CMPedometer), Sağlık yetkisi olmadan. Kestirme rehberi ayrıntılandı.
+- Simgeye basılı tutunca kısayollar. Hazır kestirme dosyası denenip bırakıldı: Apple imza için iCloud girişi istiyor.
+
 # iPhone özellikleri — 2026-12-26
 
 - `ios/App/App/OlympusNative.swift` + `js/58-ios-ozellikler.js`: titreşim, ekran kapalıyken koşu, Face ID kilidi, canlı antrenman sayacı ve dinlenme bildirimi.

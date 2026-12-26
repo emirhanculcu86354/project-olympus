@@ -359,3 +359,4 @@ body.light-mode .modal { background: rgba(60, 52, 32, .4) !important; }
 .o2-today h4 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.2px; } .o2-today p { margin: 3px 0 0; font-size: 13px; color: var(--o2-text-2); }
 .o2-today-n { flex: 0 0 52px; height: 52px; display: flex; align-items: baseline; justify-content: center; line-height: 52px; border-radius: 16px; background: color-mix(in srgb, var(--acad) 15%, transparent); color: var(--acad); }
 .o2-today-n strong { font-size: 22px; font-weight: 800; letter-spacing: -.5px; } .o2-today-n small { font-size: 12px; font-weight: 700; } .o2-today-n svg { width: 24px; height: 24px; align-self: center; }
+.o2-st-foot .o2-btn { min-width: 0; padding-left: 10px; padding-right: 10px; }
