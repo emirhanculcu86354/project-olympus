@@ -1,7 +1,7 @@
 // Yalnızca bulut denemesi için: derlenmiş uygulamanın sayfasına, iPhone özelliklerini sırayla çağıran bir betik ekler.
 const fs = require('fs');
 const page = process.argv[2];
-const test = () => window.addEventListener('load', () => setTimeout(async () => {
+const test = () => document.addEventListener('DOMContentLoaded', () => setTimeout(async () => {
     const log = (k, v) => console.log('DENEME ' + k + ' ' + JSON.stringify(v));
     const N = Capacitor.Plugins.OlympusNative, wait = (ms) => new Promise(r => setTimeout(r, ms));
     try {
@@ -13,9 +13,7 @@ const test = () => window.addEventListener('load', () => setTimeout(async () => 
         O2.startSession(o);
         await wait(500);
         const S = O2.activeSession();
-        S.exercises[0].sets[0].done = true; S.rest = { until: Date.now() + 90000, total: 90 };
-        O2.onSession(S);
-        log('canli', await N.showWorkout({ title: 'İtme', exercise: S.exercises[0].name, detail: 'Set 2/4', done: 1, total: 28, startedAt: S.startedAt, restUntil: S.rest.until }));
+        log('canli', await N.showWorkout({ title: 'İtme', exercise: S.exercises[0].name, detail: 'Set 2/4', done: 1, total: 28, startedAt: S.startedAt, restUntil: Date.now() + 90000 }));
         let n = 0; const times = [];
         O2.nativeTrack.start(p => { n++; times.push(Math.round(p.timestamp / 1000)); }, e => log('konum hatasi', e));
         await wait(6000);
@@ -27,5 +25,5 @@ const test = () => window.addEventListener('load', () => setTimeout(async () => 
             log('konum arka plandan sonra', { once: window.__n, sonra: n, enUzunBosluk: Math.max(...gaps) });
         });
     } catch (e) { log('HATA', String(e && e.stack || e)); }
-}, 6000));
+}, 9000));
 fs.appendFileSync(page, `\n<script>(${test})()</script>\n`);

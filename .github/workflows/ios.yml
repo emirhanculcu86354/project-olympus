@@ -87,10 +87,11 @@ jobs:
           shot() { xcrun simctl io "$UDID" screenshot "shots/$1.png" >/dev/null 2>&1; sips -Z 700 -s format jpeg -s formatOptions 60 "shots/$1.png" --out "shots/$1.jpg" >/dev/null; }
           xcrun simctl location "$UDID" start --speed=4 39.9200,32.8500 39.9300,32.8600
           xcrun simctl launch --console-pty "$UDID" com.project.olympus > shots/konsol.txt 2>&1 &
-          sleep 40; shot 1
+          bekle() { for i in $(seq 1 "$2"); do grep -q "$1" shots/konsol.txt && return; sleep 1; done; echo "beklenen yazı gelmedi: $1"; }
+          bekle "DENEME konum on plan" 120; shot 1
           # Uygulama arka planda: Dinamik Ada ve konum toplama
-          xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; sleep 12; shot 2
-          xcrun simctl launch "$UDID" com.project.olympus >/dev/null; sleep 12; shot 3
+          xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null; sleep 20; shot 2
+          xcrun simctl launch "$UDID" com.project.olympus >/dev/null; bekle "DENEME konum arka" 40; shot 3
           xcrun simctl spawn "$UDID" launchctl list | grep -c "com.project.olympus" || echo "UYGULAMA KAPANMIŞ"
           echo "--- konsol"; grep -E "DENEME|rror" shots/konsol.txt | cut -c1-400 | head -60
           for t in 1 2 3; do echo "GORUNTU$t-BASLA"; base64 -i "shots/$t.jpg" | fold -w 2000; echo "GORUNTU$t-BITTI"; done
