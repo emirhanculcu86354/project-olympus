@@ -201,7 +201,8 @@
         }
         const last = O2.sessions().filter(s => s.type !== 'cardio').slice(-1)[0];
         const acad = O2.academySummary ? O2.academySummary() : null;
-        const token = r.push ? (localStorage.getItem('oly2_push_token') || '') : '';
+        // iPhone uygulaması bildirimi kendisi kurar; PWA'nın anahtarıyla sunucudan ikinci kez gönderilmesin
+        const token = r.push && !(LN() && isIOS()) ? (localStorage.getItem('oly2_push_token') || '') : '';
         const payload = {
             name: O2.userName(),
             appUrl: /^https:/.test(location.protocol) ? location.origin + location.pathname : '',
@@ -279,7 +280,7 @@
     // ==========================================
     function channelCard(r) {
         if (LN()) return `
-            <div class="o2-notif-status on">${I('bell')}<div><h5>Android bildirimleri</h5><p>Uygulama kapalıyken ve internetsiz de gelir.</p></div></div>`;
+            <div class="o2-notif-status on">${I('bell')}<div><h5>${isIOS() ? 'iPhone bildirimleri' : 'Android bildirimleri'}</h5><p>Uygulama kapalıyken ve internetsiz de gelir.</p></div></div>`;
         const perm = 'Notification' in window ? Notification.permission : 'unsupported';
         const token = localStorage.getItem('oly2_push_token');
         const u = typeof auth !== 'undefined' && auth.currentUser;

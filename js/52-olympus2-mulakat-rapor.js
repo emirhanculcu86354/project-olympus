@@ -290,6 +290,7 @@
         const m = build();
         const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Mülakat raporu · ${O2.dayKey()}</title><style>*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{max-width:720px;margin:0 auto;padding:28px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#17171b}h1{margin:0 0 16px;font-size:26px}svg{display:block;width:100%;max-width:520px;margin-top:10px}table{page-break-inside:avoid}@media print{body{padding:0}}</style></head>
             <body><h1>Mülakat raporu</h1>${document_(m, PRINT, true)}<script>setTimeout(function(){window.print()},400)<\/script></body></html>`;
+        if (O2.isIOSApp && O2.isIOSApp()) return O2.shareFile(new Blob([html], { type: 'text/html' }), `mulakat-raporu-${O2.dayKey()}.html`);
         const w = window.open('', '_blank');
         if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
         // Açılır pencere engellendiyse dosya olarak indir

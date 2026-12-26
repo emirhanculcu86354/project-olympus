@@ -16,7 +16,15 @@
     "@capacitor/android": "^8.5.0",
     "@capacitor/cli": "^8.5.0",
     "@capacitor/core": "^8.5.0",
+    "@capacitor/ios": "^8.7.2",
     "@capacitor/local-notifications": "^8.3.1",
     "@capgo/capacitor-health": "^8.11.13"
+  },
+  "devDependencies": {
+    "@emailjs/browser": "^3.12.1",
+    "canvas-confetti": "^1.6.0",
+    "chart.js": "^4.4.1",
+    "firebase": "^10.8.1",
+    "leaflet": "^1.9.4"
   }
 }

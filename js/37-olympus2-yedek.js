@@ -167,6 +167,7 @@
             const data = {};
             for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (isSynced(k)) data[k] = get(k); }
             const blob = new Blob([JSON.stringify({ app: 'olympus', v: 1, at: new Date().toISOString(), data })], { type: 'application/json' });
+            if (O2.isIOSApp && O2.isIOSApp()) return O2.shareFile(blob, `olympus-yedek-${O2.dayKey()}.json`);
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = `olympus-yedek-${O2.dayKey ? O2.dayKey() : Date.now()}.json`;

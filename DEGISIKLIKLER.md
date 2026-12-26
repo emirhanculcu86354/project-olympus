@@ -1,3 +1,11 @@
+# iPhone uygulaması — 2026-12-26 (v109)
+
+- `ios/`: Capacitor iPhone projesi. `.github/workflows/ios.yml` kurulum dosyasını bulut Mac'te üretir; Apple hesabı gerekmez. Kurulum: `IPHONE-KURULUM.md`.
+- Açılıştaki kütüphaneler telefon paketinin içine alındı (Android dahil), internetsiz açılış CDN'e bağlı değil.
+- Firebase'in açılışta Google penceresini beklemesi iPhone uygulamasında kapatıldı; giriş ekranı takılıyordu.
+- Apple Sağlık: adım, aktif kalori, nabız, uyku, kilo. Çakışan uyku dilimleri bir kez sayılır.
+- Yedek ve raporlar iPhone uygulamasında paylaşım sayfasıyla kaydedilir.
+
 # Olympus 3 görünümü ve Mülakat Salonu — 2026-12-26 (v108)
 
 Önceki sürüm: `yedek/2026-12-26-v107` dalı.

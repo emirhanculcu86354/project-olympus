@@ -15,6 +15,11 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
+// iPhone uygulaması (capacitor://): Firebase açılışta Google penceresinin çerçevesini yükleyip onu bekliyor; bu şemada
+// çerçeve yanıt vermeyebilir ve giriş ekranı takılır. Pencereli giriş burada kullanılmadığından bu ön yükleme kapalı.
+if (location.protocol === 'capacitor:' && auth._delegate && auth._delegate._popupRedirectResolver) {
+    Object.defineProperty(auth._delegate._popupRedirectResolver, '_shouldInitProactively', { value: false });
+}
 const db = firebase.firestore();
 const rtdb = firebase.database();
 let presenceConnectionRef = null;
