@@ -225,7 +225,7 @@ function renderMatchHistory() {
 
     container.innerHTML = '';
     if (history.length === 0) {
-        container.innerHTML = '<p style="color:#888; text-align:center; margin-top:20px;">Henüz kaydedilmiş bir maç veya fikstür bulunmuyor.</p>';
+        container.innerHTML = '<p style="color:var(--x-text-3); text-align:center; margin-top:20px;">Henüz kaydedilmiş bir maç veya fikstür bulunmuyor.</p>';
         return;
     }
 
@@ -247,7 +247,7 @@ function renderMatchHistory() {
                     <div class="team-score" style="border-color:var(--goldnova); color:var(--goldnova); font-size:16px;">VS</div>
                     <div class="team-name">${match.opponent}</div>
                 </div>
-                <div class="match-location">📍 ${match.location} <span style="margin-left:auto; color:var(--goldnova); font-size:10px;">Kadro 👁️</span></div>
+                <div class="match-location">📍 ${match.location} <span style="margin-left:auto; color:var(--goldnova); font-size: 11.5px;">Kadro 👁️</span></div>
             </div>`;
         } else {
             let resultColor = match.scoreGoldnova > match.scoreOpponent ? '#27ae60' : (match.scoreGoldnova < match.scoreOpponent ? '#ff4444' : '#888');
@@ -262,7 +262,7 @@ function renderMatchHistory() {
                 </div>
                 <!-- YENİ EKLENEN: Alt kısımdaki İstatistik ve Oylama butonu -->
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; border-top:1px solid rgba(255,255,255,0.1); padding-top:10px;">
-                    <span style="color:#888; font-size:10px;" onclick="openMatchLineup(${match.id})">📍 ${match.location} <span style="color:var(--goldnova); margin-left:5px;">👁️ Kadro</span></span>
+                    <span style="color:var(--x-text-3); font-size: 11.5px;" onclick="openMatchLineup(${match.id})">📍 ${match.location} <span style="color:var(--goldnova); margin-left:5px;">👁️ Kadro</span></span>
                     <button onclick="openMatchStatsModal(${match.id})" class="edit-btn" style="padding:6px 12px; font-size:11px; border-color:var(--goldnova); color:var(--goldnova); font-weight:bold;">📊 İstatistik Gir</button>
                 </div>
             </div>`;
@@ -629,7 +629,7 @@ async function loadArenaFriendsForSelection() {
             friends.forEach(friend => {
                 const item = document.createElement('div');
                 item.className = 'friend-select-item';
-                item.innerHTML = `<img src="${escapeHTML(friend.photo || 'icon.png')}" class="friend-select-avatar"><span style="color:#fff; font-size:13px; font-weight:bold;">${escapeHTML(friend.name)}</span>`;
+                item.innerHTML = `<img src="${escapeHTML(friend.photo || 'icon.png')}" class="friend-select-avatar"><span style="color:var(--x-text); font-size:13px; font-weight:bold;">${escapeHTML(friend.name)}</span>`;
                 item.onclick = () => {
                     const inputEl = document.getElementById('manual-player-input');
                     inputEl.value = friend.name;
@@ -641,7 +641,7 @@ async function loadArenaFriendsForSelection() {
             });
         }
     } catch (e) {
-        listContainer.innerHTML = '<p style="color:#ff4444; font-size:11px; text-align:center;">Hata oluştu.</p>';
+        listContainer.innerHTML = '<p style="color:var(--x-red); font-size:11px; text-align:center;">Hata oluştu.</p>';
     }
 }
 
@@ -739,9 +739,9 @@ function renderNotifications(notifs) {
     // En yeni bildirim en üstte görünsün diye tersine çeviriyoruz
     notifs.slice().reverse().forEach(n => {
         list.innerHTML += `
-            <div style="padding:12px; background:#1a1a1a; border-left:3px solid var(--goldnova); margin-bottom:8px; border-radius:8px;">
-                <p style="margin:0; font-size:13px; color:#fff; line-height:1.4;">${escapeHTML(n.message)}</p>
-                <span style="font-size:10px; color:#888; display:block; margin-top:5px;">${new Date(n.timestamp).toLocaleString('tr-TR')}</span>
+            <div style="padding:12px; background:var(--x-surface-2); border-left:3px solid var(--goldnova); margin-bottom:8px; border-radius:8px;">
+                <p style="margin:0; font-size:13px; color:var(--x-text); line-height:1.4;">${escapeHTML(n.message)}</p>
+                <span style="font-size: 11.5px; color:var(--x-text-3); display:block; margin-top:5px;">${new Date(n.timestamp).toLocaleString('tr-TR')}</span>
             </div>
         `;
     });
@@ -941,7 +941,7 @@ function createDraggableJersey(container, teamClass, num, topPercent, leftPercen
 
     // Kaliteli Vektörel Forma Çizimi (SVG)
     const svgIcon = `
-        <svg viewBox="0 0 24 24" width="36" height="36" style="position:absolute; z-index:1; filter:drop-shadow(0 3px 3px rgba(0,0,0,0.5));">
+        <svg viewBox="0 0 24 24" width="36" height="36" style="position:absolute; z-index:1;">
             <path d="M15.3,2.3c-0.3,0-0.5,0.1-0.7,0.2c-0.8,0.6-1.7,0.9-2.6,0.9s-1.8-0.3-2.6-0.9C9.2,2.4,9,2.3,8.7,2.3H5.9 C5.2,2.3,4.6,2.7,4.3,3.3l-2,5.2c-0.2,0.4,0,0.8,0.3,1l2.5,1.7c0.2,0.1,0.5,0.1,0.8,0l0.7-0.5v10.5C6.7,22.3,7.6,23,8.5,23h7 c1,0,1.8-0.8,1.8-1.8V10.7l0.7,0.5c0.2,0.1,0.5,0.2,0.8,0l2.5-1.7c0.3-0.2,0.5-0.6,0.3-1l-2-5.2C19.4,2.7,18.8,2.3,18.1,2.3H15.3z" 
             fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.5"/>
         </svg>
@@ -962,7 +962,7 @@ function createDraggableJersey(container, teamClass, num, topPercent, leftPercen
 function createDraggableEmoji(container, emoji, topPercent, leftPercent) {
     const el = document.createElement('div');
     el.className = 'tactic-player';
-    el.innerHTML = `<span style="font-size:24px; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.5));">${emoji}</span>`;
+    el.innerHTML = `<span style="font-size:24px;">${emoji}</span>`;
     el.style.top = topPercent + '%';
     el.style.left = leftPercent + '%';
 
@@ -1028,10 +1028,10 @@ window.openFollowList = async function (type) {
             if (userDoc.exists) {
                 const uData = userDoc.data();
                 container.innerHTML += `
-                    <div style="display:flex; justify-content:space-between; align-items:center; background:#151515; padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid #333;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:var(--x-surface); padding:10px; border-radius:8px; margin-bottom:8px; border:1px solid var(--x-line-2);">
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <img src="${escapeHTML(uData.photo || 'icon.png')}" style="width:35px; height:35px; border-radius:50%; border:2px solid var(--goldnova); object-fit:cover;">
-                            <h4 style="color:#fff; margin:0; font-size:13px;">${escapeHTML(uData.name)}</h4>
+                            <img src="${escapeHTML(uData.photo || 'icon.png')}" style="width:35px; height:35px; border-radius:50%; border:1px solid var(--goldnova); object-fit:cover;">
+                            <h4 style="color:var(--x-text); margin:0; font-size:13px;">${escapeHTML(uData.name)}</h4>
                         </div>
                     </div>
                 `;
@@ -1039,7 +1039,7 @@ window.openFollowList = async function (type) {
         }
     } catch (e) {
         console.error("Liste çekilemedi:", e);
-        container.innerHTML = '<p style="color:#ff4444; font-size:12px; text-align:center;">Bir hata oluştu.</p>';
+        container.innerHTML = '<p style="color:var(--x-red); font-size:12px; text-align:center;">Bir hata oluştu.</p>';
     }
 };
 // ==========================================

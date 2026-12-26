@@ -366,6 +366,7 @@ window.hubPane = function (name) {
     if (sw) sw.dataset.active = name;
     localStorage.setItem('olympus_hub_pane', name);
     if (name === 'training' && window.O2 && O2.renderHubTraining) O2.renderHubTraining();
+    if (name === 'super' && window.O2 && O2.renderHubLive) O2.renderHubLive();
     if (navigator.vibrate) navigator.vibrate(10);
 };
 // ==========================================

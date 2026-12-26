@@ -254,8 +254,8 @@ window.renderBankTransactions = function() {
         `;
     });
 
-    if(listEl.innerHTML === '') listEl.innerHTML = '<p style="color:#aaa; font-size:12px; padding:10px;">Son hareket bulunmuyor.</p>';
-    if(pendingListEl.innerHTML === '') pendingListEl.innerHTML = '<p style="color:#aaa; font-size:12px; padding:10px;">Bekleyen işlem yok.</p>';
+    if(listEl.innerHTML === '') listEl.innerHTML = '<p style="color:var(--x-text-2); font-size:12px; padding:10px;">Son hareket bulunmuyor.</p>';
+    if(pendingListEl.innerHTML === '') pendingListEl.innerHTML = '<p style="color:var(--x-text-2); font-size:12px; padding:10px;">Bekleyen işlem yok.</p>';
 
     const balEl = document.getElementById('bank-total-balance');
     if(balEl) balEl.innerText = `₺${totalBalance.toLocaleString('tr-TR', {minimumFractionDigits: 2})}`;
@@ -418,28 +418,28 @@ window.renderBankCards = function() {
     detailsList.innerHTML = '';
 
     if(cards.length === 0) {
-        carousel.innerHTML = '<p style="text-align:center; width:100%; color:#888; font-size:12px;">Kayıtlı kartınız bulunmuyor.</p>';
-        detailsList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px;">Kart bulunmuyor.</p>';
+        carousel.innerHTML = '<p style="text-align:center; width:100%; color:var(--x-text-2); font-size:12px;">Kayıtlı kartınız bulunmuyor.</p>';
+        detailsList.innerHTML = '<p style="text-align:center; color:var(--x-text-2); font-size:12px;">Kart bulunmuyor.</p>';
         return;
     }
 
     cards.forEach(c => {
         // Karuseldeki Kart (Silme butonu YOK)
         carousel.innerHTML += `
-            <div class="bank-card-slide" style="background: linear-gradient(135deg, ${c.color}, #111);">
+            <div class="bank-card-slide" style="background: linear-gradient(135deg, ${c.color}, var(--x-surface-3));">
                 <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
                     <span style="font-weight:600; font-size:16px;">${c.bankName}</span>
-                    <span style="font-size:22px; font-weight:900; font-style:italic;">VISA</span>
+                    <span style="font-size:22px; font-weight:900;">VISA</span>
                 </div>
                 <div class="bank-card-chip"></div>
                 <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%;">
                     <div style="display:flex; flex-direction:column;">
-                        <span style="font-size:10px; opacity:0.8; margin-bottom:4px;">Kart Numarası</span>
-                        <span style="font-family:monospace; font-size:18px; letter-spacing:2px;">**** **** **** ${c.number}</span>
+                        <span style="font-size: 11.5px; opacity:0.8; margin-bottom:4px;">Kart Numarası</span>
+                        <span style="font-family: var(--x-font); font-size:18px; letter-spacing:2px;">**** **** **** ${c.number}</span>
                     </div>
                     <div style="display:flex; flex-direction:column; align-items:flex-end;">
-                        <span style="font-size:10px; opacity:0.8; margin-bottom:4px;">Son Kul.</span>
-                        <span style="font-family:monospace; font-size:12px;">${c.exp || '12/28'}</span>
+                        <span style="font-size: 11.5px; opacity:0.8; margin-bottom:4px;">Son Kul.</span>
+                        <span style="font-family: var(--x-font); font-size:12px;">${c.exp || '12/28'}</span>
                     </div>
                 </div>
             </div>

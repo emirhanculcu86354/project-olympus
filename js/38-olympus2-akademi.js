@@ -268,43 +268,28 @@
         const tips = O2.INTERVIEW.tips[st.branch];
         const tip = tips[new Date().getDate() % tips.length];
 
-        return `
-        <div class="o2-stagger o2-acad" style="--acad:${c}">
-            <button class="o2-link" style="display:inline-flex;align-items:center;gap:4px;margin:4px 0 10px" onclick="O2.go('today')">${I('back')}Training</button>
-            <div class="o2-eyebrow" style="color:${c}">Olympus Akademi</div>
-            <h1 class="o2-title">Hazırlık <em>merkezi</em></h1>
-
-            <div class="o2-acad-branches">${Object.entries(BRANCHES).map(([id, b]) => `
-                <button class="o2-acad-branch ${id === st.branch ? 'active' : ''}" style="--acad:${b.color}" onclick="O2.acadBranch('${id}')">
-                    <i>${I('shield')}</i><b>${b.name}</b><small>${b.tracks.length} hedef</small>
-                </button>`).join('')}</div>
-            <div class="o2-chips" style="margin:12px 0 2px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px">${br.tracks.map(t => `
-                <button class="o2-chip ${t.id === tr.id ? 'gold' : ''}" onclick="O2.acadTrack('${t.id}')">${esc(t.name)}</button>`).join('')}
-                <button class="o2-chip" onclick="O2.acadGender()">${st.gender === 'm' ? 'Erkek' : 'Kadın'} ⇄</button>
+        const tab = O2.ui.acadTab || 'mulakat';
+        const lastIv = (LS.get('oly2_ai_interviews', []) || []).filter(x => x.score).slice(-1)[0];
+        const mulakat = () => `
+            <section class="o2-salon" onclick="O2.interviewStudio()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')O2.interviewStudio()">
+                <div class="o2-salon-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="o2-eyebrow" style="color:${c}">Mülakat Salonu</div>
+                <h2>Komisyon seni bekliyor</h2>
+                <p>Üç üye sorar, cevabını dinler, eksik görürse üstüne gider. Puanını en sonda öğrenirsin.</p>
+                <div class="o2-salon-foot"><span class="o2-btn o2-btn-gold">${I('play')}Salona gir</span>${lastIv ? `<div><strong>${lastIv.score}</strong><small>son puanın</small></div>` : ''}</div>
+            </section>
+            <div class="o2-grid-3 o2-acad-tools">
+                <button class="o2-card is-tap" onclick="O2.acadQuiz()"><i style="color:var(--o2-gold)">${I('medal')}</i><h4>Rütbe testi</h4><p>${st.quiz[st.branch] ? `En iyi ${st.quiz[st.branch]}/10` : '10 soru'}</p></button>
+                <button class="o2-card is-tap" onclick="O2.acadNewsDeck && O2.acadNewsDeck()"><i style="color:var(--o2-green)">${I('bolt')}</i><h4>Güncel olaylar</h4><p>Yeni kart üret</p></button>
+                <button class="o2-card is-tap" onclick="O2.acadCriteria()"><i style="color:var(--o2-violet)">${I('progress')}</i><h4>Puanlama</h4><p>Komisyon ölçütleri</p></button>
             </div>
+            <div class="o2-section-head"><h3>Soru kartları</h3><span class="o2-link" style="color:var(--o2-text-3)">${p.known}/${p.qTotal} biliniyor</span></div>
+            ${interviewTopicsHTML(st, br, tr)}
+            <div class="o2-insight" style="margin-top:12px">${I('spark')}<span><b>Mülakat ipucu:</b> ${esc(tip)}</span></div>
 
-            <div class="o2-card o2-card-glow o2-readiness" style="margin-top:12px">
-                ${O2.ring({ pct: p.total / 100, size: 132, stroke: 12, color: c, center: `<strong>${p.total}</strong><span>HAZIRLIK</span>` })}
-                <div>
-                    <div class="o2-eyebrow" style="color:${c}">● ${esc(br.name)} · ${esc(tr.name)}</div>
-                    <h4>${next ? (next.left === 0 ? `${next.label} bugün!` : `${next.label}: ${next.left} gün`) : 'Tarihlerini ekle'}</h4>
-                    <div class="o2-factors">
-                        ${[['Fiziki', p.fitness, c], ['Mülakat', p.interview, 'var(--o2-violet)'], ['Belgeler', p.docPct, 'var(--o2-blue)'], ['İstikrar', p.consistency, 'var(--o2-green)']]
-                            .map(([n, v, col]) => `<div class="o2-factor"><span>${n}</span><div class="o2-bar"><i data-w="${v}%" style="width:0;background:${col}"></i></div><b>${v}</b></div>`).join('')}
-                    </div>
-                </div>
-            </div>
-
-            <div class="o2-grid-3 o2-acad-dates" style="margin-top:12px">${dates.map(d => `
-                <button class="o2-card is-tap" onclick="O2.acadDatesSheet()">
-                    <small>${d.label}</small>
-                    <strong>${d.left === null ? '—' : d.left < 0 ? 'Geçti' : d.left === 0 ? 'Bugün' : d.left}</strong>
-                    <span>${d.left !== null && d.left > 0 ? 'gün kaldı' : st.dates[d.k] ? esc(O2.prettyDate(st.dates[d.k])) : 'Tarih ekle'}</span>
-                </button>`).join('')}</div>
-
-            ${O2.examCalendarHTML ? O2.examCalendarHTML() : ''}
             ${O2.interviewReportCard ? O2.interviewReportCard() : ''}
-
+`;
+        const fiziki = () => `
             <div class="o2-section-head"><h3>Fiziki yeterlilik</h3><button class="o2-link" onclick="O2.acadNormsSheet()">${officialTable(st, evs[0]) ? 'Puan tablosu' : 'Normlar'}</button></div>
             <div class="o2-card" style="padding:6px 18px 16px">
                 <p class="o2-acad-test-desc">${tr.test === 'parkur'
@@ -334,18 +319,18 @@
                 </div>
             </div>
 
-            <div class="o2-section-head"><h3>Mülakat hazırlığı</h3><span class="o2-link" style="color:var(--o2-text-3)">${p.known}/${p.qTotal} biliniyor</span></div>
-            ${interviewTopicsHTML(st, br, tr)}
-            <div class="o2-grid-2" style="margin-top:12px">
-                <button class="o2-card is-tap o2-acad-tile" onclick="O2.acadPractice(true)"><i style="color:${c}">${I('bolt')}</i><h4>Mülakat provası</h4><p>5 soru · 60 sn süre · AI geri bildirim</p></button>
-                <button class="o2-card is-tap o2-acad-tile" onclick="O2.aiPanel && O2.aiPanel()"><i style="color:var(--o2-gold)">${I('spark')}</i><h4>AI komisyon</h4><p>${esc(tr.name)} komisyonu · takip soruları · 100 üzerinden puan</p></button>
-                <button class="o2-card is-tap o2-acad-tile" onclick="O2.acadQuiz()"><i style="color:var(--o2-gold)">${I('medal')}</i><h4>Rütbe & teşkilat testi</h4><p>${st.quiz[st.branch] ? `En iyi: ${st.quiz[st.branch]}/10` : `${esc(br.name)} için 10 soru`}</p></button>
-                <button class="o2-card is-tap o2-acad-tile" onclick="O2.openAcademy('${br.classic}')"><i style="color:var(--o2-blue)">${I('camera')}</i><h4>Kameralı simülatör</h4><p>Ayna modu, sesli cevap, rapor</p></button>
-                <button class="o2-card is-tap o2-acad-tile" onclick="O2.acadNewsDeck && O2.acadNewsDeck()"><i style="color:var(--o2-green)">${I('list')}</i><h4>Güncel olaylar</h4><p>AI 10 güncel soru kartı üretir, destene ekler</p></button>
-                <button class="o2-card is-tap o2-acad-tile" onclick="O2.acadCriteria()"><i style="color:var(--o2-violet)">${I('progress')}</i><h4>Nasıl puanlanır?</h4><p>Komisyonun ölçütleri ve davranış ipuçları</p></button>
-            </div>
-            <div class="o2-insight" style="margin-top:12px">${I('spark')}<span><b>Mülakat ipucu:</b> ${esc(tip)}</span></div>
+`;
+        const takvim = () => `
+            <div class="o2-grid-3 o2-acad-dates" style="margin-top:12px">${dates.map(d => `
+                <button class="o2-card is-tap" onclick="O2.acadDatesSheet()">
+                    <small>${d.label}</small>
+                    <strong>${d.left === null ? '—' : d.left < 0 ? 'Geçti' : d.left === 0 ? 'Bugün' : d.left}</strong>
+                    <span>${d.left !== null && d.left > 0 ? 'gün kaldı' : st.dates[d.k] ? esc(O2.prettyDate(st.dates[d.k])) : 'Tarih ekle'}</span>
+                </button>`).join('')}</div>
 
+            ${O2.examCalendarHTML ? O2.examCalendarHTML() : ''}
+`;
+        const belge = () => `
             <div class="o2-section-head"><h3>Belge kontrol listesi</h3><span class="o2-link" style="color:var(--o2-text-3)">${p.docDone}/${p.docTotal}</span></div>
             <div class="o2-card" style="padding:4px 18px 10px"><div class="o2-list">${docList(st).map((d, i) => {
                 const on = (st.docs[st.track] || {})[i];
@@ -362,6 +347,37 @@
                     ${I('chev', 'chev')}
                 </div>
             </a>
+`;
+
+        return `
+        <div class="o2-stagger o2-acad" style="--acad:${c}">
+            <button class="o2-link" style="display:inline-flex;align-items:center;gap:4px;margin:4px 0 10px" onclick="O2.go('today')">${I('back')}Training</button>
+            <div class="o2-eyebrow" style="color:${c}">Olympus Akademi</div>
+            <h1 class="o2-title">Hazırlık <em>merkezi</em></h1>
+
+            <div class="o2-acad-branches">${Object.entries(BRANCHES).map(([id, b]) => `
+                <button class="o2-acad-branch ${id === st.branch ? 'active' : ''}" style="--acad:${b.color}" onclick="O2.acadBranch('${id}')">
+                    <i>${I('shield')}</i><b>${b.name}</b><small>${b.tracks.length} hedef</small>
+                </button>`).join('')}</div>
+            <div class="o2-chips" style="margin:12px 0 2px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px">${br.tracks.map(t => `
+                <button class="o2-chip ${t.id === tr.id ? 'gold' : ''}" onclick="O2.acadTrack('${t.id}')">${esc(t.name)}</button>`).join('')}
+                <button class="o2-chip" onclick="O2.acadGender()">${st.gender === 'm' ? 'Erkek' : 'Kadın'} ⇄</button>
+            </div>
+
+            <div class="o2-card o2-card-glow o2-readiness" style="margin-top:12px">
+                ${O2.ring({ pct: p.total / 100, size: 132, stroke: 12, color: c, center: `<strong>${p.total}</strong><span>HAZIRLIK</span>` })}
+                <div>
+                    <div class="o2-eyebrow" style="color:${c}">● ${esc(br.name)} · ${esc(tr.name)}</div>
+                    <h4>${next ? (next.left === 0 ? `${next.label} bugün!` : `${next.label}: ${next.left} gün`) : 'Tarihlerini ekle'}</h4>
+                    <div class="o2-factors">
+                        ${[['Fiziki', p.fitness, c], ['Mülakat', p.interview, 'var(--o2-violet)'], ['Belgeler', p.docPct, 'var(--o2-blue)'], ['İstikrar', p.consistency, 'var(--o2-green)']]
+                            .map(([n, v, col]) => `<div class="o2-factor"><span>${n}</span><div class="o2-bar"><i data-w="${v}%" style="width:0;background:${col}"></i></div><b>${v}</b></div>`).join('')}
+                    </div>
+                </div>
+            </div>
+
+            <nav class="o2-tabs" aria-label="Akademi bölümleri">${[['mulakat', 'Mülakat'], ['fiziki', 'Fiziki'], ['takvim', 'Takvim'], ['belge', 'Belgeler']].map(([k, l]) => `<button class="${tab === k ? 'active' : ''}" ${tab === k ? 'aria-current="page"' : ''} onclick="O2.acadTab('${k}')">${l}</button>`).join('')}</nav>
+            ${{ mulakat, fiziki, takvim, belge }[tab]()}
         </div>`;
     };
 
@@ -691,6 +707,7 @@
     // ⚙️ ETKİLEŞİMLER
     // ==========================================
     const update = (fn, rerender = true) => { const st = state(); fn(st); save(st); if (rerender && O2.ui.tab === 'academy') O2.render(); };
+    O2.acadTab = (k) => { O2.ui.acadTab = k; O2.haptic(8); O2.render(); };
     O2.openAcademyHub = () => { O2.closeSheet(true); O2.go('academy'); };
     O2.acadBranch = (id) => update(st => { st.branch = id; st.track = BRANCHES[id].tracks[0].id; O2.haptic(10); });
     O2.acadTrack = (id) => update(st => { st.track = id; O2.haptic(8); });
@@ -869,80 +886,8 @@
         setTimeout(() => O2.acadTestSheet({ [id]: v }), 50);
     };
 
-    // 🗂️ Kart çalışması ve mülakat provası
-    let deck = null;
-    const TOPIC_TITLE = { own: 'Hedefine özel', hot: 'Sık sorulanlar' };
+    // 🗂️ Kart çalışması, test ve mülakat salonu ekranları: js/54
     const byTopic = (list, topic) => !topic ? list : topic === 'own' ? list.filter(q => q.own) : topic === 'hot' ? list.filter(q => q.reported) : list.filter(q => q.cat === topic);
-    // topic: konu adı, 'own' (hedefe özel) ya da 'hot' (sık sorulan); onlyId: tek soru
-    O2.acadPractice = (mock = false, topic = '', onlyId = '') => {
-        const st = state();
-        // Genel kültür havuzu yalnızca kendi konusunda çıkar; karışık çalışmada hedefin destesi kullanılır
-        const all = byTopic(questions(st, topic === 'Genel kültür' || !!onlyId), topic);
-        const rank = (q) => { const c = st.cards[q.id]; return !c ? 1 : c.r === 0 ? 0 : 2 + (c.t || 0) / 1e13; };
-        const shuffle = (l) => l.map(q => ({ q, k: Math.random() })).sort((a, b) => a.k - b.k).map(x => x.q);
-        let list;
-        if (onlyId) list = all.filter(q => q.id === onlyId);
-        else if (mock) {
-            // Gerçek akış: açılışta motivasyon, sonra kurum/mevzuat, durum, tarih/güncel; önce hedefe özel ve sık sorulanlar
-            const used = new Set();
-            const pick = (cats) => {
-                const pool = shuffle(all.filter(q => cats.includes(q.cat) && !used.has(q.id)));
-                const q = pool.find(x => x.own) && Math.random() < .6 ? pool.find(x => x.own) : pool.find(x => x.reported) || pool[0];
-                if (q) used.add(q.id);
-                return q;
-            };
-            list = [pick(['Kişisel']), pick(['Kurum', 'Mevzuat']), pick(['Durum']), pick(['Tarih', 'Genel kültür']), pick(['Güncel', 'Kişisel'])].filter(Boolean);
-        } else {
-            list = all.map(q => ({ q, k: rank(q) + Math.random() * .5 - (q.own ? .2 : 0) })).sort((a, b) => a.k - b.k).map(x => x.q).slice(0, 20);
-        }
-        if (!list.length) { O2.toast('Bu konuda soru yok', 'list'); return; }
-        deck = { list, i: 0, shown: false, mock, topic, single: !!onlyId, ok: 0, timer: null, left: 60, scores: {} };
-        update(st => markDay(st), false);
-        drawCard();
-    };
-    function drawCard() {
-        clearInterval(deck.timer);
-        stopMic();
-        const q = deck.list[deck.i];
-        if (!q) return finishDeck();
-        deck.shown = false; deck.left = deck.mock ? 60 : 0;
-        O2.sheet(deck.mock ? `Prova · ${deck.i + 1}/${deck.list.length}` : deck.single ? 'Soru' : `${TOPIC_TITLE[deck.topic] || deck.topic || 'Kart'} · ${deck.i + 1}/${deck.list.length}`, `
-            <div class="o2-acad-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-                    <span class="o2-chips"><span class="o2-chip">${esc(q.cat)}</span>${q.reported ? '<span class="o2-chip gold">Sık sorulan</span>' : ''}</span>
-                    ${deck.mock ? `<span class="o2-acad-timer" id="o2-acad-timer">60</span>` : `<button class="o2-link" onclick="O2.acadSpeak()">${I('chat')} Sesli oku</button>`}
-                </div>
-                <h3>${esc(q.q)}</h3>
-                <div id="o2-acad-answer" class="o2-acad-answer" hidden><small>${q.cat === 'Kişisel' ? 'Nasıl cevaplanır?' : 'Örnek cevap'}</small><p>${esc(q.a)}</p>
-                    ${q.tip ? `<p class="o2-acad-tip"><b>Dikkat:</b> ${esc(q.tip)}</p>` : ''}
-                    ${!deck.mock && ['Kişisel', 'Durum'].includes(q.cat) ? `<label class="o2-acad-own"><small>Kendi cevabın</small><textarea class="o2-input" rows="3" placeholder="Kendi cümlelerinle yaz; bir sonraki tekrarda burada görünür" onchange="O2.acadMine('${q.id}', this.value)">${esc((state().mine || {})[q.id] || '')}</textarea></label>` : ''}</div>
-                ${deck.mock ? `<div class="o2-acad-mic-row">
-                    <button class="o2-acad-mic" id="o2-acad-mic" onclick="O2.acadMic()" aria-label="Sesli cevap">${I('mic')}</button>
-                    <span id="o2-acad-mic-hint">${SR ? 'Mikrofona dokun ve cevabını sesli söyle' : 'Bu cihazda konuşma tanıma yok; cevabını yaz'}</span>
-                </div>
-                <textarea class="o2-input" id="o2-acad-mine" rows="3" style="height:auto;margin-top:10px;padding:12px" placeholder="Söylediklerin burada yazıya dönüşür; süre bitince AI otomatik değerlendirir"></textarea>
-                <div id="o2-acad-ai" class="o2-acad-ai" hidden></div>` : ''}
-            </div>
-            <div id="o2-acad-actions">${deckActions()}</div>`);
-        if (deck.mock) {
-            O2.acadSpeak();
-            deck.timer = setInterval(() => {
-                const el = $('o2-acad-timer');
-                if (!el) { clearInterval(deck.timer); return; }
-                deck.left--;
-                el.textContent = Math.max(0, deck.left);
-                el.classList.toggle('low', deck.left <= 10);
-                if (deck.left <= 0) { clearInterval(deck.timer); O2.haptic([120, 60, 120]); O2.acadReveal(); }
-            }, 1000);
-        }
-    }
-    const deckActions = () => !deck.shown
-        ? `<button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:16px" onclick="O2.acadReveal()">Cevabı göster</button>`
-        : `${deck.mock ? `<button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:14px" onclick="O2.acadAI()">${I('spark')}AI ile değerlendir</button>` : ''}
-           <div class="o2-grid-2" style="margin-top:10px">
-               <button class="o2-btn o2-btn-ghost" onclick="O2.acadRate(0)">Tekrar et</button>
-               <button class="o2-btn o2-btn-gold" onclick="O2.acadRate(1)">${I('check')}Biliyorum</button>
-           </div>`;
     O2.acadMine = (id, text) => update(st => {
         st.mine = { ...(st.mine || {}) };
         if (text.trim()) st.mine[id] = text.trim().slice(0, 1200); else delete st.mine[id];
@@ -979,112 +924,7 @@
             <div class="o2-section-head"><h3>Komisyon karşısında</h3></div>
             <div class="o2-card"><ul class="o2-coach-list" style="margin:0">${O2.INTERVIEW.tips[st.branch].map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`);
     };
-    // AI komisyonu için hedefin konuları, ölçütleri ve örnek sorular (js/46)
-    O2.interviewContext = () => {
-        const st = state(), c = O2.INTERVIEW.criteria(st.branch, trackOf(st).id), qs = questions(st, false);
-        const some = [...qs].sort(() => Math.random() - .5), pick = (f, n) => some.filter(f).slice(0, n).map(q => `- ${q.q}`);
-        return `Kurum ve hedef: ${branchOf(st).full}, ${trackOf(st).name} (${trackOf(st).sub}).\nDeğerlendirme ölçütleri: ${c.items.join(', ')}.\nBu mülakatta sorulan soru tarzına örnekler:\n${[...pick(q => q.own, 5), ...pick(q => !q.own && q.reported, 7)].join('\n')}`;
-    };
-
-    O2.acadReveal = () => {
-        if (!deck) return;
-        clearInterval(deck.timer);
-        stopMic();
-        deck.shown = true;
-        $('o2-acad-answer').hidden = false;
-        $('o2-acad-actions').innerHTML = deckActions();
-        // Cevap verildiyse ve Gemini anahtarı varsa komisyon notunu otomatik iste
-        const mine = $('o2-acad-mine');
-        if (deck.mock && mine && mine.value.trim().length > 8 && localStorage.getItem('OLY_API_KEY')) O2.acadAI();
-    };
-
-    // 🎙️ Konuşma tanıma (tr-TR): söylenenler canlı olarak yazıya döner
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let rec = null;
-    function stopMic() {
-        if (rec) { try { rec.stop(); } catch (e) { } rec = null; }
-        const b = $('o2-acad-mic');
-        if (b) b.classList.remove('on');
-    }
-    O2.acadMic = () => {
-        if (!SR) { O2.toast('Konuşma tanıma bu cihazda desteklenmiyor', 'chat'); return; }
-        if (rec) { stopMic(); return; }
-        if ('speechSynthesis' in window) speechSynthesis.cancel();
-        const box = $('o2-acad-mine');
-        const base = box.value ? box.value.trim() + ' ' : '';
-        rec = new SR();
-        rec.lang = 'tr-TR'; rec.continuous = true; rec.interimResults = true;
-        rec.onresult = (e) => {
-            let text = '';
-            for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
-            if ($('o2-acad-mine')) $('o2-acad-mine').value = base + text.trim();
-        };
-        rec.onerror = (e) => { if (e.error === 'not-allowed') O2.toast('Mikrofon izni verilmedi', 'chat'); stopMic(); };
-        rec.onend = () => { if (rec) stopMic(); };
-        try { rec.start(); } catch (e) { rec = null; return; }
-        $('o2-acad-mic').classList.add('on');
-        const hint = $('o2-acad-mic-hint');
-        if (hint) hint.textContent = 'Dinliyorum… bitirince tekrar dokun';
-        O2.haptic(15);
-    };
-    O2.acadSpeak = () => {
-        const q = deck && deck.list[deck.i];
-        if (!q || !('speechSynthesis' in window)) return;
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(q.q);
-        u.lang = 'tr-TR'; u.rate = 1;
-        speechSynthesis.speak(u);
-    };
-    O2.acadRate = (r) => {
-        const q = deck.list[deck.i];
-        update(st => {
-            const c = st.cards[q.id] || { n: 0 };
-            st.cards[q.id] = { r, n: c.n + 1, t: Date.now() };
-        }, false);
-        if (r) deck.ok++;
-        O2.haptic(r ? [10, 30, 10] : 10);
-        deck.i++;
-        drawCard();
-    };
-    O2.acadAI = async () => {
-        const q = deck.list[deck.i];
-        const mine = ($('o2-acad-mine') || {}).value || '';
-        if (!mine.trim()) { O2.toast('Önce cevabını yaz', 'chat'); return; }
-        if (typeof askGeminiAI !== 'function') return;
-        const box = $('o2-acad-ai');
-        box.hidden = false;
-        box.innerHTML = '<p>Komisyon değerlendiriyor…</p>';
-        const st = state();
-        try {
-            const text = await askGeminiAI(`Sen ${branchOf(st).full} ${trackOf(st).name} mülakat komisyonu üyesisin. Adayın cevabını 0-10 arası puanla, en fazla 3 kısa madde ile güçlü yanı, eksiği ve daha iyi bir cevap önerisini Türkçe yaz. Şu ölçütleri dikkate al: ${O2.INTERVIEW.criteria(st.branch, trackOf(st).id).items.join(', ')}. Toplam 90 kelimeyi geçme.\nSoru: ${q.q}\nÖrnek doğru bilgi: ${q.a}\nAdayın cevabı: ${mine}`);
-            box.innerHTML = `<small>Komisyon notu</small><p>${esc(text || '').replace(/\*\*/g, '').replace(/\n/g, '<br>')}</p>`;
-            const m = String(text || '').match(/(\d+(?:[.,]\d)?)\s*\/\s*10/);
-            if (m && deck) deck.scores[deck.i] = parseFloat(m[1].replace(',', '.'));
-        } catch (e) {
-            box.innerHTML = `<p>${esc(e.message || 'Değerlendirme alınamadı')}</p>`;
-        }
-    };
-    function finishDeck() {
-        const { ok, list, mock, topic, single } = deck;
-        if (single) { deck = null; return O2.acadLibrary(); }
-        const sc = Object.values(deck.scores);
-        const avg = sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : null;
-        if (mock && avg !== null) update(st => { st.mockScores = [...(st.mockScores || []).slice(-19), { d: O2.dayKey(), avg: Math.round(avg * 10) / 10 }]; }, false);
-        O2.sheet(mock ? 'Prova bitti' : 'Tur tamam', `
-            <div class="o2-acad-result">
-                ${O2.ring({ pct: ok / Math.max(1, list.length), size: 120, stroke: 11, center: `<strong>${ok}/${list.length}</strong><span>BİLDİN</span>` })}
-                ${avg !== null ? `<p><b style="color:var(--o2-violet)">Komisyon ortalaması: ${O2.fmtNum(avg, 1)}/10</b></p>` : ''}
-                <p>${ok === list.length ? 'Kusursuz! Komisyonun karşısına hazırsın.' : ok >= list.length * .6 ? 'İyi gidiyorsun. "Tekrar et" dediklerin bir sonraki turda önce gelecek.' : 'Zor sorular bir sonraki turda önce gelecek. Her gün kısa tekrar en etkilisi.'}</p>
-            </div>
-            <div class="o2-grid-2" style="margin-top:16px">
-                <button class="o2-btn o2-btn-ghost" onclick="O2.closeSheet(); O2.ui.tab === 'academy' && O2.render()">Kapat</button>
-                <button class="o2-btn o2-btn-gold" onclick="O2.acadPractice(${mock}, '${topic}')">Yeni tur</button>
-            </div>`);
-        deck = null;
-    }
-
     // 🎖️ Rütbe & teşkilat testi
-    let quiz = null;
     function buildQuiz(st) {
         const sets = st.branch === 'polis' ? [RANKS.police] : [RANKS.officer, RANKS.nco, RANKS.unit];
         const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -1105,43 +945,6 @@
         });
         return [...qs, ...facts].sort(() => Math.random() - .5);
     }
-    O2.acadQuiz = () => {
-        const st = state();
-        quiz = { qs: buildQuiz(st), i: 0, ok: 0, picked: null };
-        update(s => markDay(s), false);
-        drawQuiz();
-    };
-    function drawQuiz() {
-        const q = quiz.qs[quiz.i];
-        if (!q) {
-            const st = state();
-            const bestNow = Math.max(st.quiz[st.branch] || 0, quiz.ok);
-            update(s => { s.quiz[s.branch] = bestNow; }, false);
-            if (quiz.ok >= 9 && typeof confetti === 'function') confetti({ particleCount: 90, spread: 70 });
-            O2.sheet('Test sonucu', `
-                <div class="o2-acad-result">
-                    ${O2.ring({ pct: quiz.ok / 10, size: 120, stroke: 11, center: `<strong>${quiz.ok}/10</strong><span>DOĞRU</span>` })}
-                    <p>En iyi skorun: ${bestNow}/10</p>
-                </div>
-                <div class="o2-grid-2" style="margin-top:16px">
-                    <button class="o2-btn o2-btn-ghost" onclick="O2.closeSheet(); O2.ui.tab === 'academy' && O2.render()">Kapat</button>
-                    <button class="o2-btn o2-btn-gold" onclick="O2.acadQuiz()">Tekrar</button>
-                </div>`);
-            return;
-        }
-        O2.sheet(`Soru ${quiz.i + 1}/10`, `
-            <div class="o2-acad-card"><h3>${esc(q.q)}</h3></div>
-            <div class="o2-acad-options">${q.options.map((o, k) => `<button class="o2-btn o2-btn-ghost o2-btn-block" onclick="O2.acadAnswer(${k})">${esc(o)}</button>`).join('')}</div>`);
-    }
-    O2.acadAnswer = (k) => {
-        const q = quiz.qs[quiz.i];
-        const btns = document.querySelectorAll('.o2-acad-options button');
-        if (!btns.length || btns[0].disabled) return;
-        btns.forEach((b, i) => { b.disabled = true; if (i === q.correct) b.classList.add('ok'); else if (i === k) b.classList.add('bad'); });
-        if (k === q.correct) { quiz.ok++; O2.haptic([10, 30, 10]); } else O2.haptic(60);
-        setTimeout(() => { quiz.i++; drawQuiz(); }, 850);
-    };
-
     // 🏋️ Branşa özel hazırlık programı (Training'de seçilebilir özel program olarak kaydedilir)
     function buildProgram(st) {
         const parkur = trackOf(st).test === 'parkur';
@@ -1181,7 +984,7 @@
     };
 
     // Takvim (js/51) ve mülakat raporu (js/52) için ortak erişim
-    O2.acad = { state, update, branchOf, trackOf, eventsOf, norm, score, passPts, myTests, latest, best, fmtVal, prep, bodyCheck, docList, daysLeft };
+    O2.acad = { state, update, markDay, questions, byTopic, buildQuiz, branchOf, trackOf, eventsOf, norm, score, passPts, myTests, latest, best, fmtVal, prep, bodyCheck, docList, daysLeft };
 
     // Bugün ekranı ve e-posta hatırlatıcısı için kısa özet
     O2.academySummary = () => {

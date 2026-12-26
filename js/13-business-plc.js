@@ -109,7 +109,7 @@ window.renderBusinessProjects = function () {
     let offers = JSON.parse(localStorage.getItem('culbase_offers')) || [];
 
     if (offers.length === 0) {
-        list.innerHTML = '<p style="color:#888; font-size:12px; text-align:center;">Şu an kayıtlı bir proje yok.</p>';
+        list.innerHTML = '<p style="color:var(--x-text-3); font-size:12px; text-align:center;">Şu an kayıtlı bir proje yok.</p>';
         return;
     }
 
@@ -123,12 +123,12 @@ window.renderBusinessProjects = function () {
         let prog = p.progress || 0;
 
         list.innerHTML += `
-            <div class="business-project-card" style="background: #1a1a1a; border-left: 4px solid ${colorStr}; padding: 12px 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; margin-bottom: 10px;">
+            <div class="business-project-card" style="background: var(--x-surface-2); border-left: 4px solid ${colorStr}; padding: 12px 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; margin-bottom: 10px;">
                 <div onclick="openProjectDetails(${p.id})" style="flex: 1; cursor: pointer;">
-                    <h4 style="color: #fff; margin: 0 0 4px 0; font-size: 14px;">${p.companyName}</h4>
+                    <h4 style="color: var(--x-text); margin: 0 0 4px 0; font-size: 14px;">${p.companyName}</h4>
                     <span style="color: ${colorStr}; font-size: 11px; font-weight: bold; padding: 2px 6px; background: rgba(255,255,255,0.05); border-radius: 4px;">${statusStr} (%${prog})</span>
                 </div>
-                <button onclick="deleteOfferFromHub(${p.id})" style="background: transparent; border: none; color: #ff4444; font-size: 18px; cursor: pointer; padding: 5px; margin-left: 10px;">🗑️</button>
+                <button onclick="deleteOfferFromHub(${p.id})" style="background: transparent; border: none; color: var(--x-red); font-size: 18px; cursor: pointer; padding: 5px; margin-left: 10px;">🗑️</button>
             </div>
         `;
     });
@@ -233,7 +233,7 @@ window.openDeployLogs = async function () {
         const data = await response.json();
 
         // 3. Terminal Ekranını Temizle ve Verileri Bas
-        terminal.innerHTML += `<span style="color:#00d2ff;">> Bağlantı Başarılı. Son ${data.workflow_runs.length} işlem paketi çözümleniyor:</span><br><br>`;
+        terminal.innerHTML += `<span style="color:var(--x-blue);">> Bağlantı Başarılı. Son ${data.workflow_runs.length} işlem paketi çözümleniyor:</span><br><br>`;
 
         data.workflow_runs.forEach(run => {
             // Tarihi okunabilir formata çevir
@@ -257,11 +257,11 @@ window.openDeployLogs = async function () {
 
             // HTML olarak terminale satır satır yazdır
             terminal.innerHTML += `
-                <div style="border-left: 2px solid ${statusColor}; padding-left: 10px; margin-bottom: 12px; background: rgba(255,255,255,0.02); padding-top: 5px; padding-bottom: 5px;">
-                    <span style="color:#aaa;">[${date}]</span><br>
-                    <span style="color:#fff;">Olay:</span> ${run.name}<br>
-                    <span style="color:#fff;">Kayıt (Commit):</span> <span style="color:#ccc;">${commitMsg}</span><br>
-                    <span style="color:#fff;">Durum:</span> <strong style="color:${statusColor}; text-shadow: 0 0 5px ${statusColor};">${statusText}</strong>
+                <div style="border-left: 1px solid ${statusColor}; padding-left: 10px; margin-bottom: 12px; background: rgba(255,255,255,0.02); padding-top: 5px; padding-bottom: 5px;">
+                    <span style="color:var(--x-text-2);">[${date}]</span><br>
+                    <span style="color:var(--x-text);">Olay:</span> ${run.name}<br>
+                    <span style="color:var(--x-text);">Kayıt (Commit):</span> <span style="color:var(--x-text-2);">${commitMsg}</span><br>
+                    <span style="color:var(--x-text);">Durum:</span> <strong style="color:${statusColor};">${statusText}</strong>
                 </div>
             `;
         });
@@ -270,7 +270,7 @@ window.openDeployLogs = async function () {
         if (navigator.vibrate) navigator.vibrate([30, 30]);
 
     } catch (error) {
-        terminal.innerHTML += `<br><br><span style="color:#ff4444;">[FATAL ERROR] Loglar çekilemedi! İnternet bağlantını veya GitHub kısıtlamalarını kontrol et.</span><br><span style="color:#888;">${error.message}</span>`;
+        terminal.innerHTML += `<br><br><span style="color:var(--x-red);">[FATAL ERROR] Loglar çekilemedi! İnternet bağlantını veya GitHub kısıtlamalarını kontrol et.</span><br><span style="color:var(--x-text-3);">${error.message}</span>`;
         console.error("Deploy Log Hatası:", error);
     }
 };
@@ -345,7 +345,7 @@ window.renderPlcSnippets = function () {
 
     list.innerHTML = '';
     if (snippets.length === 0) {
-        list.innerHTML = '<p style="color:#888; font-size:12px; text-align:center;">Kasa şu an boş. İlk makronu ekle.</p>';
+        list.innerHTML = '<p style="color:var(--x-text-3); font-size:12px; text-align:center;">Kasa şu an boş. İlk makronu ekle.</p>';
         return;
     }
 
@@ -355,20 +355,20 @@ window.renderPlcSnippets = function () {
         let safeCode = s.code.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
         list.innerHTML += `
-            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 6px; overflow: hidden;">
-                <div style="background: #222; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333;">
-                    <span style="color: #fff; font-size: 13px; font-weight: bold;">${s.title}</span>
+            <div style="background: var(--x-surface-2); border: 1px solid var(--x-line-2); border-radius: 6px; overflow: hidden;">
+                <div style="background: var(--x-surface-2); padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--x-line-2);">
+                    <span style="color: var(--x-text); font-size: 13px; font-weight: bold;">${s.title}</span>
                     <div>
                         <!-- YENİ: Tek Tıkla Pano'ya Kopyalama -->
-                        <button onclick="copyPlcCode('${s.id}')" style="background: #00d2ff; color: #000; border: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; margin-right: 5px;">KOPYALA</button>
-                        <button onclick="deletePlcSnippet('${s.id}')" style="background: transparent; color: #ff4444; border: none; font-size: 12px; cursor: pointer;">🗑️</button>
+                        <button onclick="copyPlcCode('${s.id}')" style="background: var(--x-blue); color: #000; border: none; padding: 4px 8px; border-radius: 4px; font-size: 11.5px; font-weight: bold; cursor: pointer; margin-right: 5px;">KOPYALA</button>
+                        <button onclick="deletePlcSnippet('${s.id}')" style="background: transparent; color: var(--x-red); border: none; font-size: 12px; cursor: pointer;">🗑️</button>
                     </div>
                 </div>
                 <!-- SİBERPUNK KOD GÖRÜNÜMÜ -->
-                <div style="background: #000; padding: 15px; overflow-x: auto;">
-                    <pre id="code-${s.id}" style="margin: 0; color: #27ae60; font-family: 'Courier New', monospace; font-size: 11px;">${safeCode}</pre>
+                <div style="background: var(--x-bg); padding: 15px; overflow-x: auto;">
+                    <pre id="code-${s.id}" style="margin: 0; color: var(--x-green); font-family: var(--x-font); font-variant-numeric: tabular-nums; font-size: 11px;">${safeCode}</pre>
                 </div>
-                <div style="background: #111; padding: 5px 15px; text-align: right; font-size: 9px; color: #666;">
+                <div style="background: var(--x-surface); padding: 5px 15px; text-align: right; font-size: 11.5px; color: var(--x-text-3);">
                     Eklenme: ${s.date}
                 </div>
             </div>
@@ -436,7 +436,7 @@ window.connectToPLC = function () {
         logBox.scrollTop = logBox.scrollHeight;
 
         setTimeout(() => {
-            logBox.innerHTML += `<br>> <span style="color:#00d2ff;">BAĞLANTI BAŞARILI. Canlı veri akışı başlatılıyor.</span>`;
+            logBox.innerHTML += `<br>> <span style="color:var(--x-blue);">BAĞLANTI BAŞARILI. Canlı veri akışı başlatılıyor.</span>`;
             logBox.scrollTop = logBox.scrollHeight;
 
             // Paneli gizle ve Dashboard'u canlandır
@@ -588,14 +588,14 @@ window.buildPlcHardware = function () {
 
     for (let i = 0; i < inCount; i++) {
         let label = currentPlcStandard === 'DELTA' ? "X" + (i >= 8 ? (i + 2) : i) : `I0.${i}`;
-        let btnHTML = `<button id="btn-in${i}" onmousedown="toggleInput(${i}, true)" onmouseup="toggleInput(${i}, false)" onmouseleave="toggleInput(${i}, false)" ontouchstart="toggleInput(${i}, true)" ontouchend="toggleInput(${i}, false)" style="background: #333; color: #fff; border: 1px solid #555; padding: 5px 8px; border-radius: 4px; cursor: pointer; font-family: monospace; font-size: 11px; min-width: 40px;">${label}</button>`;
+        let btnHTML = `<button id="btn-in${i}" onmousedown="toggleInput(${i}, true)" onmouseup="toggleInput(${i}, false)" onmouseleave="toggleInput(${i}, false)" ontouchstart="toggleInput(${i}, true)" ontouchend="toggleInput(${i}, false)" style="background: var(--x-surface-3); color: var(--x-text); border: 1px solid var(--x-line-2); padding: 5px 8px; border-radius: 4px; cursor: pointer; font-family: var(--x-font); font-variant-numeric: tabular-nums; font-size: 11px; min-width: 40px;">${label}</button>`;
         inContainer.innerHTML += btnHTML;
-        miniInContainer.innerHTML += `<button id="btn-mini-in${i}" onmousedown="toggleInput(${i}, true)" onmouseup="toggleInput(${i}, false)" onmouseleave="toggleInput(${i}, false)" ontouchstart="toggleInput(${i}, true)" ontouchend="toggleInput(${i}, false)" style="background: #333; color: #fff; border: 1px solid #555; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-family: monospace; font-size: 9px; min-width: 25px;">${label}</button>`;
+        miniInContainer.innerHTML += `<button id="btn-mini-in${i}" onmousedown="toggleInput(${i}, true)" onmouseup="toggleInput(${i}, false)" onmouseleave="toggleInput(${i}, false)" ontouchstart="toggleInput(${i}, true)" ontouchend="toggleInput(${i}, false)" style="background: var(--x-surface-3); color: var(--x-text); border: 1px solid var(--x-line-2); padding: 2px 4px; border-radius: 3px; cursor: pointer; font-family: var(--x-font); font-variant-numeric: tabular-nums; font-size: 11.5px; min-width: 25px;">${label}</button>`;
     }
     for (let i = 0; i < outCount; i++) {
         let label = currentPlcStandard === 'DELTA' ? "Y" + (i >= 8 ? (i + 2) : i) : `Q0.${i}`;
-        outContainer.innerHTML += `<div style="display: flex; flex-direction: column; align-items: center;"><div id="led-out${i}" style="width: 16px; height: 16px; background: #333; border-radius: 50%; border: 2px solid #222; margin-bottom: 4px;"></div><span style="color: #aaa; font-size: 9px; font-family: monospace;">${label}</span></div>`;
-        miniOutContainer.innerHTML += `<div style="display: flex; flex-direction: column; align-items: center;"><div id="led-mini-out${i}" style="width: 10px; height: 10px; background: #333; border-radius: 50%; border: 1px solid #111; margin-bottom: 2px;"></div><span style="color: #aaa; font-size: 8px; font-family: monospace;">${label}</span></div>`;
+        outContainer.innerHTML += `<div style="display: flex; flex-direction: column; align-items: center;"><div id="led-out${i}" style="width: 16px; height: 16px; background: var(--x-surface-3); border-radius: 50%; border: 1px solid var(--x-line-2); margin-bottom: 4px;"></div><span style="color: var(--x-text-2); font-size: 11.5px; font-family: var(--x-font); font-variant-numeric: tabular-nums;">${label}</span></div>`;
+        miniOutContainer.innerHTML += `<div style="display: flex; flex-direction: column; align-items: center;"><div id="led-mini-out${i}" style="width: 10px; height: 10px; background: var(--x-surface-3); border-radius: 50%; border: 1px solid #111; margin-bottom: 2px;"></div><span style="color: var(--x-text-2); font-size: 11.5px; font-family: var(--x-font); font-variant-numeric: tabular-nums;">${label}</span></div>`;
     }
 
     // ANALOG ARAYÜZÜ AÇ
@@ -605,9 +605,9 @@ window.buildPlcHardware = function () {
             let label = currentPlcStandard === 'DELTA' ? `CH${i} (D10${i})` : `IW6${i}`;
             analogInContainer.innerHTML += `
                 <div>
-                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#888; margin-bottom:3px;">
+                    <div style="display:flex; justify-content:space-between; font-size: 11.5px; color:var(--x-text-3); margin-bottom:3px;">
                         <span>${label} [${analogType}]</span>
-                        <span id="analog-val-${i}" style="color:#f6c000; font-weight:bold;">0.0V</span>
+                        <span id="analog-val-${i}" style="color:var(--goldnova); font-weight:bold;">0.0V</span>
                     </div>
                     <!-- İŞTE BURAYA ID EKLENDİ Kİ SENSÖR BURAYI BULABİLSİN -->
                     <input type="range" id="analog-slider-${i}" min="0" max="100" value="0" style="width: 100%;" oninput="IN_Analog[${i}] = this.value; document.getElementById('analog-val-${i}').innerText = (this.value/10).toFixed(1) + 'V';">
@@ -731,10 +731,10 @@ window.importCulbasePanel = function () {
     if (selectedPanel.sacItems && selectedPanel.sacItems.length > 0) {
         selectedPanel.sacItems.forEach(item => {
             let rot = item.rotate !== "0" ? `transform: rotate(${item.rotate}deg);` : "";
-            sacHTML += `<div class="${item.type}" style="position:absolute; left:${item.left}; top:${item.top}; width:${item.width}; height:${item.height}; ${rot} background:#222; border:1px solid #00d2ff; color:#fff; font-size:10px; display:flex; justify-content:center; align-items:center; text-align:center; overflow:hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.5);">${item.name}</div>`;
+            sacHTML += `<div class="${item.type}" style="position:absolute; left:${item.left}; top:${item.top}; width:${item.width}; height:${item.height}; ${rot} background:#222; border:1px solid var(--x-blue); color:var(--x-text); font-size: 11.5px; display:flex; justify-content:center; align-items:center; text-align:center; overflow:hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.5);">${item.name}</div>`;
         });
     } else {
-        sacHTML = `<div style="color:#555; text-align:center; padding-top:20px;">İç Sac Boş</div>`;
+        sacHTML = `<div style="color:var(--x-text-3); text-align:center; padding-top:20px;">İç Sac Boş</div>`;
     }
 
     // 4. TÜM PANOYU SIKIŞTIRIP SAHAYA (CANVAS) AKTAR (Kapak Kaldırıldı)
@@ -743,18 +743,18 @@ window.importCulbasePanel = function () {
 
     let compHTML = `
         <div id="${id}" class="factory-item factory-draggable" data-type="control_panel" style="${baseStyle} width: 280px; display:flex; flex-direction:column;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:2px solid #333; padding-bottom:5px;">
-                <span style="color:#f39c12; font-size:14px; font-weight:bold; pointer-events:none;">⚡ ${panelName.toUpperCase()}</span>
-                <button onclick="removeFactoryComponent('${id}')" style="background:transparent; color:#ff4444; border:none; font-size:14px; padding:0; cursor:pointer;">[X]</button>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px solid var(--x-line-2); padding-bottom:5px;">
+                <span style="color:var(--x-orange); font-size:14px; font-weight:bold; pointer-events:none;">⚡ ${panelName.toUpperCase()}</span>
+                <button onclick="removeFactoryComponent('${id}')" style="background:transparent; color:var(--x-red); border:none; font-size:14px; padding:0; cursor:pointer;">[X]</button>
             </div>
             
-            <div style="font-size:10px; color:#aaa; margin-bottom:2px;">Pano İçi (İç Sac) Tasarımı:</div>
-            <div style="position:relative; width:${pWidth}px; height:${pHeight}px; transform: scale(${scaleRatio}); transform-origin: top left; background:#1a1a1a; border:1px dashed #444; margin-bottom:-${pHeight - scaledHeight}px; pointer-events:none;">
+            <div style="font-size: 11.5px; color:var(--x-text-2); margin-bottom:2px;">Pano İçi (İç Sac) Tasarımı:</div>
+            <div style="position:relative; width:${pWidth}px; height:${pHeight}px; transform: scale(${scaleRatio}); transform-origin: top left; background:var(--x-surface-2); border:1px dashed var(--x-line-2); margin-bottom:-${pHeight - scaledHeight}px; pointer-events:none;">
                 ${sacHTML}
             </div>
 
-            <div style="background:#222; padding:5px; text-align:center; border-bottom:3px solid #e74c3c; margin-top:10px;">
-                <span style="color:#e74c3c; font-size:10px; font-weight:bold;">[ X1 SAHA KLEMENS DİZİSİ ]</span>
+            <div style="background:var(--x-surface-2); padding:5px; text-align:center; border-bottom:3px solid var(--x-red); margin-top:10px;">
+                <span style="color:var(--x-red); font-size: 11.5px; font-weight:bold;">[ X1 SAHA KLEMENS DİZİSİ ]</span>
             </div>
         </div>
     `;
@@ -769,7 +769,7 @@ window.addFactoryComponent = function (type) {
     const canvas = document.getElementById('factory-canvas');
     let id = 'comp_' + Date.now();
     let compHTML = "";
-    const controlBtns = `<div style="display:flex; gap:5px; z-index:15;"><button onclick="editComponentTags('${id}')" style="background:transparent; color:#f6c000; border:none; font-size:14px; padding:0; cursor:pointer;" title="Tag Ayarları">⚙️</button><button onclick="removeFactoryComponent('${id}')" style="background:transparent; color:#ff4444; border:none; font-size:14px; padding:0; cursor:pointer;">[X]</button></div>`;
+    const controlBtns = `<div style="display:flex; gap:5px; z-index:15;"><button onclick="editComponentTags('${id}')" style="background:transparent; color:var(--goldnova); border:none; font-size:14px; padding:0; cursor:pointer;" title="Tag Ayarları">⚙️</button><button onclick="removeFactoryComponent('${id}')" style="background:transparent; color:var(--x-red); border:none; font-size:14px; padding:0; cursor:pointer;">[X]</button></div>`;
     let baseStyle = "background: #222; border: 1px solid #444; padding: 15px; border-radius: 8px; position: absolute; left: 50px; top: 50px; cursor: grab; z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.5);";
     let outDef = currentPlcStandard === 'DELTA' ? "Y0" : "Q0.0";
     let inDef = currentPlcStandard === 'DELTA' ? "X0" : "I0.0";
@@ -778,36 +778,36 @@ window.addFactoryComponent = function (type) {
     if (type === 'cylinder') {
         let tagOut = prompt("Silindiri itecek Çıkış (OUT):", outDef); let tagIn = prompt("Limit Sensörü (IN):", inDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="cylinder" style="${baseStyle} width: 280px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:#00d2ff; font-size:12px; font-weight:bold; pointer-events:none;">🗜️ Silindir</span><div style="display:flex; gap:10px; z-index:10;"><span id="tagtext_${id}" style="color:#888; font-size:10px;">OUT:[${tagOut}] IN:[${tagIn}]</span>${controlBtns}</div></div>
-            <div style="display:flex; align-items:center; width:100%; pointer-events:none;"><div style="width:60px; height:25px; background:#555; border:2px solid #333; z-index:2;"></div><div id="rod_${id}" style="width:10px; height:8px; background:silver; transition: width 0.5s;"></div><div style="width:5px; height:25px; background:#e74c3c; margin-left:auto;" id="sensor_${id}"></div></div></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:var(--x-blue); font-size:12px; font-weight:bold; pointer-events:none;">🗜️ Silindir</span><div style="display:flex; gap:10px; z-index:10;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}] IN:[${tagIn}]</span>${controlBtns}</div></div>
+            <div style="display:flex; align-items:center; width:100%; pointer-events:none;"><div style="width:60px; height:25px; background:#555; border:1px solid var(--x-line-2); z-index:2;"></div><div id="rod_${id}" style="width:10px; height:8px; background:silver; transition: width 0.5s;"></div><div style="width:5px; height:25px; background:var(--x-red); margin-left:auto;" id="sensor_${id}"></div></div></div>`;
         factoryComponents.push({ id: id, type: 'cylinder', out: tagOut, in: tagIn, name: "Pnömatik Silindir" });
     }
     else if (type === 'conveyor') {
         let tagOut = prompt("Konveyör Motoru (OUT):", outDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="conveyor" style="${baseStyle} width: 350px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:#27ae60; font-size:12px; font-weight:bold; pointer-events:none;">🛤️ Konveyör</span><div style="display:flex; gap:10px;"><span id="tagtext_${id}" style="color:#888; font-size:10px;">MOT:[${tagOut}]</span>${controlBtns}</div></div>
-            <div id="belt_${id}" style="width:100%; height:15px; background:#333; border:2px dashed #555; border-radius:10px; display:flex; align-items:center; overflow:hidden; pointer-events:none;"><div id="box_${id}" style="width:15px; height:15px; background:#f39c12; transition: transform 0.1s linear;"></div></div></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:var(--x-green); font-size:12px; font-weight:bold; pointer-events:none;">🛤️ Konveyör</span><div style="display:flex; gap:10px;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">MOT:[${tagOut}]</span>${controlBtns}</div></div>
+            <div id="belt_${id}" style="width:100%; height:15px; background:var(--x-surface-3); border:1px dashed var(--x-line-2); border-radius:10px; display:flex; align-items:center; overflow:hidden; pointer-events:none;"><div id="box_${id}" style="width:15px; height:15px; background:var(--x-orange); transition: transform 0.1s linear;"></div></div></div>`;
         factoryComponents.push({ id: id, type: 'conveyor', out: tagOut, boxPos: 0, name: "Konveyör Bant" });
     }
     else if (type === 'barrier') {
         let tagOut = prompt("Bariyer Motoru (OUT):", outDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="barrier" style="${baseStyle} width: 150px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:#e67e22; font-size:12px; font-weight:bold; pointer-events:none;">🚧 Bariyer</span><div style="display:flex; gap:10px;"><span id="tagtext_${id}" style="color:#888; font-size:10px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
-            <div style="width:20px; height:20px; background:#111; border-radius:50%; position:relative; margin-top:20px; pointer-events:none;"><div id="arm_${id}" style="width:100px; height:10px; background:repeating-linear-gradient(45deg, #f1c40f, #f1c40f 10px, #000 10px, #000 20px); position:absolute; left:10px; top:5px; transform-origin: left center; transition: transform 1s; transform: rotate(0deg);"></div></div></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:var(--x-orange); font-size:12px; font-weight:bold; pointer-events:none;">🚧 Bariyer</span><div style="display:flex; gap:10px;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
+            <div style="width:20px; height:20px; background:var(--x-surface); border-radius:50%; position:relative; margin-top:20px; pointer-events:none;"><div id="arm_${id}" style="width:100px; height:10px; background:repeating-linear-gradient(45deg, var(--goldnova), var(--goldnova) 10px, var(--x-bg) 10px, var(--x-bg) 20px); position:absolute; left:10px; top:5px; transform-origin: left center; transition: transform 1s; transform: rotate(0deg);"></div></div></div>`;
         factoryComponents.push({ id: id, type: 'barrier', out: tagOut, name: "Otomatik Bariyer" });
     }
     else if (type === 'vfd_drive') {
         let tagOut = prompt("Sürücü Start Sinyali (OUT):", outDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="vfd_drive" style="${baseStyle} width: 180px; text-align:center;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:5px; z-index:10; position:relative;"><span style="color:#9b59b6; font-size:12px; font-weight:bold; pointer-events:none;">🔌 AC Sürücü</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
-            <div style="background:#111; padding:10px; border:1px solid #555; display:inline-block; margin-top:10px; pointer-events:none;"><span id="hz_${id}" style="color:#00d2ff; font-size:24px; font-family:monospace;">0.0</span><span style="color:#888; font-size:10px;"> Hz</span></div></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; z-index:10; position:relative;"><span style="color:var(--x-violet); font-size:12px; font-weight:bold; pointer-events:none;">🔌 AC Sürücü</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
+            <div style="background:var(--x-surface); padding:10px; border:1px solid var(--x-line-2); display:inline-block; margin-top:10px; pointer-events:none;"><span id="hz_${id}" style="color:var(--x-blue); font-size:24px; font-family:var(--x-font); font-variant-numeric: tabular-nums;">0.0</span><span style="color:var(--x-text-3); font-size: 11.5px;"> Hz</span></div></div>`;
         factoryComponents.push({ id: id, type: 'vfd_drive', out: tagOut, hz: 0, name: "Motor Sürücü (VFD)" });
     }
     else if (type === 'sensor_optic') {
         let tagIn = prompt("Sensör Girişi (IN):", inDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="sensor_optic" style="${baseStyle} width: 220px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:#f39c12; font-size:12px; font-weight:bold; pointer-events:none;">👁️ Optik Sensör</span><div style="display:flex; gap:10px; z-index:10;"><span id="tagtext_${id}" style="color:#888; font-size:10px;">IN:[${tagIn}]</span>${controlBtns}</div></div>
-            <button onmousedown="simulateSensor('${id}', '${tagIn}', true)" onmouseup="simulateSensor('${id}', '${tagIn}', false)" onmouseleave="simulateSensor('${id}', '${tagIn}', false)" ontouchstart="simulateSensor('${id}', '${tagIn}', true)" ontouchend="simulateSensor('${id}', '${tagIn}', false)" style="width:100%; padding: 8px; background: #333; color: #fff; cursor:pointer; font-size:10px;">Basılı Tut: Algıla</button></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:var(--x-orange); font-size:12px; font-weight:bold; pointer-events:none;">👁️ Optik Sensör</span><div style="display:flex; gap:10px; z-index:10;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">IN:[${tagIn}]</span>${controlBtns}</div></div>
+            <button onmousedown="simulateSensor('${id}', '${tagIn}', true)" onmouseup="simulateSensor('${id}', '${tagIn}', false)" onmouseleave="simulateSensor('${id}', '${tagIn}', false)" ontouchstart="simulateSensor('${id}', '${tagIn}', true)" ontouchend="simulateSensor('${id}', '${tagIn}', false)" style="width:100%; padding: 8px; background: var(--x-surface-3); color: var(--x-text); cursor:pointer; font-size: 11.5px;">Basılı Tut: Algıla</button></div>`;
         factoryComponents.push({ id: id, type: 'sensor_optic', in: tagIn, name: "Optik Sensör" });
     }
     else if (type === 'tower_light' || type === 'panel_light') {
@@ -816,8 +816,8 @@ window.addFactoryComponent = function (type) {
         if (!color) color = "red"; // Eğer boş geçilirse bozulmasın, kırmızı olsun
         let name = type === 'tower_light' ? "🚦 Tepe Lambası" : "💡 Panel Lambası";
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="light" data-color="${color}" style="${baseStyle} width: 160px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:#fff; font-size:11px; font-weight:bold; pointer-events:none;">${name}</span><div style="display:flex; gap:5px; z-index:10;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
-            <div id="light_${id}" style="width:30px; height:30px; border-radius:50%; background:#333; margin: 0 auto; border:2px solid #111; pointer-events:none;"></div></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:var(--x-text); font-size:11px; font-weight:bold; pointer-events:none;">${name}</span><div style="display:flex; gap:5px; z-index:10;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
+            <div id="light_${id}" style="width:30px; height:30px; border-radius:50%; background:var(--x-surface-3); margin: 0 auto; border:1px solid #111; pointer-events:none;"></div></div>`;
         factoryComponents.push({ id: id, type: 'light', out: tagOut, color: color, name: name });
     }
     else if (type === 'btn_momentary' || type === 'btn_toggle') {
@@ -830,18 +830,18 @@ window.addFactoryComponent = function (type) {
             : `onmousedown="simulateSensor('${id}', '${tagIn}', true)" onmouseup="simulateSensor('${id}', '${tagIn}', false)" onmouseleave="simulateSensor('${id}', '${tagIn}', false)" ontouchstart="simulateSensor('${id}', '${tagIn}', true)" ontouchend="simulateSensor('${id}', '${tagIn}', false)"`;
 
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="button" style="${baseStyle} width: 180px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:#fff; font-size:11px; font-weight:bold; pointer-events:none;">${name}</span><div style="display:flex; gap:5px; z-index:10;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">IN:[${tagIn}]</span>${controlBtns}</div></div>
-            <button ${events} id="phys_btn_${id}" style="width:40px; height:40px; border-radius:50%; background: #e74c3c; border: 3px solid #c0392b; margin: 0 auto; display:block; cursor:pointer; box-shadow:0 5px 0 #8e44ad;"></button></div>`;
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:var(--x-text); font-size:11px; font-weight:bold; pointer-events:none;">${name}</span><div style="display:flex; gap:5px; z-index:10;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">IN:[${tagIn}]</span>${controlBtns}</div></div>
+            <button ${events} id="phys_btn_${id}" style="width:40px; height:40px; border-radius:50%; background: var(--x-red); border: 3px solid var(--x-red); margin: 0 auto; display:block; cursor:pointer; box-shadow:0 5px 0 var(--x-violet);"></button></div>`;
         factoryComponents.push({ id: id, type: 'button', in: tagIn, state: false, isToggle: isToggle, name: name });
     }
     if (type === 'vfd_drive') {
         let tagOut = prompt("Sürücü Start Sinyali (OUT):", outDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="vfd_drive" style="${baseStyle} width: 200px; text-align:center;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:5px; z-index:10; position:relative;"><span style="color:#00d2ff; font-size:12px; font-weight:bold; pointer-events:none;">🔌 AC Sürücü</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
-            <div style="background:#111; padding:10px; border:1px solid #555; display:inline-block; margin-top:5px; border-radius:4px; pointer-events:none; width:80%;">
-                <span id="hz_${id}" style="color:#27ae60; font-size:26px; font-family:monospace; font-weight:bold;">0.0</span><span style="color:#888; font-size:10px;"> Hz</span>
+            <div style="display:flex; justify-content:space-between; margin-bottom:5px; z-index:10; position:relative;"><span style="color:var(--x-blue); font-size:12px; font-weight:bold; pointer-events:none;">🔌 AC Sürücü</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
+            <div style="background:var(--x-surface); padding:10px; border:1px solid var(--x-line-2); display:inline-block; margin-top:5px; border-radius:4px; pointer-events:none; width:80%;">
+                <span id="hz_${id}" style="color:var(--x-green); font-size:26px; font-family:var(--x-font); font-variant-numeric: tabular-nums; font-weight:bold;">0.0</span><span style="color:var(--x-text-3); font-size: 11.5px;"> Hz</span>
             </div>
-            <button onclick="setVfdHz('${id}')" style="width:100%; margin-top:10px; background:#333; color:#f39c12; border:1px solid #555; padding:5px; cursor:pointer; font-size:10px; font-weight:bold;">⚙️ Frekans (Set) Ayarla</button>
+            <button onclick="setVfdHz('${id}')" style="width:100%; margin-top:10px; background:var(--x-surface-3); color:var(--x-orange); border:1px solid var(--x-line-2); padding:5px; cursor:pointer; font-size: 11.5px; font-weight:bold;">⚙️ Frekans (Set) Ayarla</button>
             </div>`;
         // setHz eklendi
         factoryComponents.push({ id: id, type: 'vfd_drive', out: tagOut, hz: 0.0, setHz: 50.0, name: "Motor Sürücü (VFD)" });
@@ -849,33 +849,33 @@ window.addFactoryComponent = function (type) {
     else if (type === 'ac_motor') {
         let tagOut = prompt("Motor Kontaktörü veya Sürücü Çıkışı (OUT):", outDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="ac_motor" style="${baseStyle} width: 180px; text-align:center;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:#fff; font-size:12px; font-weight:bold; pointer-events:none;">⚙️ 3 Fazlı Motor</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
-            <div style="width:60px; height:60px; background:#333; border:3px solid #555; border-radius:50%; margin:0 auto; display:flex; justify-content:center; align-items:center; pointer-events:none;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:var(--x-text); font-size:12px; font-weight:bold; pointer-events:none;">⚙️ 3 Fazlı Motor</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}]</span>${controlBtns}</div></div>
+            <div style="width:60px; height:60px; background:var(--x-surface-3); border:3px solid var(--x-line-2); border-radius:50%; margin:0 auto; display:flex; justify-content:center; align-items:center; pointer-events:none;">
                 <div id="gear_${id}" style="font-size:32px; transition: transform 0.1s linear;">⚙️</div>
             </div>
-            <div id="rpm_${id}" style="color:#f39c12; font-family:monospace; font-size:12px; margin-top:5px;">0 RPM</div></div>`;
+            <div id="rpm_${id}" style="color:var(--x-orange); font-family:var(--x-font); font-variant-numeric: tabular-nums; font-size:12px; margin-top:5px;">0 RPM</div></div>`;
         factoryComponents.push({ id: id, type: 'ac_motor', out: tagOut, rot: 0, rpm: 0, name: "AC Motor (3 Faz)" });
     }
     else if (type === 'linear_axis') {
         let tagOut = prompt("İleri Sürüş Çıkışı (OUT):", outDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="linear_axis" style="${baseStyle} width: 350px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:#9b59b6; font-size:12px; font-weight:bold; pointer-events:none;">📏 Lineer Eksen</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">FWD:[${tagOut}]</span>${controlBtns}</div></div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;"><span style="color:var(--x-violet); font-size:12px; font-weight:bold; pointer-events:none;">📏 Lineer Eksen</span><div style="display:flex; gap:5px;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">FWD:[${tagOut}]</span>${controlBtns}</div></div>
             <div style="width:100%; height:8px; background:#555; border-radius:4px; position:relative; pointer-events:none;">
-                <div id="carriage_${id}" style="width:20px; height:20px; background:#00d2ff; border:2px solid #000; border-radius:2px; position:absolute; top:-6px; left:0px; transition: left 0.1s linear;"></div>
+                <div id="carriage_${id}" style="width:20px; height:20px; background:var(--x-blue); border:1px solid #000; border-radius:2px; position:absolute; top:-6px; left:0px; transition: left 0.1s linear;"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; margin-top:15px; color:#aaa; font-size:10px; font-family:monospace;"><span id="pos_${id}">Pozisyon: 0 mm</span></div></div>`;
+            <div style="display:flex; justify-content:space-between; margin-top:15px; color:var(--x-text-2); font-size: 11.5px; font-family:var(--x-font); font-variant-numeric: tabular-nums;"><span id="pos_${id}">Pozisyon: 0 mm</span></div></div>`;
         factoryComponents.push({ id: id, type: 'linear_axis', out: tagOut, pos: 0, name: "Vidalı Mil & Servo" });
     }
     else if (type === 'sensor_analog') {
         let tagIn = prompt("Analog Verinin Okunacağı Register (Örn: D100 veya IW64):", currentPlcStandard === 'DELTA' ? "D100" : "IW64");
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="sensor_analog" style="${baseStyle} width: 250px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:10px; z-index:10; position:relative;">
-                <span style="color:#f39c12; font-size:12px; font-weight:bold; pointer-events:none;">📡 Lazer Mesafe Sensörü</span>
+                <span style="color:var(--x-orange); font-size:12px; font-weight:bold; pointer-events:none;">📡 Lazer Mesafe Sensörü</span>
                 <div style="display:flex; gap:10px;">${controlBtns}</div>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:10px; color:#888; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size: 11.5px; color:var(--x-text-3); margin-bottom:8px;">
                 <span>Kanal: [${tagIn}]</span>
-                <span id="aval_${id}" style="color:#f6c000; font-weight:bold; font-size:14px; background:#111; padding:2px 5px; border-radius:3px;">0.0V</span>
+                <span id="aval_${id}" style="color:var(--goldnova); font-weight:bold; font-size:14px; background:var(--x-surface); padding:2px 5px; border-radius:3px;">0.0V</span>
             </div>
             <!-- ÜZERİNE ENTEGRE EDİLMİŞ SLIDER -->
             <input type="range" min="0" max="100" value="0" style="width: 100%; cursor:pointer; position:relative; z-index:10;" oninput="updateAnalogSensor('${id}', this.value)">
@@ -886,11 +886,11 @@ window.addFactoryComponent = function (type) {
         let tagOut = prompt("Hızını okuyacağı Motor Çıkışı (OUT) (Motor ile aynı Y adresini yapın):", outDef);
         let tagIn = prompt("Pulse Sinyalinin Gideceği Hızlı Giriş (IN):", inDef);
         compHTML = `<div id="${id}" class="factory-item factory-draggable" data-type="encoder" style="${baseStyle} width: 220px; text-align:center;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:#00d2ff; font-size:12px; font-weight:bold; pointer-events:none;">🔄 Rotary Encoder</span><div style="display:flex; gap:5px; z-index:10;"><span id="tagtext_${id}" style="color:#888; font-size:9px;">OUT:[${tagOut}] IN:[${tagIn}]</span>${controlBtns}</div></div>
-            <div style="width:40px; height:40px; background:#111; border:3px dashed #555; border-radius:50%; margin:0 auto; display:flex; justify-content:center; align-items:center; pointer-events:none;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span style="color:var(--x-blue); font-size:12px; font-weight:bold; pointer-events:none;">🔄 Rotary Encoder</span><div style="display:flex; gap:5px; z-index:10;"><span id="tagtext_${id}" style="color:var(--x-text-3); font-size: 11.5px;">OUT:[${tagOut}] IN:[${tagIn}]</span>${controlBtns}</div></div>
+            <div style="width:40px; height:40px; background:var(--x-surface); border:3px dashed var(--x-line-2); border-radius:50%; margin:0 auto; display:flex; justify-content:center; align-items:center; pointer-events:none;">
                 <div id="wheel_${id}" style="font-size:20px; transition: transform 0.1s linear;">💠</div>
             </div>
-            <div style="color:#f39c12; font-family:monospace; font-size:10px; margin-top:5px;">Pulse: <span id="pulse_${id}">0</span></div>
+            <div style="color:var(--x-orange); font-family:var(--x-font); font-variant-numeric: tabular-nums; font-size: 11.5px; margin-top:5px;">Pulse: <span id="pulse_${id}">0</span></div>
         </div>`;
         factoryComponents.push({ id: id, type: 'encoder', out: tagOut, in: tagIn, rot: 0, pulses: 0, name: "Rotary Encoder" });
     }
@@ -964,7 +964,7 @@ window.generateEPlanPDF = function () {
     let ioListHTML = `
         <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:20px;">
             <thead>
-                <tr style="background:#00509e; color:#fff;">
+                <tr style="background:#00509e; color:var(--x-text);">
                     <th style="padding:6px; border:1px solid #003366; text-align:left;">I/O Adresi</th>
                     <th style="padding:6px; border:1px solid #003366; text-align:left;">Tip</th>
                     <th style="padding:6px; border:1px solid #003366; text-align:left;">Bağlı Olduğu Ekipman</th>
@@ -973,8 +973,8 @@ window.generateEPlanPDF = function () {
             <tbody>
     `;
     fieldComps.forEach(comp => {
-        if (comp.in) ioListHTML += `<tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold; color:#00509e;">${comp.in}</td><td style="padding:6px; border:1px solid #ccc; color:#27ae60;">DI (Dijital Giriş)</td><td style="padding:6px; border:1px solid #ccc;">${comp.name} (Sensör/Buton)</td></tr>`;
-        if (comp.out) ioListHTML += `<tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold; color:#c0392b;">${comp.out}</td><td style="padding:6px; border:1px solid #ccc; color:#f39c12;">DO (Dijital Çıkış)</td><td style="padding:6px; border:1px solid #ccc;">${comp.name} (Aktüatör/Motor)</td></tr>`;
+        if (comp.in) ioListHTML += `<tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold; color:#00509e;">${comp.in}</td><td style="padding:6px; border:1px solid #ccc; color:var(--x-green);">DI (Dijital Giriş)</td><td style="padding:6px; border:1px solid #ccc;">${comp.name} (Sensör/Buton)</td></tr>`;
+        if (comp.out) ioListHTML += `<tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold; color:var(--x-red);">${comp.out}</td><td style="padding:6px; border:1px solid #ccc; color:var(--x-orange);">DO (Dijital Çıkış)</td><td style="padding:6px; border:1px solid #ccc;">${comp.name} (Aktüatör/Motor)</td></tr>`;
     });
     ioListHTML += `</tbody></table>`;
 
@@ -991,15 +991,15 @@ window.generateEPlanPDF = function () {
     let currentAmps = (totalKw * 1000) / (380 * 1.732 * 0.8); // 3 faz akım hesabı
     let recommendedCable = currentAmps > 16 ? "4x4 mm²" : (currentAmps > 10 ? "4x2.5 mm²" : "4x1.5 mm²");
     let heatDissipation = totalKw * 0.05 * 1000; // %5 Isı kaybı
-    let fanWarning = heatDissipation > 100 ? `<span style="color:#c0392b; font-weight:bold;">⚠️ Soğutma Fanı Gerekli (120x120)</span>` : `<span style="color:#27ae60;">Doğal Havalandırma Yeterli</span>`;
+    let fanWarning = heatDissipation > 100 ? `<span style="color:var(--x-red); font-weight:bold;">⚠️ Soğutma Fanı Gerekli (120x120)</span>` : `<span style="color:var(--x-green);">Doğal Havalandırma Yeterli</span>`;
 
     let yearSuffix = new Date().getFullYear().toString().slice(-2);
     let trackingId = "CLC19" + yearSuffix + "-" + Math.floor(Math.random() * 10000).toString().padStart(4, '0');
 
     let engineeringReportHTML = `
-        <h3 style="background:#333; color:#fff; padding:6px; margin-top:15px; font-size:13px;">3. AKILLI PANO MÜHENDİSLİK HESAPLAMALARI</h3>
+        <h3 style="background:var(--x-surface-3); color:var(--x-text); padding:6px; margin-top:15px; font-size:13px;">3. AKILLI PANO MÜHENDİSLİK HESAPLAMALARI</h3>
         <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:20px; background:#f9f9f9;">
-            <tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold; width:40%;">Proje Takip Kodu (ID):</td><td style="padding:6px; border:1px solid #ccc; font-family:monospace; font-size:13px; color:#198b1d; font-weight:bold;">${trackingId}</td></tr>
+            <tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold; width:40%;">Proje Takip Kodu (ID):</td><td style="padding:6px; border:1px solid #ccc; font-family:var(--x-font); font-variant-numeric: tabular-nums; font-size:13px; color:#198b1d; font-weight:bold;">${trackingId}</td></tr>
             <tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold;">Tahmini Toplam Güç (Motor Yükü):</td><td style="padding:6px; border:1px solid #ccc;">${totalKw.toFixed(2)} kW</td></tr>
             <tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold;">Ana Şebeke Çekilen Akım:</td><td style="padding:6px; border:1px solid #ccc;">${currentAmps.toFixed(2)} Amper (AC 380V)</td></tr>
             <tr><td style="padding:6px; border:1px solid #ccc; font-weight:bold;">Tavsiye Edilen Ana Besleme Kablosu:</td><td style="padding:6px; border:1px solid #ccc; font-weight:bold; color:#00509e;">${recommendedCable} (NYY / TTR)</td></tr>
@@ -1009,25 +1009,25 @@ window.generateEPlanPDF = function () {
 
     // 4. HTML ŞABLONUNU BİRLEŞTİR
     let templateHTML = `
-        <div style="padding:15mm; background:#fff; color:#000; font-family:Arial, sans-serif; min-height:297mm; width:210mm; box-sizing:border-box;">
+        <div style="padding:15mm; background:#fff; color:#000; font-family:var(--x-font); font-variant-numeric: tabular-nums; min-height:297mm; width:210mm; box-sizing:border-box;">
             <div style="border-bottom: 3px solid #198b1d; padding-bottom: 15px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:flex-end;">
                 <h1 style="color:#198b1d; margin:0; font-size:24px;">CULBASE OTOMASYON PROJESİ</h1>
-                <div style="text-align: right; font-size: 12px; color:#555;">Tarih: ${dateStr}<br>Revizyon: 4.0<br>Mühendis: Emirhan Çulcu</div>
+                <div style="text-align: right; font-size: 12px; color:var(--x-text-3);">Tarih: ${dateStr}<br>Revizyon: 4.0<br>Mühendis: Emirhan Çulcu</div>
             </div>
 
-            <h3 style="background:#333; color:#fff; padding:6px; margin-top:15px; font-size:13px;">1. GİRİŞ / ÇIKIŞ (I/O) LİSTESİ</h3>
+            <h3 style="background:var(--x-surface-3); color:var(--x-text); padding:6px; margin-top:15px; font-size:13px;">1. GİRİŞ / ÇIKIŞ (I/O) LİSTESİ</h3>
             ${ioListHTML}
 
-            <h3 style="background:#333; color:#fff; padding:6px; margin-top:15px; font-size:13px;">2. DETAYLI KABLO BAĞLANTI LİSTESİ</h3>
-            <div style="border:1px solid #ccc; padding:5px; background:#111; border-radius:4px;">
+            <h3 style="background:var(--x-surface-3); color:var(--x-text); padding:6px; margin-top:15px; font-size:13px;">2. DETAYLI KABLO BAĞLANTI LİSTESİ</h3>
+            <div style="border:1px solid #ccc; padding:5px; background:var(--x-surface); border-radius:4px;">
                 ${wiringBoardContent}
             </div>
 
             ${engineeringReportHTML}
 
-            <h3 style="background:#333; color:#fff; padding:6px; margin-top:20px; font-size:13px;">4. PLC LADDER YAZILIMI (KOMUT LİSTESİ)</h3>
+            <h3 style="background:var(--x-surface-3); color:var(--x-text); padding:6px; margin-top:20px; font-size:13px;">4. PLC LADDER YAZILIMI (KOMUT LİSTESİ)</h3>
             <div style="border:1px solid #ccc; padding:10px; background:#f4f4f4;">
-                <pre style="margin:0; font-family:'Courier New', monospace; font-size:11px; color:#111; white-space:pre-wrap;">${plcCode}</pre>
+                <pre style="margin:0; font-family:var(--x-font); font-variant-numeric: tabular-nums; font-size:11px; color:#111; white-space:pre-wrap;">${plcCode}</pre>
             </div>
         </div>
     `;
@@ -1109,11 +1109,11 @@ window.togglePlcRun = function () {
     const btn = document.getElementById('btn-vplc-run');
 
     if (isVPlcRunning) {
-        btn.innerText = "STOP"; btn.style.background = "#ff4444"; btn.style.borderColor = "#8b0000";
+        btn.innerText = "STOP"; btn.style.background = "var(--x-red)"; btn.style.borderColor = "#8b0000";
         vPlcInterval = setInterval(plcScanCycle, 50);
         if (navigator.vibrate) navigator.vibrate([30, 100]);
     } else {
-        btn.innerText = "RUN"; btn.style.background = "#27ae60"; btn.style.borderColor = "#145c32";
+        btn.innerText = "RUN"; btn.style.background = "var(--x-green)"; btn.style.borderColor = "#145c32";
         clearInterval(vPlcInterval);
         OUT_State.fill(false); updateOutputLEDs();
     }
@@ -1389,77 +1389,77 @@ window.updateWiringBoard = function () {
     let fieldComps = factoryComponents.filter(c => c.type !== 'control_panel');
 
     // --- BÖLÜM 1: PİN-TO-PİN BAĞLANTI TABLOSU ---
-    let html = `<h4 style="color:#00d2ff; margin-bottom:10px; font-size:13px; border-bottom:1px solid #333; padding-bottom:5px;">1. DETAYLI PANO İÇİ & SAHA BAĞLANTI LİSTESİ</h4>`;
-    html += `<table style="width:100%; border-collapse:collapse; font-size:11px; color:#fff; background:#111; border:1px solid #333; text-align:left; margin-bottom:20px;">`;
-    html += `<thead><tr style="background:#222; color:#888;"><th style="padding:8px; border:1px solid #333;">KAYNAK (PİN/BAĞLANTI)</th><th style="padding:8px; border:1px solid #333; text-align:center;">KABLO / İŞLEM TİPİ</th><th style="padding:8px; border:1px solid #333;">HEDEF (CİHAZ/SAHA)</th></tr></thead><tbody>`;
+    let html = `<h4 style="color:var(--x-blue); margin-bottom:10px; font-size:13px; border-bottom:1px solid var(--x-line-2); padding-bottom:5px;">1. DETAYLI PANO İÇİ & SAHA BAĞLANTI LİSTESİ</h4>`;
+    html += `<table style="width:100%; border-collapse:collapse; font-size:11px; color:var(--x-text); background:var(--x-surface); border:1px solid var(--x-line-2); text-align:left; margin-bottom:20px;">`;
+    html += `<thead><tr style="background:var(--x-surface-2); color:var(--x-text-3);"><th style="padding:8px; border:1px solid var(--x-line-2);">KAYNAK (PİN/BAĞLANTI)</th><th style="padding:8px; border:1px solid var(--x-line-2); text-align:center;">KABLO / İŞLEM TİPİ</th><th style="padding:8px; border:1px solid var(--x-line-2);">HEDEF (CİHAZ/SAHA)</th></tr></thead><tbody>`;
 
     // ⚡ GÜÇ DAĞILIMI (SMPS VE KÖPRÜLÜ KLEMENSLER)
-    html += `<tr style="background:#001f3f;"><td colspan="3" style="padding:5px; border:1px solid #333; color:#00d2ff; font-weight:bold; text-align:center;">--- PANO İÇİ GÜÇ DAĞILIMI ---</td></tr>`;
-    html += `<tr><td style="padding:5px; border:1px solid #333; color:#e74c3c;">Ana Şebeke (L, N, PE)</td><td style="padding:5px; border:1px solid #333; text-align:center;">Pano İçi 220V Kablo</td><td style="padding:5px; border:1px solid #333;">Sigorta (W Otomat) / Ana Şalter</td></tr>`;
-    html += `<tr><td style="padding:5px; border:1px solid #333; color:#e74c3c;">Sigorta Çıkışı (L, N)</td><td style="padding:5px; border:1px solid #333; text-align:center;">Pano İçi 220V Kablo</td><td style="padding:5px; border:1px solid #333;">24VDC Güç Kaynağı (SMPS) L/N Girişi</td></tr>`;
-    html += `<tr><td style="padding:5px; border:1px solid #333; color:#27ae60;">Güç Kaynağı (+24VDC Çıkış)</td><td style="padding:5px; border:1px solid #333; text-align:center;">Kırmızı Montaj Kablosu</td><td style="padding:5px; border:1px solid #333; color:#f39c12; font-weight:bold;">+24VDC Dağıtım Klemensleri (Köprülü)</td></tr>`;
-    html += `<tr><td style="padding:5px; border:1px solid #333; color:#27ae60;">Güç Kaynağı (0VDC Çıkış)</td><td style="padding:5px; border:1px solid #333; text-align:center;">Mavi Montaj Kablosu</td><td style="padding:5px; border:1px solid #333; color:#3498db; font-weight:bold;">0VDC Dağıtım Klemensleri (Köprülü)</td></tr>`;
-    html += `<tr><td style="padding:5px; border:1px solid #333; color:#f39c12;">+24V / 0V Dağıtım Klemensleri</td><td style="padding:5px; border:1px solid #333; text-align:center;">Güç / Sinyal Dağıtımı</td><td style="padding:5px; border:1px solid #333;">PLC, Sensör ve Aktüatör Beslemeleri</td></tr>`;
+    html += `<tr style="background:var(--x-surface-2);"><td colspan="3" style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-blue); font-weight:bold; text-align:center;">--- PANO İÇİ GÜÇ DAĞILIMI ---</td></tr>`;
+    html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-red);">Ana Şebeke (L, N, PE)</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center;">Pano İçi 220V Kablo</td><td style="padding:5px; border:1px solid var(--x-line-2);">Sigorta (W Otomat) / Ana Şalter</td></tr>`;
+    html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-red);">Sigorta Çıkışı (L, N)</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center;">Pano İçi 220V Kablo</td><td style="padding:5px; border:1px solid var(--x-line-2);">24VDC Güç Kaynağı (SMPS) L/N Girişi</td></tr>`;
+    html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-green);">Güç Kaynağı (+24VDC Çıkış)</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center;">Kırmızı Montaj Kablosu</td><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-orange); font-weight:bold;">+24VDC Dağıtım Klemensleri (Köprülü)</td></tr>`;
+    html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-green);">Güç Kaynağı (0VDC Çıkış)</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center;">Mavi Montaj Kablosu</td><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-blue); font-weight:bold;">0VDC Dağıtım Klemensleri (Köprülü)</td></tr>`;
+    html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-orange);">+24V / 0V Dağıtım Klemensleri</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center;">Güç / Sinyal Dağıtımı</td><td style="padding:5px; border:1px solid var(--x-line-2);">PLC, Sensör ve Aktüatör Beslemeleri</td></tr>`;
 
     // ⚡ SİNYAL DAĞILIMI
     if (hasPanel) {
-        html += `<tr style="background:#145c32;"><td colspan="3" style="padding:5px; border:1px solid #333; color:#fff; font-weight:bold; text-align:center;">--- PANO İÇİ SİNYAL DAĞILIMI ---</td></tr>`;
+        html += `<tr style="background:#145c32;"><td colspan="3" style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-text); font-weight:bold; text-align:center;">--- PANO İÇİ SİNYAL DAĞILIMI ---</td></tr>`;
         fieldComps.forEach((comp, idx) => {
             let klemensNo = idx + 1;
-            if (comp.out) html += `<tr><td style="padding:5px; border:1px solid #333; color:#00d2ff;">PLC ÇIKIŞ [${comp.out}]</td><td style="padding:5px; border:1px solid #333; text-align:center; color:#f39c12;">Röle/Kontaktör Çıkışı</td><td style="padding:5px; border:1px solid #333; color:#e74c3c;">X1 Klemensi (Pin: ${klemensNo}A)</td></tr>`;
-            if (comp.in) html += `<tr><td style="padding:5px; border:1px solid #333; color:#e74c3c;">X1 Klemensi (Pin: ${klemensNo}B)</td><td style="padding:5px; border:1px solid #333; text-align:center; color:#27ae60;">Pano İçi Sinyal</td><td style="padding:5px; border:1px solid #333; color:#00d2ff;">PLC GİRİŞ [${comp.in}]</td></tr>`;
+            if (comp.out) html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-blue);">PLC ÇIKIŞ [${comp.out}]</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center; color:var(--x-orange);">Röle/Kontaktör Çıkışı</td><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-red);">X1 Klemensi (Pin: ${klemensNo}A)</td></tr>`;
+            if (comp.in) html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-red);">X1 Klemensi (Pin: ${klemensNo}B)</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center; color:var(--x-green);">Pano İçi Sinyal</td><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-blue);">PLC GİRİŞ [${comp.in}]</td></tr>`;
         });
     } else {
-        html += `<tr><td colspan="3" style="padding:5px; border:1px solid #333; color:#888; text-align:center; font-style:italic;">Ana Kumanda Panosu eklenmedi. Tüm bağlantılar direkt uçtan uca yapıldı.</td></tr>`;
+        html += `<tr><td colspan="3" style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-text-3); text-align:center;">Ana Kumanda Panosu eklenmedi. Tüm bağlantılar direkt uçtan uca yapıldı.</td></tr>`;
     }
 
     // ⚡ SAHA DAĞILIMI
-    html += `<tr style="background:#3e1f00;"><td colspan="3" style="padding:5px; border:1px solid #333; color:#f39c12; font-weight:bold; text-align:center;">--- SAHA BAĞLANTILARI ---</td></tr>`;
+    html += `<tr style="background:#3e1f00;"><td colspan="3" style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-orange); font-weight:bold; text-align:center;">--- SAHA BAĞLANTILARI ---</td></tr>`;
     fieldComps.forEach((comp, idx) => {
         let klemensNo = idx + 1;
         let sourceOut = hasPanel ? `X1 Klemensi (Pin: ${klemensNo}A)` : `PLC ÇIKIŞ [${comp.out}]`;
         let targetIn = hasPanel ? `X1 Klemensi (Pin: ${klemensNo}B)` : `PLC GİRİŞ [${comp.in}]`;
 
-        if (comp.type === 'button') html += `<tr><td style="padding:5px; border:1px solid #333;">${comp.name} (NO Kontak)</td><td style="padding:5px; border:1px solid #333; text-align:center; color:#f39c12;">Saha Sinyal</td><td style="padding:5px; border:1px solid #333;">${targetIn}</td></tr>`;
-        else if (comp.type === 'light' || comp.type === 'tower_light') html += `<tr><td style="padding:5px; border:1px solid #333;">${sourceOut}</td><td style="padding:5px; border:1px solid #333; text-align:center; color:#f39c12;">Saha Güç</td><td style="padding:5px; border:1px solid #333;">${comp.name} (+ Sinyal)</td></tr>`;
+        if (comp.type === 'button') html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2);">${comp.name} (NO Kontak)</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center; color:var(--x-orange);">Saha Sinyal</td><td style="padding:5px; border:1px solid var(--x-line-2);">${targetIn}</td></tr>`;
+        else if (comp.type === 'light' || comp.type === 'tower_light') html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2);">${sourceOut}</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center; color:var(--x-orange);">Saha Güç</td><td style="padding:5px; border:1px solid var(--x-line-2);">${comp.name} (+ Sinyal)</td></tr>`;
         else if (comp.type === 'cylinder') {
-            html += `<tr><td style="padding:5px; border:1px solid #333;">${sourceOut}</td><td style="padding:5px; border:1px solid #333; text-align:center; color:#f39c12;">Saha Güç</td><td style="padding:5px; border:1px solid #333;">Pnomatik Valf Bobini (A1)</td></tr>`;
-            html += `<tr><td style="padding:5px; border:1px solid #333;">Limit Sensörü Sinyali</td><td style="padding:5px; border:1px solid #333; text-align:center; color:#f39c12;">Saha Sinyal</td><td style="padding:5px; border:1px solid #333;">${targetIn}</td></tr>`;
+            html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2);">${sourceOut}</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center; color:var(--x-orange);">Saha Güç</td><td style="padding:5px; border:1px solid var(--x-line-2);">Pnomatik Valf Bobini (A1)</td></tr>`;
+            html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2);">Limit Sensörü Sinyali</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center; color:var(--x-orange);">Saha Sinyal</td><td style="padding:5px; border:1px solid var(--x-line-2);">${targetIn}</td></tr>`;
         }
         else if (comp.type === 'conveyor' || comp.type === 'vfd_drive' || comp.type === 'ac_motor') {
-            html += `<tr><td style="padding:5px; border:1px solid #333; color:#e74c3c;">Pano İçi Motor Koruma</td><td style="padding:5px; border:1px solid #333; text-align:center;">Saha Zırhlı (L1/L2/L3)</td><td style="padding:5px; border:1px solid #333;">${comp.name} Klemensi</td></tr>`;
+            html += `<tr><td style="padding:5px; border:1px solid var(--x-line-2); color:var(--x-red);">Pano İçi Motor Koruma</td><td style="padding:5px; border:1px solid var(--x-line-2); text-align:center;">Saha Zırhlı (L1/L2/L3)</td><td style="padding:5px; border:1px solid var(--x-line-2);">${comp.name} Klemensi</td></tr>`;
         }
     });
     html += `</tbody></table>`;
 
     // --- BÖLÜM 2: GÖRSEL (ASCII) ÇİZGİSEL ŞEMA ---
-    html += `<h4 style="color:#f39c12; margin-bottom:10px; font-size:13px; border-bottom:1px solid #333; padding-bottom:5px;">2. GÖRSEL KABLO BAĞLANTI ŞEMASI</h4>`;
-    html += `<div style="font-family: 'Courier New', monospace; font-size: 12px; color: #ccc; white-space: pre; overflow-x: auto; background: #0a0a0a; padding: 15px; border-radius: 5px; border: 1px solid #333; line-height: 1.4;">`;
+    html += `<h4 style="color:var(--x-orange); margin-bottom:10px; font-size:13px; border-bottom:1px solid var(--x-line-2); padding-bottom:5px;">2. GÖRSEL KABLO BAĞLANTI ŞEMASI</h4>`;
+    html += `<div style="font-family: var(--x-font); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--x-text-2); white-space: pre; overflow-x: auto; background: var(--x-bg); padding: 15px; border-radius: 5px; border: 1px solid var(--x-line-2); line-height: 1.4;">`;
 
-    html += `<span style="color:#e74c3c; font-weight:bold;">L,N,PE (220V)</span> ──────┐\n`;
-    html += `                    ├────── <strong style="color:#fff; background:#222; padding:2px 5px;">[ SİGORTA / W OTOMAT ]</strong>\n`;
+    html += `<span style="color:var(--x-red); font-weight:bold;">L,N,PE (220V)</span> ──────┐\n`;
+    html += `                    ├────── <strong style="color:var(--x-text); background:var(--x-surface-2); padding:2px 5px;">[ SİGORTA / W OTOMAT ]</strong>\n`;
     html += `                    │\n`;
-    html += `                 <strong style="color:#fff; background:#222; padding:2px 5px;">[ 24V DC GÜÇ KAYNAĞI ]</strong>\n`;
-    html += `                    ├────── <span style="color:#e74c3c; font-weight:bold;">+24V DC Çıkış</span> ───► <strong style="color:#f39c12;">[ +24V KÖPRÜLÜ KLEMENSLER ]</strong>\n`;
-    html += `                    └────── <span style="color:#3498db; font-weight:bold;">0V DC Çıkış</span>   ───► <strong style="color:#3498db;">[ 0V KÖPRÜLÜ KLEMENSLER ]</strong>\n\n`;
-    html += `<span style="color:#555;">========================================================================</span>\n\n`;
+    html += `                 <strong style="color:var(--x-text); background:var(--x-surface-2); padding:2px 5px;">[ 24V DC GÜÇ KAYNAĞI ]</strong>\n`;
+    html += `                    ├────── <span style="color:var(--x-red); font-weight:bold;">+24V DC Çıkış</span> ───► <strong style="color:var(--x-orange);">[ +24V KÖPRÜLÜ KLEMENSLER ]</strong>\n`;
+    html += `                    └────── <span style="color:var(--x-blue); font-weight:bold;">0V DC Çıkış</span>   ───► <strong style="color:var(--x-blue);">[ 0V KÖPRÜLÜ KLEMENSLER ]</strong>\n\n`;
+    html += `<span style="color:var(--x-text-3);">========================================================================</span>\n\n`;
 
     fieldComps.forEach((comp, idx) => {
         let n = idx + 1;
-        html += `<span style="color:#f39c12; font-weight:bold;">#${n} - ${comp.name}</span>\n`;
+        html += `<span style="color:var(--x-orange); font-weight:bold;">#${n} - ${comp.name}</span>\n`;
 
         if (comp.type === 'button') {
-            html += `<span style="color:#e74c3c">+24V DC</span>  ─────────┐\n                    │\n                 [ NO Kontak ]\n                    │\n                    └─────────► <span style="color:#00d2ff; font-weight:bold;">PLC GİRİŞ [${comp.in}]</span>\n\n`;
+            html += `<span style="color:var(--x-red)">+24V DC</span>  ─────────┐\n                    │\n                 [ NO Kontak ]\n                    │\n                    └─────────► <span style="color:var(--x-blue); font-weight:bold;">PLC GİRİŞ [${comp.in}]</span>\n\n`;
         }
         else if (comp.type === 'light' || comp.type === 'tower_light') {
-            html += `<span style="color:#00d2ff; font-weight:bold;">PLC ÇIKIŞ [${comp.out}]</span> ───┐\n                    │\n                 [ A1 Sinyal ]\n                 [ A2 GND    ] ──► <span style="color:#3498db">0V DC</span>\n\n`;
+            html += `<span style="color:var(--x-blue); font-weight:bold;">PLC ÇIKIŞ [${comp.out}]</span> ───┐\n                    │\n                 [ A1 Sinyal ]\n                 [ A2 GND    ] ──► <span style="color:var(--x-blue)">0V DC</span>\n\n`;
         }
         else if (comp.type === 'cylinder') {
-            html += `<span style="color:#00d2ff; font-weight:bold;">PLC ÇIKIŞ [${comp.out}]</span> ───┐\n                    │ [ Valf A1 ] \n                    │ [ Valf A2 ] ──► <span style="color:#3498db">0V DC</span>\n\n`;
-            html += `<span style="color:#e74c3c">+24V DC</span>  ─────────┐\n                    │ [ Limit Sensör ] \n                    └─────────► <span style="color:#00d2ff; font-weight:bold;">PLC GİRİŞ [${comp.in}]</span>\n\n`;
+            html += `<span style="color:var(--x-blue); font-weight:bold;">PLC ÇIKIŞ [${comp.out}]</span> ───┐\n                    │ [ Valf A1 ] \n                    │ [ Valf A2 ] ──► <span style="color:var(--x-blue)">0V DC</span>\n\n`;
+            html += `<span style="color:var(--x-red)">+24V DC</span>  ─────────┐\n                    │ [ Limit Sensör ] \n                    └─────────► <span style="color:var(--x-blue); font-weight:bold;">PLC GİRİŞ [${comp.in}]</span>\n\n`;
         }
         else if (comp.type === 'conveyor' || comp.type === 'barrier' || comp.type === 'vfd_drive' || comp.type === 'ac_motor') {
-            html += `<span style="color:#e74c3c; font-weight:bold;">L1/L2/L3</span> ─────────┐\n                 [ Motor / Sürücü ]\n<span style="color:#00d2ff; font-weight:bold;">PLC ÇIKIŞ [${comp.out}]</span> ───┤ [ Kontrol ]\n<span style="color:#3498db">0V DC</span>    ─────────┘\n\n`;
+            html += `<span style="color:var(--x-red); font-weight:bold;">L1/L2/L3</span> ─────────┐\n                 [ Motor / Sürücü ]\n<span style="color:var(--x-blue); font-weight:bold;">PLC ÇIKIŞ [${comp.out}]</span> ───┤ [ Kontrol ]\n<span style="color:var(--x-blue)">0V DC</span>    ─────────┘\n\n`;
         }
     });
 
@@ -1501,9 +1501,9 @@ window.loadFactoryLayout = function () {
 
         // Ekranı temizle
         document.getElementById('factory-canvas').innerHTML = `
-            <div style="color: #555; font-family: monospace; position: absolute; top: 10px; right: 10px; font-size: 12px;">FACTORY ENGINE v2.0</div>
-            <div style="position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,0.8); border: 1px solid #333; border-radius: 8px; padding: 5px; z-index: 100; pointer-events: none;">
-                <div style="color: #00d2ff; font-size: 9px; font-family: monospace; text-align: center; margin-bottom: 2px;">VFD (Hz) <span style="color:#27ae60;">■</span> | SENSÖR (V) <span style="color:#f39c12;">■</span></div>
+            <div style="color: var(--x-text-3); font-family: var(--x-font); font-variant-numeric: tabular-nums; position: absolute; top: 10px; right: 10px; font-size: 12px;">FACTORY ENGINE v2.0</div>
+            <div style="position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,0.8); border: 1px solid var(--x-line-2); border-radius: 8px; padding: 5px; z-index: 100; pointer-events: none;">
+                <div style="color: var(--x-blue); font-size: 11.5px; font-family: var(--x-font); font-variant-numeric: tabular-nums; text-align: center; margin-bottom: 2px;">VFD (Hz) <span style="color:var(--x-green);">■</span> | SENSÖR (V) <span style="color:var(--x-orange);">■</span></div>
                 <canvas id="oscilloscope-canvas" width="300" height="80"></canvas>
             </div>
         `;

@@ -1,3 +1,23 @@
+# Olympus 3 görünümü ve Mülakat Salonu — 2026-12-26 (v108)
+
+Önceki sürüm: `yedek/2026-12-26-v107` dalı.
+
+## Mülakat
+- **Mülakat Salonu** (`js/54`): üç üyeli komisyon sorar, yanıta göre ek soru yöneltir, puanı en sonda karar raporuyla verir. Destekleyici / gerçekçi / baskılı tavır, 5-8-12 soru, sesli okuma, mikrofon, isteğe bağlı ön kamera. Eski üç ayrı prova ekranının yerini aldı.
+- **Yapay zekâ düzeltmesi:** Bütün isteklerin başına "sadece fitness konuşan Oly" talimatı ekleniyordu; komisyonun komisyon gibi davranmamasının nedeni buydu. Talimat artık yalnız Oly sohbetinde.
+- Kartlar ve rütbe testi tam ekran katmanda yeniden yazıldı; anahtar yoksa salon kendi kendini puanlamayla çalışır.
+- Akademi sayfası dört sekmeye ayrıldı: Mülakat, Fiziki, Takvim, Belgeler.
+
+## Düzeltmeler
+- Yazı alanına dokununca iPhone'un ekranı büyütmesi (alanlar 16 piksel, iOS'ta ölçek sabit; harita, 3B model ve fotoğrafta yakınlaştırma açık).
+- Gün seçince sayfanın kayması ve animasyonların baştan oynaması; tarih alanlarının satırdan taşması.
+- Bakım > İşler sekmesi boştu.
+
+## Görünüm
+- `css/olympus3.css`: klasik Olympus, KPSS, Business, Garaj, Finans, Araçlar, OlySocial, Bakım, Arcade, kardiyo ve pencereler v2 renk, yazı tipi ve kart düzeninde. OlySocial metinleri Türkçe.
+- Super App: canlı özet (mülakata kalan gün, haftalık seans, su) ve gruplanmış modüller.
+- Açık tema klasik ekranlarda baştan tanımlandı.
+
 # Düzenleme Notları — 2026-10-23
 
 Değişiklik öncesi dosyaların yedeği: `_yedek_2026-10-23/` (eski `www/` dahil).

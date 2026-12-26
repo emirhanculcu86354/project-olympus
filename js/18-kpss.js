@@ -106,11 +106,11 @@ window.openKPSSDailyTopics = function (subject, topicStr, lessonIndex) {
     topics.forEach((topic, idx) => {
         const isCompleted = savedProgress.includes(idx);
         list.innerHTML += `
-            <div style="display:flex; align-items:center; gap:10px; background:#1a1a1a; padding:12px; border-radius:8px; border:1px solid #333;" onclick="toggleDailyTopic('${memoryKey}', ${idx}, ${!isCompleted}, '${subject}', '${topicStr}', ${lessonIndex})">
-                <div style="width:18px; height:18px; border:2px solid var(--goldnova); border-radius:4px; display:flex; justify-content:center; align-items:center; background:${isCompleted ? 'var(--goldnova)' : 'transparent'};">
+            <div style="display:flex; align-items:center; gap:10px; background:var(--x-surface-2); padding:12px; border-radius:8px; border:1px solid var(--x-line-2);" onclick="toggleDailyTopic('${memoryKey}', ${idx}, ${!isCompleted}, '${subject}', '${topicStr}', ${lessonIndex})">
+                <div style="width:18px; height:18px; border:1px solid var(--goldnova); border-radius:4px; display:flex; justify-content:center; align-items:center; background:${isCompleted ? 'var(--goldnova)' : 'transparent'};">
                     ${isCompleted ? '<span style="color:#000; font-size:12px; font-weight:bold;">✓</span>' : ''}
                 </div>
-                <span style="color: ${isCompleted ? '#888' : '#fff'}; font-size: 13px; text-decoration: ${isCompleted ? 'line-through' : 'none'};">${topic}</span>
+                <span style="color: ${isCompleted ? 'var(--x-text-3)' : 'var(--x-text)'}; font-size: 13px; text-decoration: ${isCompleted ? 'line-through' : 'none'};">${topic}</span>
             </div>
         `;
     });
@@ -214,11 +214,11 @@ window.openKPSSSyllabus = function (subject) {
     topics.forEach((topic, index) => {
         const isCompleted = savedProgress.includes(index);
         list.innerHTML += `
-            <div style="display:flex; align-items:center; gap:10px; background:#1a1a1a; padding:12px; border-radius:8px; border:1px solid #333;" onclick="toggleSyllabusTopic('${subject}', ${index}, ${!isCompleted})">
-                <div style="width:18px; height:18px; border:2px solid var(--goldnova); border-radius:4px; display:flex; justify-content:center; align-items:center; background:${isCompleted ? 'var(--goldnova)' : 'transparent'};">
+            <div style="display:flex; align-items:center; gap:10px; background:var(--x-surface-2); padding:12px; border-radius:8px; border:1px solid var(--x-line-2);" onclick="toggleSyllabusTopic('${subject}', ${index}, ${!isCompleted})">
+                <div style="width:18px; height:18px; border:1px solid var(--goldnova); border-radius:4px; display:flex; justify-content:center; align-items:center; background:${isCompleted ? 'var(--goldnova)' : 'transparent'};">
                     ${isCompleted ? '<span style="color:#000; font-size:12px; font-weight:bold;">✓</span>' : ''}
                 </div>
-                <span style="color: ${isCompleted ? '#888' : '#fff'}; font-size: 13px; text-decoration: ${isCompleted ? 'line-through' : 'none'};">${topic}</span>
+                <span style="color: ${isCompleted ? 'var(--x-text-3)' : 'var(--x-text)'}; font-size: 13px; text-decoration: ${isCompleted ? 'line-through' : 'none'};">${topic}</span>
             </div>
         `;
     });
@@ -430,7 +430,7 @@ function updateKpssIsland() {
 
     const textEl = document.getElementById('di-text');
     if (textEl) {
-        textEl.innerHTML = `<span style="color:#8e44ad; font-weight:900;">📚 Odak:</span> <span style="font-family:monospace; color:#fff; font-size:14px;">${formatKpssTime()}</span>`;
+        textEl.innerHTML = `<span style="color:var(--x-violet); font-weight:900;">📚 Odak:</span> <span style="font-family:var(--x-font); font-variant-numeric: tabular-nums; color:var(--x-text); font-size:14px;">${formatKpssTime()}</span>`;
         textEl.style.display = 'inline-block';
     }
     const coinDisplay = document.getElementById('island-coin-display');
@@ -460,18 +460,18 @@ window.renderKPSSEditList = function () {
 
     listEl.innerHTML = '';
     if (lessons.length === 0) {
-        listEl.innerHTML = '<p style="color:#888; font-size:12px; text-align:center;">Bu güne ait ders yok.</p>';
+        listEl.innerHTML = '<p style="color:var(--x-text-3); font-size:12px; text-align:center;">Bu güne ait ders yok.</p>';
         return;
     }
 
     lessons.forEach((l, index) => {
         listEl.innerHTML += `
-            <div style="display:flex; justify-content:space-between; align-items:center; background:#1a1a1a; padding:10px 15px; border-radius:8px; border:1px solid #333;">
+            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--x-surface-2); padding:10px 15px; border-radius:8px; border:1px solid var(--x-line-2);">
                 <div>
-                    <span style="color:#fff; font-size:13px; font-weight:bold;">${l.sub}</span><br>
-                    <span style="color:#888; font-size:11px;">${l.topic}</span>
+                    <span style="color:var(--x-text); font-size:13px; font-weight:bold;">${l.sub}</span><br>
+                    <span style="color:var(--x-text-3); font-size:11px;">${l.topic}</span>
                 </div>
-                <button onclick="deleteKPSSLesson('${day}', ${index})" style="background:transparent; border:none; color:#ff4444; cursor:pointer; font-size: 18px;">🗑️</button>
+                <button onclick="deleteKPSSLesson('${day}', ${index})" style="background:transparent; border:none; color:var(--x-red); cursor:pointer; font-size: 18px;">🗑️</button>
             </div>
         `;
     });
@@ -739,7 +739,7 @@ window.renderKPSSTodayOrWeek = function () {
         const todayLessons = schedule[todayIndex] || [];
 
         if (todayLessons.length === 0) {
-            container.innerHTML = `<div style="padding:20px; text-align:center; background:#111; border-radius:12px; border:1px dashed #333;"><p style="color:#888; font-size:12px;">Bugün için planlanmış ders yok.</p></div>`;
+            container.innerHTML = `<div style="padding:20px; text-align:center; background:var(--x-surface); border-radius:12px; border:1px dashed var(--x-line-2);"><p style="color:var(--x-text-3); font-size:12px;">Bugün için planlanmış ders yok.</p></div>`;
             return;
         }
 
@@ -752,7 +752,7 @@ window.renderKPSSTodayOrWeek = function () {
             let bgIcon = isExam ? "📝" : "📚";
 
             let ytBtnHTML = (isExam || l.sub === "Dinlenme" || l.sub.includes("Günlük") || l.sub.includes("Tekrar")) ? '' :
-                `<button class="kpss-youtube-btn" onclick="openKPSSYoutubeSafely('${l.sub}', event)" style="font-size:10px; padding:5px 10px; margin-top:5px; background:rgba(231,76,60,0.2); border:1px solid #e74c3c; color:#fff;">▶ YouTube'da Aç</button>`;
+                `<button class="kpss-youtube-btn" onclick="openKPSSYoutubeSafely('${l.sub}', event)" style="font-size: 11.5px; padding:5px 10px; margin-top:5px; background:rgba(231,76,60,0.2); border:1px solid var(--x-red); color:var(--x-text);">▶ YouTube'da Aç</button>`;
 
             container.innerHTML += `
                 <div class="kpss-card ${isDone ? 'completed' : ''}" data-index="${index}" onclick="openKPSSDailyTopics('${l.sub}', '${l.topic}', ${index})">
@@ -782,21 +782,21 @@ window.renderKPSSTodayOrWeek = function () {
             let lessonsHTML = '';
 
             if (lessons.length === 0) {
-                lessonsHTML = '<p style="color:#555; font-size:11px; margin:5px 0;">Bu gün için ders planlanmamış.</p>';
+                lessonsHTML = '<p style="color:var(--x-text-3); font-size:11px; margin:5px 0;">Bu gün için ders planlanmamış.</p>';
             } else {
                 lessons.forEach(l => {
                     lessonsHTML += `
-                        <div style="background:#151515; border:1px solid #333; padding:8px 10px; border-radius:6px; margin-bottom:6px;">
+                        <div style="background:var(--x-surface); border:1px solid var(--x-line-2); padding:8px 10px; border-radius:6px; margin-bottom:6px;">
                             <strong style="color:var(--goldnova); font-size:12px;">📚 ${l.sub}</strong>
-                            <p style="color:#ddd; font-size:11px; margin:4px 0 0 0;">Hedef: <span style="color:#fff;">${l.topic}</span></p>
+                            <p style="color:var(--x-text-2); font-size:11px; margin:4px 0 0 0;">Hedef: <span style="color:var(--x-text);">${l.topic}</span></p>
                         </div>
                     `;
                 });
             }
 
             container.innerHTML += `
-                <div style="background:#111; border:1px solid #222; border-left:3px solid var(--goldnova); border-radius:8px; margin-bottom:10px; padding:12px;">
-                    <strong style="color:#fff; font-size:13px; display:block; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">🗓️ ${dayNames[dayNum]}</strong>
+                <div style="background:var(--x-surface); border:1px solid var(--x-line-2); border-left:3px solid var(--goldnova); border-radius:8px; margin-bottom:10px; padding:12px;">
+                    <strong style="color:var(--x-text); font-size:13px; display:block; margin-bottom:10px; border-bottom:1px solid var(--x-line-2); padding-bottom:5px;">🗓️ ${dayNames[dayNum]}</strong>
                     <div>${lessonsHTML}</div>
                 </div>
             `;
@@ -810,7 +810,7 @@ window.renderKPSSTodayOrWeek = function () {
         const syllabus = kpssSyllabusDB[activeKpssExam];
 
         if (!syllabus) {
-            container.innerHTML += `<p style="color:#888; font-size:12px; text-align:center;">Bu sınav için müfredat bulunamadı.</p>`;
+            container.innerHTML += `<p style="color:var(--x-text-3); font-size:12px; text-align:center;">Bu sınav için müfredat bulunamadı.</p>`;
             return;
         }
 
@@ -824,20 +824,20 @@ window.renderKPSSTodayOrWeek = function () {
                 const isCompleted = savedProgress.includes(index);
 
                 return `
-                <div style="display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #222; cursor:pointer;" onclick="toggleSyllabusTopicGlobal('${sub}', ${index}, ${!isCompleted})">
+                <div style="display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--x-line-2); cursor:pointer;" onclick="toggleSyllabusTopicGlobal('${sub}', ${index}, ${!isCompleted})">
                     <div style="width:16px; height:16px; border:1px solid var(--goldnova); border-radius:4px; display:flex; justify-content:center; align-items:center; background:${isCompleted ? 'var(--goldnova)' : 'transparent'};">
                         ${isCompleted ? '<span style="color:#000; font-size:12px; font-weight:bold;">✓</span>' : ''}
                     </div>
-                    <span style="color:${isCompleted ? '#888' : '#ddd'}; font-size:12px; text-decoration:${isCompleted ? 'line-through' : 'none'};">${t}</span>
+                    <span style="color:${isCompleted ? 'var(--x-text-3)' : 'var(--x-text-2)'}; font-size:12px; text-decoration:${isCompleted ? 'line-through' : 'none'};">${t}</span>
                 </div>
                 `;
             }).join('');
 
             container.innerHTML += `
-                <div style="background:#111; border:1px solid #333; border-radius:10px; padding:15px; margin-bottom:15px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #222; padding-bottom:8px;">
-                        <h4 style="color:#fff; font-size:15px; margin:0;">📖 ${sub}</h4>
-                        <button class="kpss-youtube-btn" onclick="openKPSSYoutubeSafely('${sub}', event)" style="font-size:10px; padding:4px 8px;">▶ YouTube</button>
+                <div style="background:var(--x-surface); border:1px solid var(--x-line-2); border-radius:10px; padding:15px; margin-bottom:15px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--x-line-2); padding-bottom:8px;">
+                        <h4 style="color:var(--x-text); font-size:15px; margin:0;">📖 ${sub}</h4>
+                        <button class="kpss-youtube-btn" onclick="openKPSSYoutubeSafely('${sub}', event)" style="font-size: 11.5px; padding:4px 8px;">▶ YouTube</button>
                     </div>
                     <div style="display:flex; flex-direction:column;">
                         ${topicCheckboxes}

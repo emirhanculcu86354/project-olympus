@@ -28,8 +28,8 @@ window.openProfileSwitcher = function () {
     container.innerHTML += `
         <div onclick="selectWorkoutProfile('default')" style="display:flex; flex-direction:column; align-items:center; cursor:pointer; transition:0.3s; ${defaultOpacity}" onmouseover="this.style.opacity='1'" onmouseout="if('${activeProfileId}' !== 'default') this.style.opacity='0.6'">
             <img src="${defaultPhoto}" style="width: 80px; height: 80px; border-radius: 8px; object-fit: cover; ${defaultBorder} box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
-            <span style="color: #fff; font-size: 13px; margin-top: 10px; font-weight:bold;">${defaultName}</span>
-            <span style="color: #888; font-size: 10px;">Standart Sistem</span>
+            <span style="color: var(--x-text); font-size: 13px; margin-top: 10px; font-weight:bold;">${defaultName}</span>
+            <span style="color: var(--x-text-3); font-size: 11.5px;">Standart Sistem</span>
         </div>
     `;
 
@@ -40,11 +40,11 @@ window.openProfileSwitcher = function () {
 
         container.innerHTML += `
             <div onclick="selectWorkoutProfile('${prof.id}')" style="display:flex; flex-direction:column; align-items:center; cursor:pointer; transition:0.3s; ${opacity}" onmouseover="this.style.opacity='1'" onmouseout="if('${activeProfileId}' !== '${prof.id}') this.style.opacity='0.6'">
-                <div style="width: 80px; height: 80px; border-radius: 8px; background: #222; ${border} display:flex; justify-content:center; align-items:center; font-size:30px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+                <div style="width: 80px; height: 80px; border-radius: 8px; background: var(--x-surface-2); ${border} display:flex; justify-content:center; align-items:center; font-size:30px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
                     ${prof.icon || '🏋️‍♂️'}
                 </div>
-                <span style="color: #fff; font-size: 13px; margin-top: 10px; font-weight:bold;">${prof.name}</span>
-                <span style="color: #888; font-size: 10px;">Özel Program</span>
+                <span style="color: var(--x-text); font-size: 13px; margin-top: 10px; font-weight:bold;">${prof.name}</span>
+                <span style="color: var(--x-text-3); font-size: 11.5px;">Özel Program</span>
             </div>
         `;
     });
@@ -52,10 +52,10 @@ window.openProfileSwitcher = function () {
     // 3. YENİ PROFİL EKLE BUTONU (+)
     container.innerHTML += `
         <div onclick="openProfileBuilderType()" style="display:flex; flex-direction:column; align-items:center; cursor:pointer; opacity:0.8; transition:0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-            <div style="width: 80px; height: 80px; border-radius: 8px; border: 2px dashed #555; display:flex; justify-content:center; align-items:center; font-size:40px; color:#555;">
+            <div style="width: 80px; height: 80px; border-radius: 8px; border: 1px dashed var(--x-line-2); display:flex; justify-content:center; align-items:center; font-size:40px; color:var(--x-text-3);">
                 +
             </div>
-            <span style="color: #aaa; font-size: 13px; margin-top: 10px; font-weight:bold;">Yeni Program</span>
+            <span style="color: var(--x-text-2); font-size: 13px; margin-top: 10px; font-weight:bold;">Yeni Program</span>
         </div>
     `;
 
@@ -276,38 +276,38 @@ window.renderBuilderDays = function () {
         let borderStyle = isSelected ? "border: 2px solid var(--goldnova);" : "border: 1px solid #333;";
 
         let exListHTML = dayData.ex.map((e, eIndex) => `
-            <div style="background:#000; padding:8px; margin-top:5px; border-radius:4px; border-left:3px solid #00d2ff; display:flex; justify-content:space-between; align-items:center;">
+            <div style="background:var(--x-bg); padding:8px; margin-top:5px; border-radius:4px; border-left:3px solid var(--x-blue); display:flex; justify-content:space-between; align-items:center;">
                 <div>
-                    <span style="color:#fff; font-size:12px; font-weight:bold;">${e.name}</span><br>
-                    <span style="color:#888; font-size:10px;">${e.scheme} | Tmp: ${e.tempo} | RPE: ${e.rpe}</span>
+                    <span style="color:var(--x-text); font-size:12px; font-weight:bold;">${e.name}</span><br>
+                    <span style="color:var(--x-text-3); font-size: 11.5px;">${e.scheme} | Tmp: ${e.tempo} | RPE: ${e.rpe}</span>
                 </div>
                 <!-- X butonuna da event.stopPropagation ekledik ki silerken ekran gereksiz kaymasın -->
-                <button onclick="event.stopPropagation(); removeExFromDay(${dIndex}, ${eIndex})" style="background:transparent; border:none; color:#ff4444; font-size:14px; cursor:pointer;">X</button>
+                <button onclick="event.stopPropagation(); removeExFromDay(${dIndex}, ${eIndex})" style="background:transparent; border:none; color:var(--x-red); font-size:14px; cursor:pointer;">X</button>
             </div>
         `).join('');
 
         if (dayData.ex.length === 0 && !dayData.rest) {
-            exListHTML = `<div style="color:#666; font-size:11px; font-style:italic; padding:10px 0;">Sağ taraftan bu güne hareket ekleyin.</div>`;
+            exListHTML = `<div style="color:var(--x-text-3); font-size:11px; padding:10px 0;">Sağ taraftan bu güne hareket ekleyin.</div>`;
         }
 
         container.innerHTML += `
-            <div style="background: #1a1a1a; border-radius: 8px; padding: 15px; cursor: pointer; transition: 0.2s; ${borderStyle}" onclick="setActiveBuilderDay(${dayData.day})">
+            <div style="background: var(--x-surface-2); border-radius: 8px; padding: 15px; cursor: pointer; transition: 0.2s; ${borderStyle}" onclick="setActiveBuilderDay(${dayData.day})">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     
                     <!-- İSİM ALANI: Tıklamayı durdur ve klavyeye basıldıkça (oninput) kaydet -->
                     <input type="text" value="${dayData.title}" 
                            onclick="event.stopPropagation();" 
                            oninput="updateDayTitle(${dIndex}, this.value)" 
-                           style="background:transparent; color:#fff; border:none; border-bottom:1px dashed #555; font-size:14px; font-weight:bold; outline:none; width:65%;">
+                           style="background:transparent; color:var(--x-text); border:none; border-bottom:1px dashed var(--x-line-2); font-size:14px; font-weight:bold; outline:none; width:65%;">
                     
                     <!-- DİNLENME ALANI: Tıklamayı durdur -->
                     <div onclick="event.stopPropagation();" style="display:flex; align-items:center;">
-                        <label style="color:#888; font-size:10px; margin-right:5px; cursor:pointer;">Dinlenme</label>
+                        <label style="color:var(--x-text-3); font-size: 11.5px; margin-right:5px; cursor:pointer;">Dinlenme</label>
                         <input type="checkbox" ${dayData.rest ? 'checked' : ''} onchange="toggleRestDay(${dIndex}, this.checked)" style="cursor:pointer; width:15px; height:15px;">
                     </div>
 
                 </div>
-                ${!dayData.rest ? exListHTML : '<div style="color:#27ae60; font-size:12px; font-weight:bold; padding:10px 0;">🛌 Dinlenme Günü</div>'}
+                ${!dayData.rest ? exListHTML : '<div style="color:var(--x-green); font-size:12px; font-weight:bold; padding:10px 0;">🛌 Dinlenme Günü</div>'}
             </div>
         `;
     });
@@ -355,9 +355,9 @@ window.switchLibraryTab = function (category, btnElement) {
 
     items.forEach(item => {
         container.innerHTML += `
-            <div style="background: #1a1a1a; padding: 10px; border-radius: 6px; border: 1px solid #333; display: flex; justify-content: space-between; align-items: center;">
-                <span style="color: #fff; font-size: 12px; font-weight: bold;">${item.name}</span>
-                <button onclick="promptExDetails('${item.name}', '${item.defaultTempo}', '${item.defaultRpe}')" style="background: #27ae60; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer;">Ekle ➕</button>
+            <div style="background: var(--x-surface-2); padding: 10px; border-radius: 6px; border: 1px solid var(--x-line-2); display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--x-text); font-size: 12px; font-weight: bold;">${item.name}</span>
+                <button onclick="promptExDetails('${item.name}', '${item.defaultTempo}', '${item.defaultRpe}')" style="background: var(--x-green); color: var(--x-text); border: none; padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer;">Ekle ➕</button>
             </div>
         `;
     });

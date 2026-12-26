@@ -97,11 +97,11 @@ async function loadGlobalFeed() {
         if (myData && myData.name) {
             const myAction = actions[Math.floor(Math.random() * actions.length)];
             feedDiv.innerHTML += `
-                <div class="arena-user-card" style="border-left: 3px solid #00d2ff; background: rgba(0, 210, 255, 0.05);">
+                <div class="arena-user-card" style="border-left: 3px solid var(--x-blue); background: rgba(0, 210, 255, 0.05);">
                     <img src="${escapeHTML(myData.photo || 'icon.png')}" alt="profile" class="arena-user-img">
                     <div class="arena-user-info">
-                        <h4>${escapeHTML(myData.name)} <span style="font-size:10px; color:#00d2ff;">(Önizleme)</span></h4>
-                        <p style="font-size: 13px; color: #aaa; margin: 0;">${myAction}</p>
+                        <h4>${escapeHTML(myData.name)} <span style="font-size: 11.5px; color:var(--x-blue);">(Önizleme)</span></h4>
+                        <p style="font-size: 13px; color: var(--x-text-2); margin: 0;">${myAction}</p>
                     </div>
                 </div>
             `;
@@ -122,7 +122,7 @@ async function loadGlobalFeed() {
                     <img src="${escapeHTML(user.photo || 'icon.png')}" alt="profile" class="arena-user-img">
                     <div class="arena-user-info">
                         <h4>${escapeHTML(user.name)}</h4>
-                        <p style="font-size: 13px; color: #aaa; margin: 0;">${randomAction}</p>
+                        <p style="font-size: 13px; color: var(--x-text-2); margin: 0;">${randomAction}</p>
                     </div>
                     <button class="${btnClass}" id="btn-${user.uid}" onclick="followUser('${user.uid}')" style="${btnStyle}">${btnText}</button>
                 </div>
@@ -135,7 +135,7 @@ async function loadGlobalFeed() {
 
     } catch (error) {
         console.error("Akış yükleme hatası:", error);
-        feedDiv.innerHTML = '<p style="color:#ff4444; text-align:center;">Akış çekilemedi.</p>';
+        feedDiv.innerHTML = '<p style="color:var(--x-red); text-align:center;">Akış çekilemedi.</p>';
     }
 }
 window.followUser = async function (targetUid) {
@@ -236,11 +236,11 @@ window.searchUsers = async function () {
                 }
 
                 resultsContainer.innerHTML += `
-                    <div style="display:flex; justify-content:space-between; align-items:center; background:#151515; padding:12px; border-radius:12px; margin-bottom:10px; border:1px solid #333;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:var(--x-surface); padding:12px; border-radius:12px; margin-bottom:10px; border:1px solid var(--x-line-2);">
                         <div style="display:flex; align-items:center; gap:12px;">
-                            <img src="${escapeHTML(data.photo || 'icon.png')}" style="width:45px; height:45px; border-radius:50%; border:2px solid var(--goldnova); object-fit:cover;">
+                            <img src="${escapeHTML(data.photo || 'icon.png')}" style="width:45px; height:45px; border-radius:50%; border:1px solid var(--goldnova); object-fit:cover;">
                             <div>
-                                <h4 style="color:#fff; margin:0; font-size:15px; font-weight:bold;">${escapeHTML(data.name)}</h4>
+                                <h4 style="color:var(--x-text); margin:0; font-size:15px; font-weight:bold;">${escapeHTML(data.name)}</h4>
                                 <span style="color:gray; font-size:11px;">Skor: ${data.weeklyScore || 0}</span>
                             </div>
                         </div>
@@ -256,7 +256,7 @@ window.searchUsers = async function () {
 
     } catch (e) {
         console.error("Arama sırasında hata:", e);
-        resultsContainer.innerHTML = '<p style="color:#ff4444; font-size:12px; text-align:center;">Bağlantı hatası oluştu.</p>';
+        resultsContainer.innerHTML = '<p style="color:var(--x-red); font-size:12px; text-align:center;">Bağlantı hatası oluştu.</p>';
     }
 };
 // ==========================================
@@ -395,7 +395,7 @@ function endMiniGame(forceClose) {
     clearInterval(gameTimerInterval);
     clearInterval(gameSpawnInterval);
     document.getElementById('game-area').innerHTML = `
-        <button id="start-game-btn" class="save-btn" style="position:absolute; top:40%; left:50%; transform:translate(-50%, -50%); width:250px; background:#00d2ff; color:#000;" onclick="startMiniGame()">
+        <button id="start-game-btn" class="save-btn" style="position:absolute; top:40%; left:50%; transform:translate(-50%, -50%); width:250px; background:var(--x-blue); color:#000;" onclick="startMiniGame()">
             ▶ OYUNU BAŞLAT (1 DK)
         </button>
     `; // Temizle
@@ -484,7 +484,7 @@ async function loadLeaderboard() {
 
     } catch (e) {
         console.error("Liderlik tablosu yüklenemedi:", e);
-        boardDiv.innerHTML = '<p style="color:#ff4444; font-size:12px; text-align:center;">Sıralama alınamadı.</p>';
+        boardDiv.innerHTML = '<p style="color:var(--x-red); font-size:12px; text-align:center;">Sıralama alınamadı.</p>';
     }
 }
 // ==========================================

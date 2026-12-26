@@ -257,7 +257,7 @@ function renderModalExercises(exArray) {
         const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(e.name + " form technique")}`;
         holder.innerHTML += `<div class="exercise-row ${isExpressMode ? 'express-move' : ''}">
             <a href="${videoUrl}" target="_blank" style="color:white;"><strong style="font-size:18px; text-decoration:underline;">${isExpressMode ? '⚡ ' : ''}${e.name} 📺</strong></a>
-            <span style="font-size:14px; color:var(--text-muted); margin-top:4px;">Set: <b style="color:#fff">${e.scheme}</b> | Tempo: <b style="color:#fff">${e.tempo}</b> | RPE: <b style="color:var(--goldnova)">${e.rpe}</b></span>
+            <span style="font-size:14px; color:var(--text-muted); margin-top:4px;">Set: <b style="color:var(--x-text)">${e.scheme}</b> | Tempo: <b style="color:var(--x-text)">${e.tempo}</b> | RPE: <b style="color:var(--goldnova)">${e.rpe}</b></span>
         </div>`;
     });
 }
@@ -498,8 +498,8 @@ function updateWorkoutIsland(exName, setInfo, timeVal) {
             textEl.innerHTML = `
                 <div style="text-align: center; color:var(--goldnova); font-weight:900; font-size: 15px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 15px;">${exName}</div>
                 <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                    <span style="color:#aaa; font-weight:bold; font-size: 12px;">${setInfo}</span>
-                    <span style="font-family:'Courier New', monospace; font-weight:bold; color:#fff; font-size: 14px;">⏱️ ${timeVal}</span>
+                    <span style="color:var(--x-text-2); font-weight:bold; font-size: 12px;">${setInfo}</span>
+                    <span style="font-family:var(--x-font); font-variant-numeric: tabular-nums; font-weight:bold; color:var(--x-text); font-size: 14px;">⏱️ ${timeVal}</span>
                 </div>
             `;
         } else {
@@ -677,7 +677,7 @@ function saveAndRenderActivities() {
         div.innerHTML = `
             <div class="check-left">
                 <input type="checkbox" ${act.done ? 'checked' : ''} onchange="toggleAct(${act.id}, this.checked)">
-                <span style="text-decoration: ${act.done ? 'line-through' : 'none'}; color: ${act.done ? 'gray' : 'white'}">${act.text}</span>
+                <span style="text-decoration: ${act.done ? 'line-through' : 'none'}; color: ${act.done ? 'var(--x-text-3)' : 'var(--x-text)'}">${act.text}</span>
             </div>
             ${editMode ? `<button class="delete-btn" onclick="deleteAct(${act.id})">Sil</button>` : ''}
         `;
@@ -794,15 +794,15 @@ window.openTrackingModal = function (type) {
             body.innerHTML = `
                 <div class="card" style="text-align:center; margin-bottom:15px; border:none;"><h3>Oran: <span style="color:var(--goldnova);">%${Math.max(bodyFat, 4).toFixed(1)}</span></h3></div>
                 <button class="edit-btn" style="width:100%; margin-bottom:15px;" onclick="saveFatData(${bodyFat.toFixed(1)})">Grafiğe Kaydet</button>
-                <div style="background:#151515; padding:5px; border-radius:10px;"><canvas id="modalChart"></canvas></div>
+                <div style="background:var(--x-surface); padding:5px; border-radius:10px;"><canvas id="modalChart"></canvas></div>
             `;
             setTimeout(() => drawModalChart(fatHistory, 'Yağ Oranı %', '#00d2ff'), 100);
-        } else { body.innerHTML = `<p style="color:#ff4444; text-align:center;">Lütfen önce Ölçülerim alanından Kilo, Boy, Bel ve Boyun girin.</p>`; }
+        } else { body.innerHTML = `<p style="color:var(--x-red); text-align:center;">Lütfen önce Ölçülerim alanından Kilo, Boy, Bel ve Boyun girin.</p>`; }
     }
     else if (type === 'weight') {
         title.innerText = "Ağırlık Takibi";
         let wHistory = JSON.parse(localStorage.getItem('olympus_history')) || [];
-        body.innerHTML = `<div style="background:#151515; padding:5px; border-radius:10px;"><canvas id="modalChart"></canvas></div>`;
+        body.innerHTML = `<div style="background:var(--x-surface); padding:5px; border-radius:10px;"><canvas id="modalChart"></canvas></div>`;
         setTimeout(() => drawModalChart(wHistory.map(h => ({ date: h.date, val: h.weight })), 'Kilo (kg)', '#f6c000'), 100);
     }
     else if (type === 'volume') {
@@ -815,7 +815,7 @@ window.openTrackingModal = function (type) {
                 <div class="input-group"><label>Deadlift</label><input type="number" id="m-dl" value="${p.dl || ''}"></div>
             </div>
             <button class="save-btn" onclick="save1RM()">Kaydet</button>
-            <div style="background:#151515; padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
+            <div style="background:var(--x-surface); padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
         `;
         setTimeout(() => {
             const ctx = document.getElementById('modalChart'); if (!ctx) return;
@@ -840,12 +840,12 @@ window.openTrackingModal = function (type) {
         body.innerHTML = `
             <div class="water-stats"><p>Hedef: ${goal} ml</p><p>Dün: ${wData.yesterday} ml</p><p>Kalan: ${Math.max(goal - wData.amount, 0)} ml</p></div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${Math.min((wData.amount / goal) * 100, 100)}%"></div></div>
-            <h3 style="text-align:center; color:#00d2ff; font-size:28px; margin-bottom:15px;">${wData.amount} ml</h3>
+            <h3 style="text-align:center; color:var(--x-blue); font-size:28px; margin-bottom:15px;">${wData.amount} ml</h3>
             <div style="display:flex; justify-content:center; gap:8px;">
                 <button class="edit-btn" onclick="addWater(250)">+250ml</button>
                 <button class="edit-btn" onclick="addWater(500)">+500ml</button>
                 <button class="delete-btn" onclick="resetWater()">Sıfırla</button>
-                <button class="edit-btn" style="border-color:#aaa; color:#aaa;" onclick="editWaterGoal()">Hedef</button>
+                <button class="edit-btn" style="border-color:#aaa; color:var(--x-text-2);" onclick="editWaterGoal()">Hedef</button>
             </div>
         `;
     }
@@ -855,10 +855,10 @@ window.openTrackingModal = function (type) {
         body.innerHTML = `
             <div class="input-group"><label>Bugün Alınan Kalori (kcal)</label><input type="number" id="m-cal" placeholder="Örn: 2500"></div>
             <button class="save-btn" onclick="saveMacros()">Kaydet</button>
-            <div style="background:#151515; padding:5px; border-radius:10px; margin-top:10px; margin-bottom:15px;"><canvas id="modalChart"></canvas></div>
+            <div style="background:var(--x-surface); padding:5px; border-radius:10px; margin-top:10px; margin-bottom:15px;"><canvas id="modalChart"></canvas></div>
             
             <!-- YENİ: FATSECRET AKILLI BUTONU -->
-            <button onclick="openFatSecretApp()" style="background: #27ae60; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 13px; width: 100%; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);">
+            <button onclick="openFatSecretApp()" style="background: var(--x-green); color: var(--x-text); border: none; padding: 12px; border-radius: 8px; font-size: 13px; width: 100%; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);">
                 🍏 FatSecret Uygulamasını Aç
             </button>
         `;
@@ -871,7 +871,7 @@ window.openTrackingModal = function (type) {
         body.innerHTML = `
             <div class="input-group"><label>Dün Geceki Uyku (Saat)</label><input type="number" step="0.5" id="m-sleep" placeholder="Örn: 7.5"></div>
             <button class="save-btn" onclick="saveSleep()">Kaydet</button>
-            <div style="background:#151515; padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
+            <div style="background:var(--x-surface); padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
         `;
         setTimeout(() => drawModalChart(sleepHistory, 'Uyku (Saat)', '#8a2be2'), 100);
     }
@@ -881,19 +881,19 @@ window.openTrackingModal = function (type) {
         body.innerHTML = `
             <div class="input-group"><label>Bugünkü Adım Sayısı</label><input type="number" id="m-steps" placeholder="Örn: 10000"></div>
             <button class="save-btn" onclick="saveCardio()">Kaydet</button>
-            <div style="background:#151515; padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
+            <div style="background:var(--x-surface); padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
         `;
         setTimeout(() => drawModalChart(cardioHistory, 'Adım', '#27ae60'), 100);
     }
     else if (type === 'calculator_1rm') {
         title.innerText = "1RM (Maks. Güç) Hesaplayıcı";
         body.innerHTML = `
-            <p style="color:#888; font-size:12px; margin-bottom:15px; text-align:center;">Kaldırdığın ağırlığı ve tekrarı gir, teorik 1 tekrar maksimumunu (1RM) bul.</p>
+            <p style="color:var(--x-text-3); font-size:12px; margin-bottom:15px; text-align:center;">Kaldırdığın ağırlığı ve tekrarı gir, teorik 1 tekrar maksimumunu (1RM) bul.</p>
             <div class="form-grid">
                 <div class="input-group"><label>Ağırlık (kg)</label><input type="number" id="calc-w" placeholder="Örn: 100"></div>
                 <div class="input-group"><label>Tekrar</label><input type="number" id="calc-r" placeholder="Örn: 8"></div>
             </div>
-            <button class="save-btn" onclick="calculate1RM()" style="background:#00d2ff; color:#000;">Hesapla</button>
+            <button class="save-btn" onclick="calculate1RM()" style="background:var(--x-blue); color:#000;">Hesapla</button>
             <div id="calc-result" style="margin-top:20px; text-align:center; font-size:32px; color:var(--goldnova); font-weight:900;">-- kg</div>
         `;
     }
@@ -901,7 +901,7 @@ window.openTrackingModal = function (type) {
         title.innerText = "Yakıt & Supplement Stoku";
         let supps = JSON.parse(localStorage.getItem('olympus_supp_stock')) || { whey: 0, creatine: 0, carnitine: 0, electro: 0 };
         body.innerHTML = `
-            <p style="color:#888; font-size:12px; margin-bottom:15px; text-align:center;">Elindeki ürünlerin kalan servis sayılarını takip et.</p>
+            <p style="color:var(--x-text-3); font-size:12px; margin-bottom:15px; text-align:center;">Elindeki ürünlerin kalan servis sayılarını takip et.</p>
             <div class="form-grid">
                 <div class="input-group"><label>Whey Protein (Servis)</label><input type="number" id="sup-whey" value="${supps.whey}"></div>
                 <div class="input-group"><label>Kreatin (Servis)</label><input type="number" id="sup-creatine" value="${supps.creatine}"></div>
@@ -916,8 +916,8 @@ window.openTrackingModal = function (type) {
         let kcalHistory = JSON.parse(localStorage.getItem('olympus_active_kcal_history')) || [];
         body.innerHTML = `
             <div class="input-group"><label>Bugün Yakılan Enerji (kcal)</label><input type="number" id="m-active-kcal" placeholder="Örn: 650"></div>
-            <button class="save-btn" onclick="saveActiveKcal()" style="background:#ea580c; color:#fff;">Kaydet</button>
-            <div style="background:#151515; padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
+            <button class="save-btn" onclick="saveActiveKcal()" style="background:#ea580c; color:var(--x-text);">Kaydet</button>
+            <div style="background:var(--x-surface); padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
         `;
         setTimeout(() => drawModalChart(kcalHistory, 'Yakılan (kcal)', '#ea580c'), 100);
     }
@@ -926,8 +926,8 @@ window.openTrackingModal = function (type) {
         let bpmHistory = JSON.parse(localStorage.getItem('olympus_bpm_history')) || [];
         body.innerHTML = `
             <div class="input-group"><label>Dinlenik Nabız (BPM)</label><input type="number" id="m-bpm" placeholder="Örn: 62"></div>
-            <button class="save-btn" onclick="saveBPM()" style="background:#ef4444; color:#fff;">Kaydet</button>
-            <div style="background:#151515; padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
+            <button class="save-btn" onclick="saveBPM()" style="background:#ef4444; color:var(--x-text);">Kaydet</button>
+            <div style="background:var(--x-surface); padding:5px; border-radius:10px; margin-top:10px;"><canvas id="modalChart"></canvas></div>
         `;
         setTimeout(() => drawModalChart(bpmHistory, 'Nabız (BPM)', '#ef4444'), 100);
     }
@@ -943,16 +943,16 @@ window.openTrackingModal = function (type) {
         title.innerText = "Geçmiş İdmanlar";
         let pastWorkouts = JSON.parse(localStorage.getItem('olympus_past_workouts')) || [];
         if (pastWorkouts.length === 0) {
-            body.innerHTML = `<p style="color:#888; text-align:center;">Henüz tamamlanmış bir idman kaydı yok.</p>`;
+            body.innerHTML = `<p style="color:var(--x-text-3); text-align:center;">Henüz tamamlanmış bir idman kaydı yok.</p>`;
         } else {
             let html = '<div style="display:flex; flex-direction:column; gap:10px;">';
             // Yeni idmanlar en üstte görünsün diye tersine çeviriyoruz
             pastWorkouts.slice().reverse().forEach(w => {
                 html += `
-                    <div style="background:#151515; border:1px solid #333; border-left:3px solid var(--goldnova); padding:10px; border-radius:8px;">
+                    <div style="background:var(--x-surface); border:1px solid var(--x-line-2); border-left:3px solid var(--goldnova); padding:10px; border-radius:8px;">
                         <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
-                            <strong style="color:#fff;">${w.title}</strong>
-                            <span style="color:#888; font-size:11px;">${w.date} - ${w.time}</span>
+                            <strong style="color:var(--x-text);">${w.title}</strong>
+                            <span style="color:var(--x-text-3); font-size:11px;">${w.date} - ${w.time}</span>
                         </div>
                         <span style="color:var(--goldnova); font-size:12px; font-weight:bold;">⏱️ Toplam Süre: ${w.duration}</span>
                     </div>

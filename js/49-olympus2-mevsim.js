@@ -63,7 +63,7 @@
     const shown = (el) => el && !el.classList.contains('hidden') && el.style.display !== 'none';
     const host = () => [$('oly2-screen'), $('hub-screen')].find(shown) || null;
     // Oynatıcı, alt sayfa ya da bildirim paneli ekranı kapladığında boşuna çizme
-    const covered = () => !!document.querySelector('.o2-player:not(.hidden), .o2-sheet-layer.open, .o2-inbox.open');
+    const covered = () => !!document.querySelector('.o2-player:not(.hidden), .o2-sheet-layer.open, .o2-inbox.open, .o2-studio:not(.hidden)');
 
     const newBit = (season, anywhere) => {
         const z = Math.random(); // derinlik: yakın taneler büyük, hızlı ve parlak
@@ -164,7 +164,7 @@
     const watcher = new MutationObserver(() => { watch(); sync(); });
     const watched = new Set();
     function watch() {
-        ['oly2-screen', 'hub-screen', 'o2-player', 'o2-cardio', 'o2-sheet-layer', 'o2-inbox'].forEach(id => {
+        ['oly2-screen', 'hub-screen', 'o2-player', 'o2-cardio', 'o2-sheet-layer', 'o2-inbox', 'o2-studio'].forEach(id => {
             const el = $(id);
             if (!el || watched.has(el)) return;
             watched.add(el);
