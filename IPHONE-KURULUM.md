@@ -12,7 +12,7 @@
 4. Ayarlar → Gizlilik ve Güvenlik → **Geliştirici Modu**'nu aç; telefon yeniden başlar. (Bu seçenek ilk kurulumdan sonra görünür.)
 5. Olympus'u aç ve PWA'daki hesabınla giriş yap. Verilerin buluttan gelir.
 
-`Olympus.ipa` kurulurken izin ya da "entitlement" hatası çıkarsa `Olympus-sagliksiz.ipa` dosyasını dene. Tek farkı Apple Sağlık bağlantısının olmamasıdır.
+`Olympus.ipa` kurulurken hata çıkarsa `Olympus-widgetsiz.ipa` dosyasını dene. Tek farkı widget ve canlı sayacın olmamasıdır.
 
 ## Google ile giriş yapıyorsan
 Google, uygulama içi pencerede girişe izin vermiyor. Giriş ekranında aynı e-postanı yaz, **Şifre belirleme bağlantısı gönder**'e dokun, gelen e-postadan şifre belirle, sonra e-posta ve şifreyle gir.
@@ -22,7 +22,12 @@ Google, uygulama içi pencerede girişe izin vermiyor. Giriş ekranında aynı e
 
 ## Saat (Huawei Watch GT 4)
 - **Bildirimler:** Huawei Health → saat → Bildirimler bölümünden Olympus'u aç.
-- **Sağlık verileri:** Huawei Health'te Apple Sağlık'a veri paylaşımını aç. Sonra Olympus → Ayarlar → **Apple Sağlık** → Bağlan.
+- **Sağlık verileri:** Huawei Health'te Apple Sağlık'a veri paylaşımını aç. Sonra Olympus → Ayarlar → **Apple Sağlık** ekranındaki kestirme adımlarını uygula.
+
+## iPhone özellikleri
+Olympus → Ayarlar → **iPhone özellikleri**: Face ID kilidi, canlı sayaç, widget ve Siri açıklamaları.
+
+- **Koşu:** İlk koşuda konum izni için *Uygulamayı Kullanırken* seç. Ekranı kilitleyebilirsin; uygulamayı yukarı kaydırıp kapatma.
 
 ## Yeni sürüm üretme
 GitHub → Actions → **iPhone uygulaması** → son çalışma → `olympus-iphone`.

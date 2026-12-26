@@ -1,3 +1,10 @@
+# iPhone özellikleri — 2026-12-26
+
+- `ios/App/App/OlympusNative.swift` + `js/58-ios-ozellikler.js`: titreşim, ekran kapalıyken koşu, Face ID kilidi, canlı antrenman sayacı ve dinlenme bildirimi.
+- `ios/App/OlympusWidget/`: "Bugün" widget'ı ve Dinamik Ada. Ücretsiz hesapta ortak depo olmadığından widget bilgilerini kendi ayarından alır.
+- Kestirmeler ve Siri: su ekle, antrenmanı başlat, sağlık verisi gönder.
+- Bulut denemesinde Dinamik Ada görüldü. Arka plan konumu sanal iPhone'da ölçülemedi (Safari'nin konumu da veri almadı); gerçek telefonda denenmeli.
+
 # Saat uygulaması — 2026-12-26
 
 - `saat/`: Huawei Watch GT 4 için küçük uygulama (antrenman, dinlenme sayacı, su, mülakata kalan gün). `.github/workflows/saat.yml` imzasız derler; imza ve yükleme: `SAAT-KURULUM.md`.
