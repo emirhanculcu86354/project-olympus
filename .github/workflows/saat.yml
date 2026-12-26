@@ -29,11 +29,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 11
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         id: sdk
         with:
           path: ohos
-          key: ohos-3.2-release-js-toolchains-v1
+          key: ohos-3.2-release-js-toolchains-v2
       - name: OpenHarmony SDK
         if: steps.sdk.outputs.cache-hit != 'true'
         run: |
@@ -43,7 +43,15 @@ jobs:
           tar tzf sdk.tgz | grep -v '/$' | head -40
           mkdir raw ohos && tar xzf sdk.tgz -C raw --wildcards '*linux*js-*' '*linux*toolchains-*' && rm sdk.tgz
           find raw -name '*.zip' -exec unzip -q {} -d ohos \;
-          rm -rf raw; ls ohos ohos/*
+          rm -rf raw
+          # Derleyicinin bağımlılıkları SDK'da yok; DevEco Studio bunları ilk açılışta kurar
+          cd ohos/js/build-tools/ace-loader && ls && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund)
+          ls ../binary-tools
+      - uses: actions/cache/save@v4
+        if: steps.sdk.outputs.cache-hit != 'true'
+        with:
+          path: ohos
+          key: ohos-3.2-release-js-toolchains-v2
       - run: OHOS_SDK="$PWD/ohos" scripts/saat-derle.sh
       - uses: actions/upload-artifact@v4
         with:
