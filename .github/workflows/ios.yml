@@ -54,3 +54,38 @@ jobs:
           path: out/*.ipa
           retention-days: 30
           compression-level: 0
+
+  # Uygulamayı sanal iPhone'da açar; ekran görüntüsünü günlüğe (base64) ve dosyalara yazar
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Derle
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 build | grep -E "error:|BUILD|^\*\*" || exit 1
+      - name: Aç ve görüntüle
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone 16 \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b >/dev/null
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/App.app
+          mkdir -p shots
+          xcrun simctl launch --console-pty "$UDID" com.project.olympus > shots/konsol.txt 2>&1 &
+          for t in 1 2 3; do
+            sleep 15
+            xcrun simctl io "$UDID" screenshot "shots/$t.png" >/dev/null 2>&1
+            sips -Z 700 -s format jpeg -s formatOptions 60 "shots/$t.png" --out "shots/$t.jpg" >/dev/null
+          done
+          xcrun simctl spawn "$UDID" launchctl list | grep -c "com.project.olympus" || echo "UYGULAMA KAPANMIŞ"
+          echo "--- konsol"; grep -vE "^\s*$" shots/konsol.txt | cut -c1-300 | head -80
+          for t in 1 3; do echo "GORUNTU$t-BASLA"; base64 -i "shots/$t.jpg" | fold -w 2000; echo "GORUNTU$t-BITTI"; done
