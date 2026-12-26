@@ -1,3 +1,9 @@
+# Saat uygulaması — 2026-12-26
+
+- `saat/`: Huawei Watch GT 4 için küçük uygulama (antrenman, dinlenme sayacı, su, mülakata kalan gün). `.github/workflows/saat.yml` imzasız derler; imza ve yükleme: `SAAT-KURULUM.md`.
+- Saatten telefona aktarma karekodla: saat `olympus://saat?...` gösterir, iPhone uygulaması onay alıp kaydeder (`js/57-saat.js`).
+- Program değişirse `node scripts/saat-plan.js` saatteki planı yeniler.
+
 # iPhone uygulaması — 2026-12-26 (v109)
 
 - `ios/`: Capacitor iPhone projesi. `.github/workflows/ios.yml` kurulum dosyasını bulut Mac'te üretir; Apple hesabı gerekmez. Kurulum: `IPHONE-KURULUM.md`.

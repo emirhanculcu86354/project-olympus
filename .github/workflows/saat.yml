@@ -53,10 +53,15 @@ jobs:
           path: ohos
           key: ohos-3.2-release-js-toolchains-v2
       - run: OHOS_SDK="$PWD/ohos" scripts/saat-derle.sh
+      - name: Paketle ve anahtar komutlarını dene
+        run: |
+          mkdir paket && cp saat/build/out/*.bin ohos/toolchains/lib/hap-sign-tool.jar saat/imza/*.bat SAAT-KURULUM.md paket/
+          # .bat içindeki komutların aynısı, geçici bir şifreyle
+          mkdir deneme && cp paket/hap-sign-tool.jar deneme/ && cd deneme
+          grep -hE "^java .*generate-" ../saat/imza/1-anahtar-olustur.bat | sed 's/ || (.*//; s/%PW%/Deneme1234/g' | tr -d '\r' > k.sh
+          bash -e k.sh && ls -la olympus.p12 olympus.csr
       - uses: actions/upload-artifact@v4
         with:
           name: olympus-saat
-          path: |
-            saat/build/out/*.bin
-            ohos/toolchains/lib/hap-sign-tool.jar
-          retention-days: 30
+          path: paket
+          retention-days: 90
