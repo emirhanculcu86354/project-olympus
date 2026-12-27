@@ -23,6 +23,8 @@
   },
   "devDependencies": {
     "@emailjs/browser": "^3.12.1",
+    "@fontsource/caveat": "^6.0.0",
+    "@fontsource/manrope": "^6.0.0",
     "canvas-confetti": "^1.6.0",
     "chart.js": "^4.4.1",
     "firebase": "^10.8.1",

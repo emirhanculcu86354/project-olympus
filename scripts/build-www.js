@@ -48,6 +48,24 @@ for (const [url, src] of Object.entries(VENDOR)) {
 }
 fs.cpSync(nm('leaflet/dist/images'), path.join(out, 'vendor', 'images'), { recursive: true });
 
+// Yazı tipleri de paketten: Google Fonts bağlantıları kaldırılır, Türkçe karakterler latin-ext dosyasındadır
+let fonts = '';
+fs.mkdirSync(path.join(out, 'vendor', 'files'), { recursive: true });
+for (const [name, weights] of Object.entries({ manrope: [400, 500, 600, 700, 800], caveat: [400, 500, 700] })) {
+    for (const w of weights) {
+        const css = fs.readFileSync(nm(`@fontsource/${name}/${w}.css`), 'utf8');
+        for (const block of css.match(/@font-face\s*{[^}]*}/g)) {
+            const file = (block.match(/files\/([\w-]+\.woff2)/) || [])[1];
+            if (!file || !/-latin(-ext)?-\d+-/.test(file)) continue;
+            fs.copyFileSync(nm(`@fontsource/${name}/files/${file}`), path.join(out, 'vendor', 'files', file));
+            fonts += block.replace(/src:[^;]*;/, `src: url(files/${file}) format('woff2');`) + '\n';
+        }
+    }
+}
+if (!/latin-ext/.test(fonts)) throw new Error('Türkçe karakterli yazı tipi dosyası bulunamadı');
+fs.writeFileSync(path.join(out, 'vendor', 'fonts.css'), fonts);
+html = html.replace(/<link[^>]*href="https:\/\/fonts\.googleapis\.com\/css2\?family=(?:Manrope|Caveat)[^>]*>/g, '').replace('</title>', '</title>\n    <link rel="stylesheet" href="vendor/fonts.css">');
+
 fs.writeFileSync(page, html);
 
 // Kurulum araçları Türkçe karakterli dosya adını bozabiliyor (iPhone imzası geçersiz kalır); uygulamanın kullanmadığı bu dosyalar pakete girmez.

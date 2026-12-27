@@ -65,7 +65,7 @@
         C = { id: 'o2c_' + Date.now(), kind, startedAt: Date.now(), movingMs: 0, lastTick: Date.now(), paused: false, distance: 0, route: [], splits: [], lastPoint: null, accuracy: null };
         openLayer();
         // iPhone uygulamasında konum telefon kilitliyken de toplanır (js/58)
-        if (O2.nativeTrack) O2.nativeTrack.start(onPosition, onGeoError);
+        if (O2.nativeTrack) O2.nativeTrack.start(onPosition, onGeoError, KINDS[kind].label, kind === 'ride');
         else watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
         O2.haptic([30, 60, 30]);
     };
@@ -178,6 +178,7 @@
         C.paused = !C.paused;
         C.lastTick = Date.now();
         if (!C.paused) C.lastPoint = null; // duraklama sırasında yürünen yolu sayma
+        if (O2.nativeTrack) O2.nativeTrack.pause(C.paused, C.movingMs);
         $('o2-c-pause').innerHTML = C.paused ? `${I('play')}Devam et` : `${I('pause')}Duraklat`;
         O2.haptic(20);
     };

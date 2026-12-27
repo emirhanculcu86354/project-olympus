@@ -1,3 +1,11 @@
+# Kamp ve canlı ekranlar — 2026-12-27 (v110)
+
+- **Kamp** baştan yapıldı (`js/09-kamp.js`, `css/kamp.css`): gerçek güneş saatine göre değişen sahne, sefer ve hedef havası, akıllı çanta, işaretli rota ve dönüş yönü, fotoğraflı el yazısı defter, kamp ateşi, SOS ışığı, el kitabı. Eski kayıt anahtarları aynı.
+- Bildirim sesi: `ios/App/App/olympus.wav` (iPhone, dosya verilmeyen bildirimi sessiz gösteriyordu).
+- Dinamik Ada ve kilit ekranı yeniden: set tamamla, dinlenmeyi atla, +15 sn düğmeleri; koşu ve keşifte canlı mesafe ve tempo.
+- Altı widget: Bugün, Haftalık program, Mülakat sayacı, Günün sorusu, Hızlı işlemler, Kamp sayacı.
+- Telefon paketinde yazı tipleri de içeride. iPhone uygulaması artık iOS 17 ister.
+
 # Mülakat ve tam ekran — 2026-12-27
 
 - **157 yeni mülakat sorusu** (`js/59`); hedef başına 132-155 soru. "Bugünün soruları": aralıklı tekrar (1, 3, 7, 16, 35 gün). "Sesli çalışma": soruyu okur, bekler, örnek cevabı okur; iPhone uygulamasında ekran kapalıyken de.

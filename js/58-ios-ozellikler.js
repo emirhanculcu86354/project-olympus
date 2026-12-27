@@ -30,7 +30,14 @@
         (r.points || []).forEach(p => onPos({ coords: { latitude: p.lat, longitude: p.lon, accuracy: p.acc }, timestamp: p.t }));
     });
     O2.nativeTrack = {
-        start(pos, err) { onPos = pos; onErr = err; quiet(N.startTrack()); clearInterval(poll); poll = setInterval(() => { if (!document.hidden) drain(); }, 1000); },
+        start(pos, err, title = 'Kardiyo', speed = false) {
+            onPos = pos; onErr = err;
+            const symbol = speed ? 'bicycle' : /yürü/i.test(title) ? 'figure.walk' : /keşif/i.test(title) ? 'figure.hiking' : 'figure.run';
+            quiet(N.startTrack({ title, symbol, speed }));
+            clearInterval(poll);
+            poll = setInterval(() => { if (!document.hidden) drain(); }, 1000);
+        },
+        pause(paused, elapsed) { quiet(N.pauseTrack({ paused, elapsed })); },
         drain,
         stop() { if (!onPos) return; onPos = onErr = null; clearInterval(poll); quiet(N.stopTrack()); }
     };
@@ -47,7 +54,7 @@
         let perm = await quiet(LN.checkPermissions());
         if (perm && /^prompt/.test(perm.display)) perm = await quiet(LN.requestPermissions());
         // Uygulama açıkken sayaç kendi sesini verip bunu iptal eder; o yüzden bir saniye pay var
-        if (perm && perm.display === 'granted' && restAt === until && until > Date.now()) await quiet(LN.schedule({ notifications: [{ id: REST_ID, title: 'Dinlenme bitti ⚡', body: text, schedule: { at: new Date(until + 1000) }, extra: { action: '' } }] }));
+        if (perm && perm.display === 'granted' && restAt === until && until > Date.now()) await quiet(LN.schedule({ notifications: [{ id: REST_ID, title: 'Dinlenme bitti ⚡', body: text, schedule: { at: new Date(until + 1000) }, sound: 'olympus.wav', extra: { action: '' } }] }));
     }
     O2.onSession = (S) => {
         if (!S || S.endedAt) {
@@ -60,15 +67,60 @@
         let ex = S.exercises[S.cur];
         // Dinlenirken sıradaki işi göster
         if (S.rest && doneIn(ex) === ex.sets.length && S.exercises[S.cur + 1]) ex = S.exercises[S.cur + 1];
-        const at = Math.min(ex.sets.length, doneIn(ex) + 1), set = ex.sets[at - 1] || {};
-        const detail = `Set ${at}/${ex.sets.length}${set.w ? ` · ${set.w} kg` : ''}${set.r ? ` × ${set.r}` : ''}`;
-        const state = { title: String(S.title).split(':').pop().trim(), startedAt: S.startedAt, exercise: ex.name, detail, done: S.exercises.reduce((a, e) => a + doneIn(e), 0), total: count(S.exercises) };
-        if (S.rest) state.restUntil = S.rest.until;
+        const load = (e, k) => { const x = e.sets[k] || {}; return e.target && e.target.isTime ? `${x.r || e.target.high || ''} sn` : `${x.w ? `${O2.fmtNum(x.w, x.w % 1 ? 1 : 0)} kg` : ''}${x.w && x.r ? ' × ' : ''}${x.r ? `${x.r}${x.w ? '' : ' tekrar'}` : ''}`; };
+        const at = Math.min(ex.sets.length, doneIn(ex) + 1), after = S.exercises.slice(S.exercises.indexOf(ex) + 1).find(e => doneIn(e) < e.sets.length);
+        const state = {
+            title: String(S.title).split(':').pop().trim(), startedAt: S.startedAt, exercise: ex.name, setNo: at, setCount: ex.sets.length, load: load(ex, at - 1),
+            done: S.exercises.reduce((a, e) => a + doneIn(e), 0), total: count(S.exercises), restSec: O2.settings().restSec,
+            // Süperset sırası kilit ekranından yürütülemez: sıradaki hareket gönderilmez
+            next: after && !ex.ss && !after.ss ? after.name : '', nextSets: after ? after.sets.length : 1, nextLoad: after ? load(after, doneIn(after)) : ''
+        };
+        if (S.rest) { state.restUntil = S.rest.until; state.restStart = S.rest.until - S.rest.total * 1000; }
         const key = JSON.stringify(state);
         if (key === shown) return;
         shown = key;
         if (O2.iosPrefs().live) quiet(N.showWorkout(state));
-        restNotice(S.rest ? S.rest.until : 0, `${ex.name} · ${detail}`);
+        restNotice(S.rest ? S.rest.until : 0, `${ex.name} · Set ${at}/${ex.sets.length}`);
+    };
+
+    // Kilit ekranında ya da Dinamik Ada'da basılan düğmeler, uygulama açılınca sırayla seansa işlenir
+    function replay(events) {
+        if (!events || !events.length || !O2.activeSession || !O2.activeSession()) return;
+        if (!O2.isPlayerOpen()) O2.resumeSession();
+        const hear = navigator.vibrate, voice = O2.voice;
+        O2.voice = () => { };
+        let done = 0;
+        events.sort((a, b) => a.t - b.t).forEach(e => {
+            const S = O2.activeSession();
+            if (e.type === 'skip') { if (S.rest) O2.skipRest(); return; }
+            if (e.type === 'add') { if (S.rest) O2.adjustRest(15); return; }
+            if (e.type !== 'set') return;
+            if (S.rest) O2.skipRest();
+            let i = S.exercises[S.cur].sets.findIndex(x => !x.done);
+            if (i < 0) return;
+            O2.completeSet(i);
+            const now = O2.activeSession(), set = now.exercises.flatMap(x => x.sets).filter(x => x.done).sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+            if (set) set.ts = e.t;
+            done++;
+            if (now.rest) { now.rest.until = e.t + now.rest.total * 1000; if (now.rest.until <= Date.now()) O2.skipRest(); }
+        });
+        O2.voice = voice;
+        shown = '';
+        O2.onSession(O2.activeSession());
+        O2.rerenderPlayer();
+        if (done) O2.toast(`Kilit ekranından ${done} set işlendi`, 'check');
+    }
+    O2.iosReplay = replay;
+
+    // Widget, simge kısayolu ve Siri'nin açtığı yerler
+    O2.iosGo = (name) => {
+        if (name === 'kamp') { window.openCampBook(); return; }
+        O2.open();
+        if (name === 'start') { if (O2.activeSession()) O2.resumeSession(); else O2.handleAction('start'); }
+        else if (name === 'salon') O2.interviewStudio();
+        else if (name === 'today') O2.acadPractice(false, 'today');
+        else if (name === 'listen') O2.acadListen();
+        else if (name === 'run') O2.openCardio();
     };
 
     // ---------- Kestirmeler, Siri ve widget'tan gelenler ----------
@@ -77,6 +129,7 @@
         if (document.hidden || typeof auth === 'undefined' || !auth.currentUser) return;
         const box = await quiet(N.takeInbox());
         if (!box) return;
+        replay(box.live);
         let n = 0;
         Object.entries(box.health || {}).forEach(([day, v]) => { n += O2.healthApply(day, v); });
         if (n) LS.set('oly2_health_shortcut', Date.now());
@@ -88,9 +141,7 @@
         }
         const act = box.start ? 'start' : box.action;
         if (act === 'water') { O2.addWater(250); O2.toast('250 ml su eklendi', 'drop'); O2.render(); }
-        else if (act === 'start') { O2.open(); O2.handleAction('start'); }
-        else if (act === 'salon') { O2.open(); O2.interviewStudio(); }
-        else if (act === 'today') { O2.open(); O2.acadPractice(false, 'today'); }
+        else if (act) O2.iosGo(act);
     }
 
     // ---------- Adımlar: iPhone'un kendi sayacı (Sağlık yetkisi gerekmez, saatin adımlarını içermez) ----------
@@ -154,9 +205,9 @@
         const p = prefs();
         O2.sheet('iPhone özellikleri', `
             <div class="o2-toggle-row" onclick="O2.toggleIosLock()"><div><h5>Face ID kilidi</h5><p>Uygulama açılırken ve bir dakikadan uzun ara verince sorar.</p></div><span class="o2-switch ${p.lock ? 'on' : ''}"></span></div>
-            <div class="o2-toggle-row" onclick="O2.toggleIosLive()"><div><h5>Canlı antrenman sayacı</h5><p>Kilit ekranında ve Dinamik Ada'da hareket, set ve dinlenme süresi.</p></div><span class="o2-switch ${p.live ? 'on' : ''}"></span></div>
+            <div class="o2-toggle-row" onclick="O2.toggleIosLive()"><div><h5>Canlı antrenman sayacı</h5><p>Kilit ekranında ve Dinamik Ada'da. Seti oradan tamamlayabilir, dinlenmeyi atlayabilirsin. Koşu ve keşifte mesafe ile tempo görünür.</p></div><span class="o2-switch ${p.live ? 'on' : ''}"></span></div>
             <div class="o2-section-head" style="margin-top:22px"><h3>Widget</h3></div>
-            ${steps([['Ana ekrana basılı tut', 'Düzenle → Widget Ekle → Olympus Training'], ['Widget\'a basılı tut', 'Widget\'ı Düzenle: fazını, program başlangıcını ve mülakat tarihini seç'], ['Kilit ekranına da eklenir', 'Kilit ekranına basılı tut → Özelleştir']])}
+            ${steps([['Ana ekrana basılı tut', 'Düzenle → Widget Ekle → Olympus Training. Altı widget var: Bugün, Haftalık program, Mülakat sayacı, Günün sorusu, Hızlı işlemler, Kamp sayacı'], ['Widget\'a basılı tut', 'Widget\'ı Düzenle: fazını, tarihini ya da kurumunu seç'], ['Kilit ekranına da eklenir', 'Kilit ekranına basılı tut → Özelleştir']])}
             <p style="margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--o2-text-2)">Program başlangıcın: ${escapeHTML((O2.parseDate(LS.raw('olympus_start_date', '')) || new Date()).toLocaleDateString('tr-TR'))}. Ertelediğin günler widget'a yansımaz.</p>
             <div class="o2-section-head" style="margin-top:22px"><h3>Siri ve Kestirmeler</h3></div>
             <p style="margin:0 2px;font-size:14px;line-height:1.6;color:var(--o2-text-2)">"Olympus Training su ekle" ya da "Olympus Training antrenmanı başlat" diyebilirsin. Aynı eylemler Kestirmeler uygulamasında da var.</p>

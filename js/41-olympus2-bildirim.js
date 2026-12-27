@@ -102,6 +102,8 @@
     // 📱 KANAL 1: ANDROID YEREL BİLDİRİM
     // ==========================================
     const numId = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 10000 + (Math.abs(h) % 2000000000); };
+    // iPhone'da ses dosyası verilmeyen yerel bildirim sessiz gelir (ios/App/App/olympus.wav)
+    const IOS_SOUND = () => O2.isIOSApp && O2.isIOSApp() ? { sound: 'olympus.wav' } : {};
     async function applyAndroid(r, opts) {
         const plugin = LN();
         const perm = await plugin.checkPermissions();
@@ -116,6 +118,7 @@
         const list = O2.notifySchedule().slice(0, 60).map(n => ({
             id: numId(n.id), title: n.title, body: n.body,
             schedule: { at: new Date(n.at), allowWhileIdle: true },
+            ...IOS_SOUND(),
             actionTypeId: actionType(n.action),
             extra: { action: n.action }
         }));
@@ -234,7 +237,7 @@
         const r = O2.reminderSettings();
         const u = typeof auth !== 'undefined' && auth.currentUser;
         if (LN()) {
-            await LN().schedule({ notifications: [{ id: 99999, title: 'Olympus Training ✅', body: 'Bildirimler çalışıyor.', schedule: { at: new Date(Date.now() + 3000) }, extra: { action: '' } }] });
+            await LN().schedule({ notifications: [{ id: 99999, title: 'Olympus Training ✅', body: 'Bildirimler çalışıyor.', schedule: { at: new Date(Date.now() + 3000) }, ...IOS_SOUND(), extra: { action: '' } }] });
             O2.toast('3 sn içinde test bildirimi gelecek', 'bell');
             return;
         }

@@ -28,21 +28,6 @@ enum Inbox {
     }
 }
 
-/// Kilit ekranı ve Dinamik Ada'daki antrenman
-@available(iOS 16.2, *)
-struct WorkoutAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable {
-        var exercise: String
-        var detail: String
-        var done: Int
-        var total: Int
-        var restUntil: Date?
-    }
-
-    var title: String
-    var startedAt: Date
-}
-
 /// LiveActivityIntent olduğu için widget'taki düğmeden de uygulama sürecinde çalışır
 @available(iOS 17.0, *)
 struct AddWaterIntent: LiveActivityIntent {

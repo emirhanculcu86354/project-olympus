@@ -197,7 +197,7 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webk
 body { font-family: var(--x-font); background: var(--x-bg); }
 #app-content, .full-screen-overlay:not(#racer-screen):not(#camp-book-screen):not(#dilala-special-screen):not(#polaroid-wall-screen), #garage-screen, .modal, .messages-page, #profile-switcher-screen, #oly-ai-wizard-modal, #manual-builder-modal, #new-profile-modal { font-family: var(--x-font); }
 :is(#app-content, .full-screen-overlay, #garage-screen, .modal, .messages-page, #oly-ai-wizard-modal, #manual-builder-modal, #new-profile-modal, #profile-switcher-screen) :is(h1, h2, h3, h4, h5, p, span, strong, b, div, button, input, select, textarea, label, td, th, small, a, li) { font-family: inherit; }
-:is(#camp-book-screen, #polaroid-wall-screen) :is(h1, h2, h3, h4, p, span, div, button, textarea, input) { font-family: revert-layer; }
+#polaroid-wall-screen :is(h1, h2, h3, h4, p, span, div, button, textarea, input) { font-family: revert-layer; }
 
 /* Üst barlar: aynı yükseklik, cam zemin, ince çizgi */
 :is(#business-screen, #kpss-screen, #arcade-screen, #cardio-hub-screen, #garage-screen, #olyos-screen, #minigame-screen) > div:first-of-type,

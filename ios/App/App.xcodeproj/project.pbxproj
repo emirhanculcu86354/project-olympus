@@ -7,8 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		26B29FC1F5391B2A5F00F988 /* olympus.wav in Resources */ = {isa = PBXBuildFile; fileRef = D3C9C3FD81D30440917C5F29 /* olympus.wav */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		304D51A5D6D0209E7CD2572C /* OlympusNative.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561BA2A6F6C8C4D0FA6A3B12 /* OlympusNative.swift */; };
+		4CC602E30B22B9AE55FD4108 /* OlympusLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -16,11 +18,14 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		5B2F9E73BAB82D147EDF3454 /* LiveActivities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A3F8C7E19806C272777328 /* LiveActivities.swift */; };
 		7864B9569101ECE4516AE63E /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D05DA104703B849C105EC /* Plan.swift */; };
 		7A74066EC4D09573FF49F933 /* OlympusIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */; };
 		87360C5DD5FFE6FDEAEE0635 /* OlympusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25102B9497DC8934FED85F88 /* OlympusWidget.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		989670F32A99591CB936E275 /* OlympusLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */; };
 		D397ED5488F4D7ED84930B3E /* OlympusShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FD0EC12527F697730A008 /* OlympusShared.swift */; };
+		DE48533D33B50B8BC2B30514 /* Questions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D86463332F3011033D2408 /* Questions.swift */; };
 		EC0BF4BE7F1447F0621F2585 /* OlympusWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6A31F69D96EEDDA6BBBE6746 /* OlympusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F7FC429EC34493199854D27D /* OlympusShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FD0EC12527F697730A008 /* OlympusShared.swift */; };
 /* End PBXBuildFile section */
@@ -61,13 +66,17 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		55A3F8C7E19806C272777328 /* LiveActivities.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivities.swift; sourceTree = "<group>"; };
 		561BA2A6F6C8C4D0FA6A3B12 /* OlympusNative.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusNative.swift; sourceTree = "<group>"; };
 		61BFAB2231D9CDCD60A1AF67 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusLive.swift; sourceTree = "<group>"; };
 		6A31F69D96EEDDA6BBBE6746 /* OlympusWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OlympusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7DB26B7767C03154EEC55476 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		C1D86463332F3011033D2408 /* Questions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Questions.swift; sourceTree = "<group>"; };
 		CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusIntents.swift; sourceTree = "<group>"; };
+		D3C9C3FD81D30440917C5F29 /* olympus.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = olympus.wav; sourceTree = "<group>"; };
 		DE2FD0EC12527F697730A008 /* OlympusShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusShared.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -125,6 +134,7 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 				561BA2A6F6C8C4D0FA6A3B12 /* OlympusNative.swift */,
 				CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */,
+				D3C9C3FD81D30440917C5F29 /* olympus.wav */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -133,6 +143,7 @@
 			isa = PBXGroup;
 			children = (
 				DE2FD0EC12527F697730A008 /* OlympusShared.swift */,
+				69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */,
 			);
 			name = Shared;
 			path = Shared;
@@ -160,6 +171,8 @@
 				7DB26B7767C03154EEC55476 /* Info.plist */,
 				25102B9497DC8934FED85F88 /* OlympusWidget.swift */,
 				275D05DA104703B849C105EC /* Plan.swift */,
+				55A3F8C7E19806C272777328 /* LiveActivities.swift */,
+				C1D86463332F3011033D2408 /* Questions.swift */,
 			);
 			name = OlympusWidget;
 			path = OlympusWidget;
@@ -256,6 +269,7 @@
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
+				26B29FC1F5391B2A5F00F988 /* olympus.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -278,6 +292,7 @@
 				304D51A5D6D0209E7CD2572C /* OlympusNative.swift in Sources */,
 				7A74066EC4D09573FF49F933 /* OlympusIntents.swift in Sources */,
 				F7FC429EC34493199854D27D /* OlympusShared.swift in Sources */,
+				989670F32A99591CB936E275 /* OlympusLive.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,6 +303,9 @@
 				D397ED5488F4D7ED84930B3E /* OlympusShared.swift in Sources */,
 				87360C5DD5FFE6FDEAEE0635 /* OlympusWidget.swift in Sources */,
 				7864B9569101ECE4516AE63E /* Plan.swift in Sources */,
+				4CC602E30B22B9AE55FD4108 /* OlympusLive.swift in Sources */,
+				5B2F9E73BAB82D147EDF3454 /* LiveActivities.swift in Sources */,
+				DE48533D33B50B8BC2B30514 /* Questions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,7 +413,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -446,7 +464,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -464,7 +482,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -487,7 +505,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

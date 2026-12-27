@@ -91,7 +91,9 @@
             clearInterval(timer);
             const u = waiting;
             waiting = null;
-            if (ready) O2.watchImport(u);
+            if (!ready) return;
+            const go = /^olympus:\/\/git\/?\?x=(\w+)$/.exec(u); // iPhone widget'ları
+            if (go) { if (O2.iosGo) O2.iosGo(go[1]); } else O2.watchImport(u);
         }, 700);
     }
     document.addEventListener('DOMContentLoaded', () => {

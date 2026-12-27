@@ -13,7 +13,7 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         O2.startSession(o);
         await wait(500);
         const S = O2.activeSession();
-        log('canli', await N.showWorkout({ title: 'İtme', exercise: S.exercises[0].name, detail: 'Set 2/4', done: 1, total: 28, startedAt: S.startedAt, restUntil: Date.now() + 90000 }));
+log('canli', await N.showWorkout({ title: 'İtme (Push)', exercise: 'Bench Press', setNo: 2, setCount: 4, load: '82,5 kg × 8', done: 5, total: 28, restSec: 90, startedAt: S.startedAt, restStart: Date.now(), restUntil: Date.now() + 90000, next: 'Incline DB Press', nextSets: 4, nextLoad: '30 kg × 10' }));
         // Eklentiyi arayüzü atlayarak ölç: her satır, son sorgudan beri gelen ham noktalar
         let all = [], tur = 0;
         const al = async (ad) => { const r = await N.takePoints(); all.push(...r.points); log('konum ' + ad, { yeni: r.points.length, toplam: all.length, hata: r.error, red: r.denied, son: r.points.slice(-1)[0] || null }); };
@@ -22,7 +22,7 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         await N.speakQueue({ items: [{ text: 'Bir', after: 1 }, { text: 'İki', after: 1 }, { text: 'Üç', after: 1 }] });
         setTimeout(() => log('ses', sozler), 15000);
         await N.probe();
-        await N.startTrack();
+        await N.startTrack({ title: 'Koşu', symbol: 'figure.run', speed: false });
         log('takip', 'basladi');
         for (; tur < 5; tur++) { await wait(5000); await al('on' + tur); log('ayarlar', await N.probe()); }
         document.addEventListener('visibilitychange', async () => {

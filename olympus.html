@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/olympus2.css">
     <link rel="stylesheet" href="css/olympus3.css">
+    <link rel="stylesheet" href="css/kamp.css">
 
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -1553,131 +1554,8 @@
         </div>
     </div>
     <!-- ================= DOĞA GÜNLÜĞÜ (KAMP) EKRANI ================= -->
-    <div id="camp-book-screen" class="full-screen-overlay hidden"
-        style="z-index: 6000; background: rgba(20, 15, 5, 0.95); perspective: 1200px;">
-        <!-- Kapatma Butonu -->
-        <div style="position:absolute; top:calc(env(safe-area-inset-top) + 20px); right:20px; z-index:6010;">
-            <button onclick="closeCampBook()"
-                style="background:transparent; border:none; font-size:30px; color:#f39c12; cursor:pointer;">✖</button>
-        </div>
-
-        <div id="camp-book" class="camp-book">
-            <!-- 5. SAYFA: KAMP ANILARI (Geçmiş Günlükler) -->
-            <div class="book-page" id="page-5" style="z-index: 0;">
-                <div class="page-content">
-                    <h2 class="book-title">Eski Anılar</h2>
-                    <div id="saved-diary-list" style="flex: 1; overflow-y: auto; padding-right: 5px;">
-                        <p style="text-align:center; color:#a1887f;">Henüz anı yazılmadı.</p>
-                    </div>
-                    <div class="page-footer">Sayfa 5</div>
-                </div>
-            </div>
-            <!-- 4. SAYFA: PLANLAR VE GEÇMİŞ ROTALAR -->
-            <div class="book-page" id="page-4" style="z-index: 1;">
-                <div class="page-content">
-                    <h2 class="book-title">Gelecek Planları</h2>
-                    <div id="camp-plans-list"
-                        style="flex: 1; overflow-y: auto; margin-bottom: 5px; padding-right: 5px;">
-                        <p style="text-align:center; color:#a1887f;">Henüz kamp planı yok.</p>
-                    </div>
-
-                    <!-- GELİŞMİŞ YENİ PLAN EKLEME ALANI -->
-                    <div
-                        style="display:flex; flex-direction:column; gap:8px; margin-bottom:15px; border-top:1px dashed #8b5a2b; padding-top:10px;">
-                        <input type="text" id="new-plan-item" placeholder="Rota / Konum (Örn: Yedigöller)"
-                            style="background:transparent; border:none; border-bottom:1px solid #8b5a2b; outline:none; font-family:'Caveat', cursive; font-size:24px; color:#2c1a0e; width: 100%;">
-                        <div style="display:flex; gap:5px;">
-                            <input type="datetime-local" id="new-plan-date"
-                                style="flex:1; background:rgba(139, 90, 43, 0.1); border:1px solid #8b5a2b; border-radius:5px; outline:none; font-family:sans-serif; font-size:12px; color:#3e2723; padding:5px;">
-                            <button class="book-btn" style="margin-top:0; padding:2px 15px; font-size:16px;"
-                                onclick="addCampPlan()">Hedefi Kur</button>
-                        </div>
-                    </div>
-
-                    <h2 class="book-title">Geçmiş Keşifler</h2>
-                    <div id="saved-routes-list" style="flex: 1; overflow-y: auto; padding-right: 5px;">
-                        <p style="text-align:center; color:#a1887f;">Henüz rota kaydedilmedi.</p>
-                    </div>
-                    <div class="page-footer">Sayfa 4</div>
-                </div>
-            </div>
-
-            <!-- 3. SAYFA: GPS ROTA VE HARİTA -->
-            <div class="book-page" id="page-3" style="z-index: 2;">
-                <div class="page-content">
-                    <h2 class="book-title">Keşif Rotası</h2>
-                    <div
-                        style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:5px; color:#5d4037;">
-                        <span>Mesafe: <span id="gps-distance" style="font-family:sans-serif;">0.00</span> km</span>
-                        <span>Süre: <span id="gps-time" style="font-family:sans-serif;">00:00</span></span>
-                    </div>
-
-                    <div id="gps-map-area"
-                        style="flex:1; width:100%; border:2px solid #8b5a2b; border-radius:8px; position:relative; z-index:0;">
-                        <!-- YENİ: Konumuma Dön Butonu -->
-                        <button onclick="centerMapToUser()"
-                            style="position:absolute; bottom:15px; right:10px; z-index:400; background:#fff; border:2px solid #8b5a2b; border-radius:50%; width:35px; height:35px; cursor:pointer; font-size:16px; box-shadow:0 2px 5px rgba(0,0,0,0.3);">🎯</button>
-                    </div>
-
-                    <div style="display:flex; gap:8px; margin-top:10px;">
-                        <button id="btn-start-gps" class="book-btn" style="flex:2; background:#27ae60; color:#fff;"
-                            onclick="startGPS()">📍 Başlat</button>
-                        <button id="btn-reset-gps" class="book-btn hidden"
-                            style="flex:1; background:#f39c12; color:#fff;" onclick="resetGPS()">🔄 Sıfırla</button>
-                        <button id="btn-stop-gps" class="book-btn hidden"
-                            style="flex:2; background:#e74c3c; color:#fff;" onclick="stopGPS()">🛑 Kaydet</button>
-                    </div>
-                    <div class="page-footer">Sayfa 3 <br> <span style="font-size:10px;">(Sola Kaydır ⬅)</span></div>
-                </div>
-            </div>
-
-            <!-- 2. SAYFA: MALZEME LİSTESİ -->
-            <div class="book-page" id="page-2" style="z-index: 3;">
-                <div class="page-content">
-                    <h2 class="book-title">Çanta Kontrolü</h2>
-                    <div class="camp-checklist" id="camp-checklist"></div>
-                    <div
-                        style="display:flex; gap:5px; margin-top:15px; border-top:2px solid #8b5a2b; padding-top:10px;">
-                        <input type="text" id="new-camp-item" placeholder="Yeni malzeme..."
-                            style="flex:1; background:transparent; border:none; border-bottom:1px solid #8b5a2b; outline:none;">
-                        <button class="book-btn" style="margin-top:0; padding:5px 15px;"
-                            onclick="addCampItem()">Ekle</button>
-                    </div>
-                    <div class="page-footer">Sayfa 2 <br> <span style="font-size:10px;">(Sola Kaydır ⬅)</span></div>
-                </div>
-            </div>
-
-            <!-- 1. SAYFA: KAMP GÜNLÜĞÜ (Anılar ve Hava Durumu) -->
-            <div class="book-page" id="page-1" style="z-index: 4;">
-                <div class="page-content">
-                    <h2 class="book-title">Kamp Günlüğü</h2>
-                    <!-- YENİ EKLENEN: Otomatik Hava Durumu ve Konum Bilgisi Alanı -->
-                    <div id="camp-meta-info"
-                        style="font-size: 18px; color: #8b5a2b; margin-bottom: 10px; border-bottom:1px dashed #8b5a2b; padding-bottom:5px;">
-                        ⛅ Veriler doğadan çekiliyor...
-                    </div>
-                    <textarea id="camp-notes"
-                        placeholder="Sevgili günlük, bugün ateşin sıcaklığı ve ormanın sessizliği..."></textarea>
-                    <button class="book-btn" onclick="saveCampNotes()">Notu Deriye Kazı</button>
-                    <div class="page-footer">Sayfa 1 <br> <span style="font-size:10px;">(Sola Kaydır ⬅)</span></div>
-                </div>
-            </div>
-
-            <!-- 0. SAYFA: KAPAK -->
-            <div class="book-page book-cover" id="page-0" style="z-index: 5;">
-                <div class="cover-content">
-                    <h1
-                        style="color:var(--goldnova); font-family:'Georgia', serif; font-style:italic; font-size: 32px; margin-bottom: 20px; text-shadow: 2px 2px 4px #000;">
-                        OLYMPUS</h1>
-                    <div style="font-size: 70px; margin-bottom: 20px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));">
-                        🏕️</div>
-                    <h2
-                        style="color:#fff; font-family:'Georgia', serif; font-size: 20px; letter-spacing: 3px; text-shadow: 2px 2px 4px #000;">
-                        DOĞA GÜNLÜĞÜ</h2>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- İçeriği js/09-kamp.js çizer, görünümü css/kamp.css -->
+    <div id="camp-book-screen" class="full-screen-overlay hidden"></div>
     <!-- GİZLİ GEÇİT: MATRIX TERMINALI (CULBASE) -->
     <div id="matrix-terminal" class="hidden"
         style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 9999999; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'Courier New', monospace; color: #0f0; backdrop-filter: blur(10px);">

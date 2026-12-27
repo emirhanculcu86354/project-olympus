@@ -23,6 +23,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         CAPPluginMethod(name: "takeInbox", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "startTrack", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pauseTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "takePoints", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
@@ -115,6 +116,11 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
             m.showsBackgroundLocationIndicator = true
             if m.authorizationStatus == .notDetermined { m.requestWhenInUseAuthorization() }
             m.startUpdatingLocation()
+            self.meters = 0
+            self.lastPoint = nil
+            self.shownAt = .distantPast
+            self.track = .init(meters: 0, speed: 0, timerStart: Date(), paused: false, elapsed: 0)
+            self.beginTrackActivity(title: call.getString("title") ?? "Kardiyo", symbol: call.getString("symbol") ?? "figure.run", showsSpeed: call.getBool("speed") ?? false)
             call.resolve()
         }
     }
@@ -134,11 +140,60 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
             self.manager?.stopUpdatingLocation()
             self.manager?.allowsBackgroundLocationUpdates = false
             self.points = []
+            self.track = nil
+            Task { for a in Activity<TrackAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) } }
+            call.resolve()
+        }
+    }
+
+    // Mesafe burada da hesaplanır: ekran kapalıyken web tarafı uyur, kilit ekranı yine güncel kalır
+    private var meters = 0.0
+    private var lastPoint: CLLocation?
+    private var shownAt = Date.distantPast
+    private var track: TrackAttributes.ContentState?
+
+    private func beginTrackActivity(title: String, symbol: String, showsSpeed: Bool) {
+        guard let track, ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        Task {
+            for a in Activity<TrackAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+            _ = try? Activity.request(attributes: TrackAttributes(title: title, symbol: symbol, showsSpeed: showsSpeed), content: ActivityContent(state: track, staleDate: nil))
+        }
+    }
+
+    private func showTrack() {
+        guard let track else { return }
+        shownAt = Date()
+        Task { for a in Activity<TrackAttributes>.activities { await a.update(ActivityContent(state: track, staleDate: nil)) } }
+    }
+
+    private func measure(_ p: CLLocation) {
+        guard track != nil, track?.paused == false, p.horizontalAccuracy >= 0, p.horizontalAccuracy <= 35 else { return }
+        if let last = lastPoint {
+            let d = p.distance(from: last), dt = p.timestamp.timeIntervalSince(last.timestamp)
+            if d < 3 || (dt > 0 && d / dt > 25) { return }
+            meters += d
+            // Ani sıçramayı yumuşat
+            if dt > 0 { track?.speed = (track?.speed ?? 0) == 0 ? d / dt : (track?.speed ?? 0) * 0.7 + d / dt * 0.3 }
+        }
+        lastPoint = p
+        track?.meters = meters
+        if Date().timeIntervalSince(shownAt) >= 5 { showTrack() }
+    }
+
+    @objc func pauseTrack(_ call: CAPPluginCall) {
+        let paused = call.getBool("paused") ?? false, elapsed = (call.getDouble("elapsed") ?? 0) / 1000
+        DispatchQueue.main.async {
+            self.track?.paused = paused
+            self.track?.elapsed = elapsed
+            self.track?.timerStart = Date().addingTimeInterval(-elapsed)
+            self.lastPoint = nil
+            self.showTrack()
             call.resolve()
         }
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        locations.forEach(measure)
         lastError = 0
         points.append(contentsOf: locations.filter { $0.horizontalAccuracy >= 0 })
     }
@@ -230,19 +285,18 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
 
     // MARK: Canlı antrenman
     @objc func showWorkout(_ call: CAPPluginCall) {
-        guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else { return call.resolve(["shown": false]) }
-        let rest = call.getDouble("restUntil").map { Date(timeIntervalSince1970: $0 / 1000) }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return call.resolve(["shown": false]) }
+        func date(_ key: String) -> Date? { call.getDouble(key).map { Date(timeIntervalSince1970: $0 / 1000) } }
+        let until = date("restUntil")
         let state = WorkoutAttributes.ContentState(
-            exercise: call.getString("exercise") ?? "",
-            detail: call.getString("detail") ?? "",
-            done: call.getInt("done") ?? 0,
-            total: max(1, call.getInt("total") ?? 1),
-            restUntil: rest
+            exercise: call.getString("exercise") ?? "", setNo: call.getInt("setNo") ?? 1, setCount: max(1, call.getInt("setCount") ?? 1),
+            load: call.getString("load") ?? "", done: call.getInt("done") ?? 0, total: max(1, call.getInt("total") ?? 1),
+            restSec: call.getInt("restSec") ?? 90, restStart: until == nil ? nil : (date("restStart") ?? Date()), restUntil: until,
+            next: call.getString("next") ?? "", nextSets: max(1, call.getInt("nextSets") ?? 1), nextLoad: call.getString("nextLoad") ?? ""
         )
-        let title = call.getString("title") ?? "Antrenman"
-        let started = Date(timeIntervalSince1970: (call.getDouble("startedAt") ?? Date().timeIntervalSince1970 * 1000) / 1000)
-        // Dinlenme bitince içerik "eskimiş" sayılır; ekran o anda "Sete başla" gösterir
-        let content = ActivityContent(state: state, staleDate: rest)
+        let title = call.getString("title") ?? "Antrenman", started = date("startedAt") ?? Date()
+        // Dinlenme bitince içerik "eskimiş" sayılır; ekran o anda set görünümüne geçer
+        let content = ActivityContent(state: state, staleDate: until)
         Task {
             if let current = Activity<WorkoutAttributes>.activities.first(where: { $0.activityState == .active || $0.activityState == .stale }) {
                 await current.update(content)
@@ -258,7 +312,6 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
     }
 
     @objc func endWorkout(_ call: CAPPluginCall) {
-        guard #available(iOS 16.2, *) else { return call.resolve() }
         Task {
             for activity in Activity<WorkoutAttributes>.activities { await activity.end(nil, dismissalPolicy: .immediate) }
             call.resolve()
