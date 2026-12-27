@@ -46,7 +46,7 @@
             ${O2.sprintOpen ? `<div class="o2-card is-tap o2-sp-entry" onclick="O2.sprintOpen()"><strong>400<small>m</small></strong><div class="o2-row-main"><h4>Mesafe koşusu</h4><p>Mesafe dolunca süre kendisi durur</p></div>${I('chev', 'chev')}</div>` : ''}
             ${O2.weatherCard ? O2.weatherCard() : ''}
             ${O2.indoorListHTML ? O2.indoorListHTML() : ''}
-            ${recent.length ? `<div class="o2-section-head" style="margin-top:22px"><h3>Son kardiyolar</h3></div>
+            ${recent.length ? `<div class="o2-section-head" style="margin-top:22px"><h3>Son kardiyolar</h3>${O2.runSheet ? '<button class="o2-link" onclick="O2.runSheet()">Koşularım</button>' : ''}</div>
             <div class="o2-list">${recent.map(s => `
                 <div class="o2-row is-tap" onclick="O2.sessionSheet('${esc(s.id)}')">
                     <div class="o2-row-idx" style="color:${KINDS[s.kind] ? KINDS[s.kind].color : 'var(--o2-gold)'}">${I('run')}</div>

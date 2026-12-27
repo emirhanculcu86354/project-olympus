@@ -195,6 +195,7 @@
         const top = view.scrollTop, strips = still ? [...view.querySelectorAll('.o2-chips, .o2-segment, .o2-hscroll')].map(x => x.scrollLeft) : [];
         shownTab = O2.ui.tab;
         view.innerHTML = `<div class="o2-page ${still ? 'still' : ''}">${renderers[O2.ui.tab]()}</div>`;
+        if (O2.sadeApply) O2.sadeApply(view);
         if (still) {
             view.scrollTop = top;
             view.querySelectorAll('.o2-chips, .o2-segment, .o2-hscroll').forEach((x, i) => { if (strips[i]) x.scrollLeft = strips[i]; });
@@ -730,7 +731,7 @@
             ${O2.weeklyCoachHTML ? O2.weeklyCoachHTML() : ''}
 
             <div class="o2-section-head"><h3>Kardiyo</h3><button class="o2-link" onclick="O2.cardioSheet()">Başlat</button></div>
-            <div class="o2-card">
+            <div class="o2-card ${O2.runSheet ? 'is-tap" onclick="O2.runSheet()' : ''}">
                 <div class="o2-grid-3">
                     <div><div class="o2-eyebrow">Bu hafta</div><div style="font-size:22px;font-weight:800;margin-top:4px">${O2.fmtNum(cardioWeek.km, 1)}<span style="font-size:12px;color:var(--o2-text-3)"> km</span></div></div>
                     <div><div class="o2-eyebrow">Aktivite</div><div style="font-size:22px;font-weight:800;margin-top:4px">${cardioWeek.count}</div></div>
@@ -1038,6 +1039,11 @@
                 <div class="o2-row is-tap" onclick="O2.goalSheet()"><div class="o2-row-idx">${I('scale')}</div><div class="o2-row-main"><h5>Hedef kilo</h5><p>${s.goalWeight ? `${O2.fmtNum(s.goalWeight, 1)} kg` : 'Belirlenmedi'}</p></div>${I('chev', 'chev')}</div>
             </div>
             <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:18px" onclick="O2.saveSettingsSheet()">Kaydet</button>
+
+            ${O2.toggleSade ? `<div class="o2-toggle-row" onclick="O2.toggleSade()">
+                <div><h5>Sade görünüm</h5><p>Bugün'de önemli bölümler üstte, gerisi tek dokunuşta. İlerleme sekmelere ayrılır. Hiçbir şey silinmez.</p></div>
+                <span class="o2-switch ${s.sade ? 'on' : ''}"></span>
+            </div>` : ''}
 
             ${O2.seasonSettingsHTML()}
 

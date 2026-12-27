@@ -1,3 +1,10 @@
+# Hız, Koşularım ve Sade görünüm — 2026-12-27 (v112)
+
+- **Hız:** antrenman geçmişi her çizimde yüze yakın kez çözümleniyordu, artık değişince bir kez (`LS.list`). 4 kat yavaşlatılmış işlemcide Bugün ~600 → ~60 ms, Profil ~450 → ~50 ms. Açılışta görünmeyen modüllerin 66 dış isteği 3'e indi (`loading="lazy"`), oyun müzikleri ancak oyunda yüklenir.
+- **Koşularım** (`js/63`): haftalık, aylık, yıllık kilometre, 12 hafta grafiği, en iyi dereceler, bütün geçmiş.
+- **Sade görünüm** (`js/64`, varsayılan kapalı): Bugün'ü yeniden sıralar, İlerleme'yi sekmelere ayırır, uzun ızgaraları kısaltır. Hiçbir bölüm silinmez; kapatılınca sayfa aynen eski hâlindedir.
+- iPhone: sesli koç açıksa koşuda her kilometre süresiyle okunur (ekran kapalıyken de).
+
 # Hareket, 400 metre ve Strava — 2026-12-27 (v111)
 
 - **Hareket** (`js/60`, `css/hareket.css`): Bugün kartı ve ayrıntı ekranı; adım, kalori, mesafe, egzersiz, kat, uyku, nabız, kilo, saatlik adım, 7/30 günlük grafik, günlük hedefler. iPhone sayacından mesafe, kat ve yürüme süresi de gelir. Kalori Sağlık'tan gelmediyse tahmindir ve öyle yazar.

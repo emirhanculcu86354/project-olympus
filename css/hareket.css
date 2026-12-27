@@ -24,3 +24,14 @@
 .o2-sp-splits { display: flex; justify-content: center; gap: 18px; min-height: 26px; margin-top: 26px; font-size: 14px; color: var(--o2-text-2); } .o2-sp-splits b { color: var(--o2-text); }
 .o2-sp-laps { display: grid; gap: 12px; margin-top: 22px; } .o2-sp-laps div { display: grid; grid-template-columns: 58px 1fr 48px; align-items: center; gap: 10px; font-size: 14px; } .o2-sp-laps i { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .08); overflow: hidden; } .o2-sp-laps em { display: block; height: 100%; border-radius: inherit; background: var(--o2-gold); } .o2-sp-laps b { text-align: right; font-variant-numeric: tabular-nums; }
 .o2-sprint .o2-stepper span { display: grid; place-items: center; border-radius: 14px; background: rgba(255, 255, 255, .05); font-size: 15px; font-weight: 700; } .o2-sprint .o2-stepper svg { width: 20px; height: 20px; }
+
+/* Koşularım */
+.o2-rn-seg { margin-bottom: 18px; } .o2-rn-tot { display: grid; grid-template-columns: repeat(3, 1fr); } .o2-rn-tot b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -1.3px; line-height: 1.05; font-variant-numeric: tabular-nums; } .o2-rn-tot span { font-size: 13px; font-weight: 600; color: var(--o2-text-2); }
+.o2-mv-bars.o2-rn-bars { height: 120px; margin-top: 20px; } .o2-rn-bars { gap: 6px; } .o2-rn-row { padding: 12px 0; border-top: 1px solid var(--o2-line); }
+
+/* Sade görünüm (ayarlardan açılır) */
+.o2-sade-more { margin-top: 22px; } .o2-sade-hide { display: none !important; }
+.o2-tabs.o2-sade-tabs { --acad: var(--o2-gold); }
+body.o2-sade :is(.o2-eyebrow, .o2-stat small, .o2-mini-ring small, .o2-factor span) { letter-spacing: 0 !important; text-transform: none !important; font-size: 13px; }
+body.o2-sade .o2-title { font-size: 34px; }
+.o2-sade-tabs + div { margin-top: 14px; } .o2-sade-tabs ~ div > :first-child { margin-top: 14px; }

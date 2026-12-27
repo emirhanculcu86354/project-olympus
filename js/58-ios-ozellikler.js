@@ -33,7 +33,7 @@
         start(pos, err, title = 'Kardiyo', speed = false) {
             onPos = pos; onErr = err;
             const symbol = speed ? 'bicycle' : /yürü/i.test(title) ? 'figure.walk' : /keşif/i.test(title) ? 'figure.hiking' : 'figure.run';
-            quiet(N.startTrack({ title, symbol, speed }));
+            quiet(N.startTrack({ title, symbol, speed, voice: !!O2.settings().voiceCoach })); // sesli koç açıksa her kilometreyi söyler
             clearInterval(poll);
             poll = setInterval(() => { if (!document.hidden) drain(); }, 1000);
         },

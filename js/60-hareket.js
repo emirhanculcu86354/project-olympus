@@ -4,10 +4,11 @@
     const O2 = window.O2 = window.O2 || {};
     const LS = O2.LS, I = (n) => O2.icon(n), esc = (v) => escapeHTML(v);
     const KEY = 'olympus_move_days'; // { "2026-12-27": { steps, dist (m), floors, min, kcal, hours: [24 saatlik adım] } }
-    const all = () => LS.get(KEY, {}) || {};
+    let kept = { raw: null, v: {} };
+    const all = () => { const raw = localStorage.getItem(KEY); if (raw !== kept.raw) { let v = {}; try { v = JSON.parse(raw) || {}; } catch (e) { } kept = { raw, v }; } return kept.v; };
     // Aynı gün için gelen değerlerden büyüğü kalır (sayaç gün içinde yalnız artar)
     O2.moveSave = (days) => {
-        const m = all();
+        const m = JSON.parse(JSON.stringify(all()));
         Object.entries(days).forEach(([k, v]) => {
             const o = m[k] = m[k] || {};
             ['steps', 'dist', 'floors', 'min', 'kcal'].forEach(f => { if (+v[f] > 0) o[f] = Math.max(o[f] || 0, Math.round(+v[f])); });
@@ -16,7 +17,7 @@
         const keep = Object.keys(m).sort().slice(-400);
         LS.set(KEY, Object.fromEntries(keep.map(k => [k, m[k]])));
     };
-    const byDay = (key, k, how) => { const l = (LS.get(key, []) || []).filter(h => { const d = O2.parseDate(h.date); return d && O2.dayKey(d) === k; }).map(h => parseFloat(h.val !== undefined ? h.val : h.weight)).filter(x => x > 0); return !l.length ? 0 : how === 'sum' ? l.reduce((a, b) => a + b, 0) : how === 'max' ? Math.max(...l) : l[l.length - 1]; };
+    const byDay = (key, k, how) => { const l = LS.list(key).filter(h => { const d = O2.parseDate(h.date); return d && O2.dayKey(d) === k; }).map(h => parseFloat(h.val !== undefined ? h.val : h.weight)).filter(x => x > 0); return !l.length ? 0 : how === 'sum' ? l.reduce((a, b) => a + b, 0) : how === 'max' ? Math.max(...l) : l[l.length - 1]; };
     const kg = () => parseFloat((LS.get('olympus_profile', {}) || {}).w) || 75;
     O2.moveGoals = () => ({ steps: 8000, min: 30, kcal: O2.settings().kcalGoal || 600, ...(LS.get('oly2_move_goals', {}) || {}) });
     O2.moveDay = (k = O2.dayKey()) => {

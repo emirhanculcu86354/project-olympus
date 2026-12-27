@@ -125,6 +125,8 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
             self.meters = 0
             self.lastPoint = nil
             self.shownAt = .distantPast
+            self.kmVoice = call.getBool("voice") ?? false
+            self.kmStart = 0
             self.track = .init(meters: 0, speed: 0, timerStart: Date(), paused: false, elapsed: 0)
             self.beginTrackActivity(title: call.getString("title") ?? "Kardiyo", symbol: call.getString("symbol") ?? "figure.run", showsSpeed: call.getBool("speed") ?? false)
             call.resolve()
@@ -156,6 +158,9 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
     private var meters = 0.0
     private var lastPoint: CLLocation?
     private var shownAt = Date.distantPast
+    private var kmVoice = false
+    /// Son kilometrenin başladığı süre (sn)
+    private var kmStart = 0.0
     private var track: TrackAttributes.ContentState?
 
     private func beginTrackActivity(title: String, symbol: String, showsSpeed: Bool) {
@@ -177,6 +182,12 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         if let last = lastPoint {
             let d = p.distance(from: last), dt = p.timestamp.timeIntervalSince(last.timestamp)
             if d < 3 || (dt > 0 && d / dt > 25) { return }
+            let km = Int((meters + d) / 1000)
+            if km > Int(meters / 1000), let start = track?.timerStart {
+                let elapsed = p.timestamp.timeIntervalSince(start), split = Int(elapsed - kmStart)
+                kmStart = elapsed
+                if kmVoice, split > 0 { announce("\(km) kilometre. Son kilometre \(split / 60) dakika \(split % 60) saniye", after: 0) }
+            }
             meters += d
             // Ani sıçramayı yumuşat
             if dt > 0 { track?.speed = (track?.speed ?? 0) == 0 ? d / dt : (track?.speed ?? 0) * 0.7 + d / dt * 0.3 }

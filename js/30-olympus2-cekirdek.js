@@ -164,14 +164,25 @@
     // ==========================================
     // 📒 SEANS KAYITLARI
     // ==========================================
-    O2.sessions = () => LS.get('oly2_sessions', []);
+    // Büyük listeler tek çizimde yüze yakın kez isteniyor: metin değişmedikçe yeniden çözümlenmez. Dönen dizi kopyadır.
+    const memo = {};
+    LS.list = (key) => {
+        const raw = localStorage.getItem(key), m = memo[key];
+        if (m && m.raw === raw) return m.list.slice();
+        let list = [];
+        try { list = JSON.parse(raw) || []; } catch (e) { }
+        if (!Array.isArray(list)) list = [];
+        memo[key] = { raw, list };
+        return list.slice();
+    };
+    O2.sessions = () => LS.list('oly2_sessions');
     O2.saveSessions = (list) => LS.set('oly2_sessions', list.slice(-1500));
 
     // Eski "olympus_past_workouts" kayıtları + yeni seanslar: takvim/ısı haritası için tek kaynak
     O2.activityDays = () => {
         const set = new Set();
         O2.sessions().forEach(s => set.add(s.dayKey));
-        (LS.get('olympus_past_workouts', []) || []).forEach(w => {
+        LS.list('olympus_past_workouts').forEach(w => {
             const d = O2.parseDate(w.date);
             if (d) set.add(O2.dayKey(d));
         });

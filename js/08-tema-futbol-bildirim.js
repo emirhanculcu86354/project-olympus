@@ -308,6 +308,7 @@ function renderMatchHistory() {
 
 // ANLIK GERİ SAYIM MOTORU (HER SANİYE GÜNCELLENİR)
 setInterval(() => {
+    if (document.hidden) return;
     document.querySelectorAll('.match-countdown').forEach(el => {
         const targetStr = el.getAttribute('data-target');
         if (!targetStr) return;
