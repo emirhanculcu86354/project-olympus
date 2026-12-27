@@ -36,6 +36,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         CAPPluginMethod(name: "sprintStop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speakQueue", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speakStop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareFile", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "probe", returnType: CAPPluginReturnPromise)
     ]
 
@@ -430,6 +431,22 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         if utterance === queue.last { notifyListeners("spokenEnd", data: [:]) }
     }
 
+    // MARK: Paylaş (rapor PDF'i: Dosyalar, WhatsApp, Yazdır…)
+    @objc func shareFile(_ call: CAPPluginCall) {
+        guard let data = Data(base64Encoded: call.getString("data") ?? ""), !data.isEmpty else { return call.reject("Dosya boş") }
+        let name = (call.getString("name") ?? "rapor.pdf").replacingOccurrences(of: "/", with: "-")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        do { try data.write(to: url, options: .atomic) } catch { return call.reject("Dosya yazılamadı") }
+        DispatchQueue.main.async {
+            guard let root = self.bridge?.viewController else { return call.reject("Ekran yok") }
+            let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+            sheet.popoverPresentationController?.sourceView = root.view
+            sheet.popoverPresentationController?.sourceRect = CGRect(x: root.view.bounds.midX, y: root.view.bounds.maxY - 60, width: 1, height: 1)
+            sheet.completionWithItemsHandler = { _, done, _, _ in call.resolve(["done": done]) }
+            root.present(sheet, animated: true)
+        }
+    }
+
     // MARK: Canlı antrenman
     private var restRefresh: Task<Void, Never>?
 
@@ -443,6 +460,8 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
             restSec: call.getInt("restSec") ?? 90, restStart: until == nil ? nil : (date("restStart") ?? Date()), restUntil: until,
             next: call.getString("next") ?? "", nextSets: max(1, call.getInt("nextSets") ?? 1), nextLoad: call.getString("nextLoad") ?? ""
         )
+        // Kilit ekranından tamamlanan setin dinlenme bildirimi de seçilen sesle gelsin ("" = sessiz)
+        if let sound = call.getString("sound") { UserDefaults.standard.set(sound, forKey: "restSound") }
         let title = call.getString("title") ?? "Antrenman", started = date("startedAt") ?? Date()
         // Dinlenme bitince içerik "eskimiş" sayılır; ekran o anda set görünümüne geçer
         let content = ActivityContent(state: state, staleDate: until)

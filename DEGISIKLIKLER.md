@@ -1,3 +1,11 @@
+# Ana ekran düzenleme, haftalık rapor, sesler ve yeni ayarlar — 2026-12-27 (v113)
+
+- **Ana ekranı düzenle** (`js/64`): karta basılı tut ya da "Düzenle"ye dokun; sürükleyerek sırala, eksiyle gizle, artıyla ekle. `renderToday` içindeki `<!--s:ad-->` işaretleri bölümleri belirler, düzen `oly2_settings.home`da durur ve buluta eşitlenir. Sade görünüm artık varsayılan.
+- **Haftalık rapor** (`js/65`): dört sayfa (özet, güç, hareket ve uyku, koç notu). Seçilen gün (Pazar 18:00 sonrası ya da Pazartesi) ilk açılışta tam ekran gelir, PDF olarak iner ya da paylaşılır, aynı içerik e-postayla gider. Koç notu Gemini anahtarı varsa yapay zekâdan, yoksa kayıtlardan çıkarılır.
+- **Bildirim sesleri**: 7 seçenek, hatırlatıcı ve dinlenme için ayrı (`assets/sesler`, `scripts/ses-uret.py`).
+- **Ayarlar** (`js/66`): gruplu, kendiliğinden kaydeden ekran; alt ekranlardan geri dönülür.
+- **Hareket**: egzersiz süresi artık telefonun saydığı yürüme/koşu ile salon seansının toplamı. Kestirme rehberi kısaldı, "uygulama açılınca" otomasyonuna geçti.
+
 # Hız, Koşularım ve Sade görünüm — 2026-12-27 (v112)
 
 - **Hız:** antrenman geçmişi her çizimde yüze yakın kez çözümleniyordu, artık değişince bir kez (`LS.list`). 4 kat yavaşlatılmış işlemcide Bugün ~600 → ~60 ms, Profil ~450 → ~50 ms. Açılışta görünmeyen modüllerin 66 dış isteği 3'e indi (`loading="lazy"`), oyun müzikleri ancak oyunda yüklenir.

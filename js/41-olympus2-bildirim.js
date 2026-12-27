@@ -27,7 +27,7 @@
         const r = {
             workout: false, workoutTime: '18:00', academy: false, academyTime: '20:30',
             routine: false, routineLead: 5, meals: false, water: false, sleep: false,
-            briefing: true, briefingTime: '07:30', review: true, alerts: true,
+            briefing: true, briefingTime: '07:30', review: true, alerts: true, weekly: true,
             quiet: true, quietFrom: '23:30', quietTo: '07:00',
             mail: false, push: false, mailUrl: '',
             ...(LS.get('oly2_reminders', {}) || {})
@@ -36,7 +36,7 @@
         return r;
     };
     const saveSettings = (r) => LS.set('oly2_reminders', r);
-    const anyOn = (r) => ['workout', 'academy', 'routine', 'meals', 'water', 'sleep', 'briefing', 'review', 'alerts'].some(k => r[k]);
+    const anyOn = (r) => ['workout', 'academy', 'routine', 'meals', 'water', 'sleep', 'briefing', 'review', 'alerts', 'weekly'].some(k => r[k]);
     // Bildirim üzerindeki hızlı kayıt düğmesi türü (Android)
     const actionType = (a) => /^flowdone:/.test(a) ? 'OLY_DONE' : /^mealdone:/.test(a) ? 'OLY_MEAL' : a === 'water' ? 'OLY_WATER' : undefined;
     const webActions = (a) => /^flowdone:/.test(a) ? [{ action: 'q:' + a, title: 'Tamamlandı ✓' }] : /^mealdone:/.test(a) ? [{ action: 'q:' + a, title: 'Yedim ✓' }] : a === 'water' ? [{ action: 'q:water250', title: '+250 ml 💧' }] : [];
@@ -103,7 +103,7 @@
     // ==========================================
     const numId = (s) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 10000 + (Math.abs(h) % 2000000000); };
     // iPhone'da ses dosyası verilmeyen yerel bildirim sessiz gelir (ios/App/App/olympus.wav)
-    const IOS_SOUND = () => O2.isIOSApp && O2.isIOSApp() ? { sound: 'olympus.wav' } : {};
+    const IOS_SOUND = () => { const f = O2.soundFile ? O2.soundFile('notif') : 'olympus.wav'; return O2.isIOSApp && O2.isIOSApp() && f ? { sound: f } : {}; };
     async function applyAndroid(r, opts) {
         const plugin = LN();
         const perm = await plugin.checkPermissions();
@@ -185,6 +185,7 @@
             if (n.action === 'start' && trainedOn(O2.dayKey())) return;
             const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
             const opt = { body: n.body, icon: 'assets/olympus-training-icon-192.png', badge: 'assets/olympus-training-icon-192.png', tag: n.id, actions: webActions(n.action), data: { action: n.action } };
+            if (O2.playSound && !document.hidden) { opt.silent = true; O2.playSound('notif'); }
             if (reg) reg.showNotification(n.title, opt); else new Notification(n.title, opt);
         }, n.at - Date.now())));
     }
@@ -321,6 +322,7 @@
             ${row('sleep', 'Uyku kaydı', 'Her sabah 09:30')}
             ${row('alerts', 'Akıllı uyarılar', 'Uyku, protein, antrenman arası gibi önemli bir sapma olursa öğlen 12:30')}
             ${row('review', 'Haftalık değerlendirme', 'Pazar 20:00')}
+            ${row('weekly', 'Haftalık raporun hazır', O2.settings().reportDay === 'sun' ? 'Pazar 19:00' : 'Pazartesi 09:00')}
             ${row('quiet', 'Sessiz saatler', 'Bu aralıkta su hatırlatıcısı gelmez', `<div style="display:flex;gap:6px">${time('o2-rem-qf', r.quietFrom)}${time('o2-rem-qt', r.quietTo)}</div>`)}
             <div class="o2-section-head" style="margin-top:18px"><h3>E-posta</h3></div>
             ${row('mail', 'E-posta ile de hatırlat', `Antrenman ve Akademi hatırlatıcıları ${u ? esc(u.email) : 'hesabının e-postasına'} da gelir; sınavlara 30, 7 ve 1 gün kala ayrıca uyarır.`)}

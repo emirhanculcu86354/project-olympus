@@ -52,7 +52,8 @@ enum RestNotice {
         let content = UNMutableNotificationContent()
         content.title = "Dinlenme bitti ⚡"
         content.body = text
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("olympus.wav"))
+        let sound = UserDefaults.standard.string(forKey: "restSound") ?? "olympus.wav"
+        if !sound.isEmpty { content.sound = UNNotificationSound(named: UNNotificationSoundName(sound)) }
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, until.timeIntervalSinceNow), repeats: false)
         try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

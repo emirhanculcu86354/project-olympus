@@ -18,7 +18,7 @@
     };
     O2.LS = LS;
 
-    const DEFAULT_SETTINGS = { program: 'p1', restSec: 90, weeklyMail: true, weeklyTarget: 5, kcalGoal: 600 };
+    const DEFAULT_SETTINGS = { program: 'p1', restSec: 90, weeklyMail: true, weeklyTarget: 5, kcalGoal: 600, sade: true, reportDay: 'mon', reportShow: true };
     O2.settings = () => ({ ...DEFAULT_SETTINGS, ...LS.get('oly2_settings', {}) });
     O2.saveSettings = (patch) => {
         LS.set('oly2_settings', { ...O2.settings(), ...patch });
@@ -523,6 +523,7 @@
 
     // Yeni haftanın ilk açılışında geçen haftanın raporunu bir kez gönder (ayarlardan kapatılabilir)
     O2.maybeSendWeeklyReport = async () => {
+        if (O2.weeklyAuto) return O2.weeklyAuto(); // js/65: raporu ekranda açar ve e-postalar
         if (!O2.settings().weeklyMail) return;
         const thisWeek = O2.isoWeekId();
         if (LS.raw('oly2_last_report_week', '') === thisWeek) return;

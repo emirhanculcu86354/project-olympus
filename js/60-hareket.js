@@ -11,7 +11,7 @@
         const m = JSON.parse(JSON.stringify(all()));
         Object.entries(days).forEach(([k, v]) => {
             const o = m[k] = m[k] || {};
-            ['steps', 'dist', 'floors', 'min', 'kcal'].forEach(f => { if (+v[f] > 0) o[f] = Math.max(o[f] || 0, Math.round(+v[f])); });
+            ['steps', 'dist', 'floors', 'min', 'kcal', 'ex'].forEach(f => { if (+v[f] > 0) o[f] = Math.max(o[f] || 0, Math.round(+v[f])); });
             if (Array.isArray(v.hours) && v.hours.length === 24) o.hours = v.hours.map(x => Math.round(+x) || 0);
         });
         const keep = Object.keys(m).sort().slice(-400);
@@ -20,6 +20,8 @@
     const byDay = (key, k, how) => { const l = LS.list(key).filter(h => { const d = O2.parseDate(h.date); return d && O2.dayKey(d) === k; }).map(h => parseFloat(h.val !== undefined ? h.val : h.weight)).filter(x => x > 0); return !l.length ? 0 : how === 'sum' ? l.reduce((a, b) => a + b, 0) : how === 'max' ? Math.max(...l) : l[l.length - 1]; };
     const kg = () => parseFloat((LS.get('olympus_profile', {}) || {}).w) || 75;
     O2.moveGoals = () => ({ steps: 8000, min: 30, kcal: O2.settings().kcalGoal || 600, ...(LS.get('oly2_move_goals', {}) || {}) });
+    // Telefon yürüme, koşu ve bisikleti kendi sayar, salon seansını saymaz: seans süresi üstüne eklenir. Sağlık'tan gelen egzersiz dakikası (ex) daha büyükse o geçerli.
+    const minutes = (m, ses) => { const sum = (l) => Math.round(l.reduce((a, s) => a + (s.durationSec || 0), 0) / 60), run = ses.filter(s => s.type === 'cardio'); return Math.max(m.ex || 0, sum(ses.filter(s => s.type !== 'cardio')) + Math.max(m.min || 0, sum(run))); };
     O2.moveDay = (k = O2.dayKey()) => {
         const m = all()[k] || {}, ses = O2.sessions().filter(s => s.dayKey === k), run = ses.filter(s => s.type === 'cardio');
         const steps = Math.max(m.steps || 0, Math.round(byDay('olympus_cardio_history', k, 'max'))), runKm = run.reduce((a, s) => a + (s.distanceKm || 0), 0);
@@ -29,7 +31,7 @@
         const real = Math.max(m.kcal || 0, byDay('olympus_active_kcal_history', k, 'sum'));
         const walk = Math.max(0, (m.dist || steps * .7) / 1000 - footKm) * kg() * .5, guess = Math.round(kcalLift + kcalRun + walk);
         return {
-            k, steps, dist, floors: m.floors || 0, hours: m.hours || null, min: Math.max(m.min || 0, Math.round(ses.reduce((a, s) => a + (s.durationSec || 0), 0) / 60)),
+            k, steps, dist, floors: m.floors || 0, hours: m.hours || null, min: minutes(m, ses),
             kcal: Math.round(real >= guess || m.kcal ? real : guess), est: !(real >= guess || m.kcal) && guess > 0,
             sleep: byDay('olympus_sleep_history', k), rhr: byDay('olympus_bpm_history', k), weight: byDay('olympus_history', k), sessions: ses
         };
@@ -89,7 +91,7 @@
             <div class="o2-section-head"><h3>Eğilim</h3><button class="o2-link" onclick="O2.moveSpan()">${view.span === 7 ? 'Son 7 gün' : 'Son 30 gün'}</button></div>
             <div class="o2-chips o2-mv-tabs">${Object.entries(METRICS).map(([k, m]) => `<button class="o2-chip ${k === view.metric ? 'active' : ''}" style="--c:${m[1]}" onclick="O2.moveMetric('${k}')">${m[0]}</button>`).join('')}</div>
             <div class="o2-card" style="margin-top:12px">${chart()}</div>
-            <p class="o2-mv-src">${d.est ? 'Kalori, yürüyüş ve antrenmanlarından tahmin edildi; Kestirmeler\'den aktif kalori gelirse Apple Fitness\'taki değer kullanılır. ' : ''}Adım, mesafe ve kat telefonun sayacından, antrenmanlar Olympus'tan gelir.</p>
+            <p class="o2-mv-src">${d.est ? 'Kalori, yürüyüş ve antrenmanlarından tahmin edildi; Kestirmeler\'den aktif kalori gelirse Apple Fitness\'taki değer kullanılır. ' : ''}Adım, mesafe, kat ve yürüme süresi telefonun sayacından, salon seansları Olympus'tan gelir.</p>
             <div class="o2-grid-2"><button class="o2-btn o2-btn-ghost" onclick="O2.moveGoalSheet()">Hedefler</button><button class="o2-btn o2-btn-ghost" onclick="O2.healthSheet()">Veri kaynağı</button></div>`;
     }
     O2.moveSheet = (day) => {

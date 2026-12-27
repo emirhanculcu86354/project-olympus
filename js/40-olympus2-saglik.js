@@ -58,8 +58,8 @@
         if (!d || !v) return 0;
         let n = 0;
         // Hareket ekranı (js/60): mesafe km ya da metre gelebilir
-        const ok = (x, lo, hi) => +x >= lo && +x <= hi ? +x : 0, extra = { dist: +v.dist > 200 ? ok(v.dist, 1, 2e5) : ok(v.dist, .01, 200) * 1000, min: ok(v.min, 1, 1440), floors: ok(v.floors, 1, 500), kcal: ok(v.kcal, 1, 8000), steps: ok(v.steps, 1, 1e5) };
-        if (O2.moveSave && Object.values(extra).some(Boolean)) { O2.moveSave({ [dayKey]: extra }); n += ['dist', 'min', 'floors'].filter(k => extra[k]).length; }
+        const ok = (x, lo, hi) => +x >= lo && +x <= hi ? +x : 0, extra = { dist: +v.dist > 200 ? ok(v.dist, 1, 2e5) : ok(v.dist, .01, 200) * 1000, ex: ok(v.min, 1, 1440), floors: ok(v.floors, 1, 500), kcal: ok(v.kcal, 1, 8000), steps: ok(v.steps, 1, 1e5) };
+        if (O2.moveSave && Object.values(extra).some(Boolean)) { O2.moveSave({ [dayKey]: extra }); n += ['dist', 'ex', 'floors'].filter(k => extra[k]).length; }
         const put = (key, val, lo, hi) => { if (val >= lo && val <= hi) { upsert(key, d, val); n++; } };
         put('olympus_cardio_history', Math.round(+v.steps), 1, 100000);
         put('olympus_active_kcal_history', Math.round(+v.kcal), 1, 8000);

@@ -274,6 +274,7 @@
                 <h1 class="o2-title">${O2.greeting()},<br><em>${esc(O2.userName())}</em></h1>
             </div>
 
+            <!--s:resume-->
             ${active ? `
             <div class="o2-card o2-card-glow is-tap" onclick="O2.resumeSession()" style="margin-bottom:12px;">
                 <div class="o2-coach">
@@ -283,7 +284,9 @@
                 </div>
             </div>` : ''}
 
+            <!--s:briefing-->
             ${O2.briefingCard ? O2.briefingCard() : ''}
+            <!--s:readiness-->
             <div class="o2-card o2-card-glow o2-readiness">
                 ${O2.ring({ pct: r.score / 100, size: 132, stroke: 12, center: `<strong>${r.score}</strong><span>HAZIRLIK</span>` })}
                 <div>
@@ -295,35 +298,48 @@
                 </div>
             </div>
 
+            <!--s:move-->
             ${O2.moveCard ? O2.moveCard() : ''}
 
+            <!--s:rings-->
             <div class="o2-grid-3" style="margin-top:12px;">
                 ${miniRing(water.amount / water.goal, 'var(--o2-blue)', 'drop', `${O2.fmtNum(water.amount / 1000, 1)} L`, `/ ${O2.fmtNum(water.goal / 1000, 1)} L su`, "O2.quickWater()")}
                 ${miniRing(todayKcal / settings.kcalGoal, 'var(--o2-orange)', 'flame', `${O2.fmtNum(todayKcal)}`, 'kcal hareket', "O2.moveSheet ? O2.moveSheet() : O2.logSheet('kcal')")}
                 ${miniRing(week.sessions / settings.weeklyTarget, 'url(#o2Gold)', 'bolt', `${week.sessions}/${settings.weeklyTarget}`, 'haftalık seans', "O2.go('train')")}
             </div>
 
+            <!--s:tests-->
             ${O2.academyTestsCard ? O2.academyTestsCard() : ''}
+            <!--s:alerts-->
             ${O2.alertsHTML ? O2.alertsHTML(3) : ''}
+            <!--s:review-->
             ${O2.reviewCard ? O2.reviewCard() : ''}
+            <!--s:weather-->
             ${O2.weatherCard ? O2.weatherCard(true) : ''}
 
+            <!--s:session-->
             <div class="o2-section-head"><h3>Bugünün seansı</h3><button class="o2-link" onclick="O2.go('train')">Programı gör</button></div>
             ${O2.missedCard ? O2.missedCard() : ''}
             ${plan.isRest ? restCard(plan, 0) : (doneToday ? doneCard(doneToday) : sessionHero(plan, 0))}
 
+            <!--s:flow-->
             ${O2.flowTodayCard ? O2.flowTodayCard() : ''}
 
+            <!--s:week-->
             <div class="o2-section-head"><h3>Bu hafta</h3><span class="o2-link" style="color:var(--o2-text-3)">${O2.weekStreak() ? `🔥 ${O2.weekStreak()} hafta seri · ` : ''}${week.sessions} seans</span></div>
             <div class="o2-card" style="padding:12px;">${weekStrip()}</div>
+            <!--s:challenges-->
             ${O2.challenges().length ? `<div class="o2-section-head"><h3>Meydan okumalar</h3><button class="o2-link" onclick="O2.go('profile')">Tümü</button></div>${O2.challengeCards(true)}` : ''}
+            <!--s:academy-->
             ${O2.academyCard ? O2.academyCard() : ''}
 
+            <!--s:dilala-->
             ${document.body.classList.contains('dilala-mode') ? `
             <div class="o2-card is-tap o2-dilala-card" onclick="O2.openDilalaSpace()" style="margin-top:12px">
                 <div class="o2-coach"><div class="o2-coach-orb">${I('heart')}</div><div style="flex:1"><h4>Bizim Alanımız</h4><p>Kavuşma sayacı, mektuplar ve anılar</p></div>${I('chev', 'chev')}</div>
             </div>` : ''}
 
+            <!--s:log-->
             <div class="o2-section-head"><h3>Hızlı kayıt</h3><button class="o2-link" onclick="O2.moreLogsSheet()">Tümü</button></div>
             <div class="o2-quick">
                 <button onclick="O2.quickWater()"><i style="background:rgba(90,200,250,.12);color:var(--o2-blue)">${I('drop')}</i>+250 ml</button>
@@ -332,12 +348,15 @@
                 <button onclick="O2.openCardio()"><i style="background:rgba(255,122,69,.12);color:var(--o2-orange)">${I('run')}</i>Kardiyo</button>
             </div>
 
+            <!--s:tasks-->
             <div class="o2-section-head"><h3>Günlük görevler</h3><span class="o2-link" style="color:var(--o2-text-3)">${tasksDone()}</span></div>
             ${tasksCard()}
 
+            <!--s:coach-->
             <div class="o2-section-head"><h3>Oly Koç</h3>${typeof askGeminiAI === 'function' ? `<button class="o2-link" onclick="O2.aiCoach()">Derin analiz</button>` : ''}</div>
             ${coachCard()}
 
+            <!--s:explore-->
             <div class="o2-section-head"><h3>Keşfet</h3></div>
             ${exploreGrid()}
         </div>`;
@@ -788,9 +807,10 @@
             <div class="o2-card">
                 <div class="o2-coach">
                     <div class="o2-coach-orb">${I('mail')}</div>
-                    <div style="flex:1"><h4>Performans raporu e-postası</h4><p>Her yeni haftanın ilk açılışında geçen haftanın özeti e-postana gelir.</p></div>
+                    <div style="flex:1"><h4>Haftanın raporu</h4><p>Grafikler, eksiklerin ve koç notu. Her hafta kendiliğinden açılır, e-postana da gelir.</p></div>
                 </div>
-                <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:14px" onclick="O2.sendReportNow()">${I('mail')}Bu haftanın raporunu şimdi gönder</button>
+                <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:14px" onclick="O2.reportOpen(1)">${I('progress')}Geçen haftanın raporunu aç</button>
+                <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:8px" onclick="O2.reportOpen(0)">Bu haftanın şimdiye kadarı</button>
             </div>
         </div>`;
     }
@@ -1011,78 +1031,6 @@
     // ==========================================
     // ⚙️ AYARLAR
     // ==========================================
-    O2.settingsSheet = () => {
-        const s = O2.settings();
-        const user = typeof auth !== 'undefined' && auth.currentUser;
-        const start = LS.raw('olympus_start_date', O2.dayKey());
-        O2.sheet('Ayarlar', `
-            <div class="o2-coach" style="align-items:center">
-                <div class="o2-avatar" style="width:54px;height:54px"><img src="${esc($('o2-avatar-img').src)}" alt=""></div>
-                <div><h4 style="font-size:17px">${esc((user && user.displayName) || O2.userName())}</h4><p>${esc((user && user.email) || 'Misafir oturumu')}</p></div>
-            </div>
-            <div class="o2-field" style="margin-top:20px"><label>Program başlangıç tarihi</label><input class="o2-input" type="date" id="o2-set-start" value="${esc(start)}"></div>
-            <div class="o2-grid-2">
-                <div class="o2-field"><label>Dinlenme (sn)</label>${stepper('o2-set-rest', s.restSec, 15)}</div>
-                <div class="o2-field"><label>Haftalık hedef</label>${stepper('o2-set-target', s.weeklyTarget, 1)}</div>
-            </div>
-            <div class="o2-toggle-row" style="margin-top:10px" onclick="this.querySelector('.o2-switch').classList.toggle('on')">
-                <div><h5>Haftalık rapor e-postası</h5><p>Her hafta başında performans özetini ${esc((user && user.email) || 'e-postana')} gönderir.</p></div>
-                <span class="o2-switch ${s.weeklyMail ? 'on' : ''}" id="o2-set-mail"></span>
-            </div>
-            <div class="o2-toggle-row" onclick="this.querySelector('.o2-switch').classList.toggle('on')">
-                <div><h5>Sesli koç</h5><p>Antrenmanda dinlenme bitişini, sıradaki seti ve rekorları sesli söyler.</p></div>
-                <span class="o2-switch ${s.voiceCoach ? 'on' : ''}" id="o2-set-voice"></span>
-            </div>
-            <div class="o2-list">
-                <div class="o2-row is-tap" onclick="O2.remindersSheet()"><div class="o2-row-idx">${I('bell')}</div><div class="o2-row-main"><h5>Bildirimler</h5><p>Antrenman, akış, öğün, Akademi, su · telefon + e-posta</p></div>${I('chev', 'chev')}</div>
-                <div class="o2-row is-tap" onclick="O2.geminiKeySheet()"><div class="o2-row-idx">${I('spark')}</div><div class="o2-row-main"><h5>Yapay zekâ anahtarı</h5><p>${localStorage.getItem('OLY_API_KEY') ? 'Kayıtlı' : 'Girilmedi · komisyon ve AI planlar için gerekli'}</p></div>${I('chev', 'chev')}</div>
-                <div class="o2-row is-tap" onclick="O2.goalSheet()"><div class="o2-row-idx">${I('scale')}</div><div class="o2-row-main"><h5>Hedef kilo</h5><p>${s.goalWeight ? `${O2.fmtNum(s.goalWeight, 1)} kg` : 'Belirlenmedi'}</p></div>${I('chev', 'chev')}</div>
-            </div>
-            <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:18px" onclick="O2.saveSettingsSheet()">Kaydet</button>
-
-            ${O2.toggleSade ? `<div class="o2-toggle-row" onclick="O2.toggleSade()">
-                <div><h5>Sade görünüm</h5><p>Bugün'de önemli bölümler üstte, gerisi tek dokunuşta. İlerleme sekmelere ayrılır. Hiçbir şey silinmez.</p></div>
-                <span class="o2-switch ${s.sade ? 'on' : ''}"></span>
-            </div>` : ''}
-
-            ${O2.seasonSettingsHTML()}
-
-            <div class="o2-toggle-row" onclick="O2.toggleDilala()">
-                <div><h5>🌸 Dilala modu</h5><p>Özel program, diyet ve görevler. Açarken şifre sorulur.</p></div>
-                <span class="o2-switch ${document.body.classList.contains('dilala-mode') ? 'on' : ''}"></span>
-            </div>
-
-            <div class="o2-section-head" style="margin-top:26px"><h3>Akademi & veri</h3></div>
-            <div class="o2-list">
-                <div class="o2-row is-tap" onclick="O2.openAcademyHub()"><div class="o2-row-idx">${I('shield')}</div><div class="o2-row-main"><h5>Olympus Akademi</h5><p>TSK · Jandarma · Polis sınav ve mülakat hazırlığı</p></div>${I('chev', 'chev')}</div>
-                <div class="o2-row is-tap" onclick="O2.stravaSheet()"><div class="o2-row-idx">${I('run')}</div><div class="o2-row-main"><h5>Strava geçmişini al</h5><p>Koşuların Olympus antrenman geçmişine eklensin</p></div>${I('chev', 'chev')}</div>
-                ${O2.iosFeaturesSheet ? `<div class="o2-row is-tap" onclick="O2.iosFeaturesSheet()"><div class="o2-row-idx">${I('spark')}</div><div class="o2-row-main"><h5>iPhone özellikleri</h5><p>Face ID kilidi, canlı sayaç, widget, Siri</p></div>${I('chev', 'chev')}</div>` : ''}
-                <div class="o2-row is-tap" onclick="O2.healthSheet()"><div class="o2-row-idx">${I('heart')}</div><div class="o2-row-main"><h5>${O2.healthName ? O2.healthName() : 'Sağlık verileri'}</h5><p>${O2.healthSupported && O2.healthSupported() ? 'Adım, nabız, uyku ve kilo otomatik gelsin' : 'Telefon uygulamasında adım, nabız, uyku'}</p></div>${I('chev', 'chev')}</div>
-                <div class="o2-row is-tap" onclick="O2.backupSheet()"><div class="o2-row-idx">${I('settings')}</div><div class="o2-row-main"><h5>Veri & yedek</h5><p>${user ? 'Bulut yedeği açık · uygulamayı silsen de veriler kalır' : 'Misafir · yedek için giriş yap'}</p></div>${I('chev', 'chev')}</div>
-            </div>
-
-            <div class="o2-section-head" style="margin-top:26px"><h3>Super App</h3></div>
-            <div class="o2-card o2-card-glow is-tap" onclick="O2.openSuperApp()" style="margin-bottom:12px">
-                <div class="o2-coach">
-                    <img src="icon.png" alt="" style="width:46px;height:46px;border-radius:14px;object-fit:cover;flex-shrink:0">
-                    <div style="flex:1"><h4>Project Olympus Super App</h4><p>KPSS, Finans, Garaj, Arcade, Business, OlyScore, OlySocial ve diğer modüller</p></div>
-                    ${I('chev', 'chev')}
-                </div>
-            </div>
-            <div class="o2-field" style="margin-top:4px"><label>Uygulama açılışı</label>
-                <div class="o2-segment">
-                    <button class="${O2.isTrainingHome() ? 'active' : ''}" onclick="O2.formPick(this); O2.setLaunchTarget('training')">Olympus Training</button>
-                    <button class="${O2.isTrainingHome() ? '' : 'active'}" onclick="O2.formPick(this); O2.setLaunchTarget('hub')">Super App</button>
-                </div>
-            </div>
-
-            <div class="o2-section-head" style="margin-top:26px"><h3>Diğer</h3></div>
-            <div class="o2-list">
-                <div class="o2-row is-tap" onclick="O2.openClassic()"><div class="o2-row-idx">${I('grid')}</div><div class="o2-row-main"><h5>Klasik Olympus</h5><p>Önceki tasarıma geç (tüm veriler ortak)</p></div>${I('chev', 'chev')}</div>
-            </div>
-            <p style="margin:22px 0 0;text-align:center;font-size:11px;color:var(--o2-text-3);letter-spacing:.4px">Olympus Training · Project Olympus</p>`);
-    };
-
     // 🔑 Gemini anahtarı: girer girmez küçük bir istekle denenir
     O2.geminiKeySheet = () => {
         const has = !!localStorage.getItem('OLY_API_KEY');
@@ -1105,18 +1053,6 @@
             O2.toast('Yapay zekâ hazır', 'spark');
             if (O2.onGeminiReady) O2.onGeminiReady();
         } catch (e) { msg.textContent = e.message; btn.disabled = false; }
-    };
-
-    O2.saveSettingsSheet = () => {
-        const start = $('o2-set-start').value;
-        if (start) localStorage.setItem('olympus_start_date', start);
-        O2.saveSettings({
-            restSec: O2.clamp(parseInt($('o2-set-rest').value) || 90, 15, 600),
-            weeklyTarget: O2.clamp(parseInt($('o2-set-target').value) || 5, 1, 14),
-            weeklyMail: $('o2-set-mail').classList.contains('on'),
-            voiceCoach: $('o2-set-voice').classList.contains('on')
-        });
-        O2.closeSheet(); O2.render(); O2.toast('Ayarlar kaydedildi', 'settings');
     };
 
     // Eski Akademi ekranına giden bütün yollar yeni Akademi'yi açar

@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		26B29FC1F5391B2A5F00F988 /* olympus.wav in Resources */ = {isa = PBXBuildFile; fileRef = D3C9C3FD81D30440917C5F29 /* olympus.wav */; };
+		2A01BF8B12A46DC2122522FC /* duduk.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0A88B7AD673545BEA0B194D8 /* duduk.wav */; };
+		2C54736F3BC0BC518F2EA378 /* zafer.wav in Resources */ = {isa = PBXBuildFile; fileRef = F4741360B47CB079CF683FCA /* zafer.wav */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		304D51A5D6D0209E7CD2572C /* OlympusNative.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561BA2A6F6C8C4D0FA6A3B12 /* OlympusNative.swift */; };
 		4CC602E30B22B9AE55FD4108 /* OlympusLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */; };
@@ -21,12 +23,15 @@
 		5B2F9E73BAB82D147EDF3454 /* LiveActivities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A3F8C7E19806C272777328 /* LiveActivities.swift */; };
 		7864B9569101ECE4516AE63E /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D05DA104703B849C105EC /* Plan.swift */; };
 		7A74066EC4D09573FF49F933 /* OlympusIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */; };
+		7BB2C7C453FB47A96846064E /* kristal.wav in Resources */ = {isa = PBXBuildFile; fileRef = 5F8FC8AC9728A0DFE3CBEC65 /* kristal.wav */; };
 		87360C5DD5FFE6FDEAEE0635 /* OlympusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25102B9497DC8934FED85F88 /* OlympusWidget.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		989670F32A99591CB936E275 /* OlympusLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */; };
 		B16CB42BDF6371B95EACCACC /* SprintMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948149A4700C33113A2038D0 /* SprintMeter.swift */; };
 		D397ED5488F4D7ED84930B3E /* OlympusShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FD0EC12527F697730A008 /* OlympusShared.swift */; };
 		DE48533D33B50B8BC2B30514 /* Questions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D86463332F3011033D2408 /* Questions.swift */; };
+		E007502FE0F444B04510EA3C /* gong.wav in Resources */ = {isa = PBXBuildFile; fileRef = CC43ADE5B88DD1591E0ECEEF /* gong.wav */; };
+		E44A53D2AE2654E1109BEB9B /* nabiz.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1C361267FC32F852CD684138 /* nabiz.wav */; };
 		EC0BF4BE7F1447F0621F2585 /* OlympusWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6A31F69D96EEDDA6BBBE6746 /* OlympusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F7FC429EC34493199854D27D /* OlympusShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FD0EC12527F697730A008 /* OlympusShared.swift */; };
 /* End PBXBuildFile section */
@@ -56,6 +61,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0A88B7AD673545BEA0B194D8 /* duduk.wav */ = {isa = PBXFileReference; includeInIndex = 1; name = duduk.wav; path = ../../../assets/sesler/duduk.wav; sourceTree = "<group>"; };
+		1C361267FC32F852CD684138 /* nabiz.wav */ = {isa = PBXFileReference; includeInIndex = 1; name = nabiz.wav; path = ../../../assets/sesler/nabiz.wav; sourceTree = "<group>"; };
 		25102B9497DC8934FED85F88 /* OlympusWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusWidget.swift; sourceTree = "<group>"; };
 		275D05DA104703B849C105EC /* Plan.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Plan.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -69,6 +76,7 @@
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		55A3F8C7E19806C272777328 /* LiveActivities.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivities.swift; sourceTree = "<group>"; };
 		561BA2A6F6C8C4D0FA6A3B12 /* OlympusNative.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusNative.swift; sourceTree = "<group>"; };
+		5F8FC8AC9728A0DFE3CBEC65 /* kristal.wav */ = {isa = PBXFileReference; includeInIndex = 1; name = kristal.wav; path = ../../../assets/sesler/kristal.wav; sourceTree = "<group>"; };
 		61BFAB2231D9CDCD60A1AF67 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusLive.swift; sourceTree = "<group>"; };
 		6A31F69D96EEDDA6BBBE6746 /* OlympusWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OlympusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -77,9 +85,11 @@
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		C1D86463332F3011033D2408 /* Questions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Questions.swift; sourceTree = "<group>"; };
+		CC43ADE5B88DD1591E0ECEEF /* gong.wav */ = {isa = PBXFileReference; includeInIndex = 1; name = gong.wav; path = ../../../assets/sesler/gong.wav; sourceTree = "<group>"; };
 		CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusIntents.swift; sourceTree = "<group>"; };
 		D3C9C3FD81D30440917C5F29 /* olympus.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = olympus.wav; sourceTree = "<group>"; };
 		DE2FD0EC12527F697730A008 /* OlympusShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusShared.swift; sourceTree = "<group>"; };
+		F4741360B47CB079CF683FCA /* zafer.wav */ = {isa = PBXFileReference; includeInIndex = 1; name = zafer.wav; path = ../../../assets/sesler/zafer.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,6 +148,11 @@
 				CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */,
 				D3C9C3FD81D30440917C5F29 /* olympus.wav */,
 				948149A4700C33113A2038D0 /* SprintMeter.swift */,
+				5F8FC8AC9728A0DFE3CBEC65 /* kristal.wav */,
+				F4741360B47CB079CF683FCA /* zafer.wav */,
+				1C361267FC32F852CD684138 /* nabiz.wav */,
+				CC43ADE5B88DD1591E0ECEEF /* gong.wav */,
+				0A88B7AD673545BEA0B194D8 /* duduk.wav */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -273,6 +288,11 @@
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
 				26B29FC1F5391B2A5F00F988 /* olympus.wav in Resources */,
+				7BB2C7C453FB47A96846064E /* kristal.wav in Resources */,
+				2C54736F3BC0BC518F2EA378 /* zafer.wav in Resources */,
+				E44A53D2AE2654E1109BEB9B /* nabiz.wav in Resources */,
+				E007502FE0F444B04510EA3C /* gong.wav in Resources */,
+				2A01BF8B12A46DC2122522FC /* duduk.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

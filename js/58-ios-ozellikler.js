@@ -54,7 +54,7 @@
         let perm = await quiet(LN.checkPermissions());
         if (perm && /^prompt/.test(perm.display)) perm = await quiet(LN.requestPermissions());
         // Uygulama açıkken sayaç kendi sesini verip bunu iptal eder; o yüzden bir saniye pay var
-        if (perm && perm.display === 'granted' && restAt === until && until > Date.now()) await quiet(LN.schedule({ notifications: [{ id: REST_ID, title: 'Dinlenme bitti ⚡', body: text, schedule: { at: new Date(until + 1000) }, sound: 'olympus.wav', extra: { action: '' } }] }));
+        if (perm && perm.display === 'granted' && restAt === until && until > Date.now()) await quiet(LN.schedule({ notifications: [{ id: REST_ID, title: 'Dinlenme bitti ⚡', body: text, schedule: { at: new Date(until + 1000) }, ...(O2.soundFile('rest') ? { sound: O2.soundFile('rest') } : {}), extra: { action: '' } }] }));
     }
     O2.onSession = (S) => {
         if (!S || S.endedAt) {
@@ -71,7 +71,7 @@
         const at = Math.min(ex.sets.length, doneIn(ex) + 1), after = S.exercises.slice(S.exercises.indexOf(ex) + 1).find(e => doneIn(e) < e.sets.length);
         const state = {
             title: String(S.title).split(':').pop().trim(), startedAt: S.startedAt, exercise: ex.name, setNo: at, setCount: ex.sets.length, load: load(ex, at - 1),
-            done: S.exercises.reduce((a, e) => a + doneIn(e), 0), total: count(S.exercises), restSec: O2.settings().restSec,
+            done: S.exercises.reduce((a, e) => a + doneIn(e), 0), total: count(S.exercises), restSec: O2.settings().restSec, sound: O2.soundFile('rest'),
             // Süperset sırası kilit ekranından yürütülemez: sıradaki hareket gönderilmez
             next: after && !ex.ss && !after.ss ? after.name : '', nextSets: after ? after.sets.length : 1, nextLoad: after ? load(after, doneIn(after)) : ''
         };
@@ -224,25 +224,28 @@
         const last = LS.get('oly2_health_shortcut', 0);
         O2.sheet('Hareket ve sağlık verisi', `
             <div class="o2-toggle-row" onclick="O2.toggleIosSteps()"><div><h5>Hareketim otomatik gelsin</h5><p>Adım, mesafe, kat ve yürüme süresini iPhone'un kendi sayacından okur. Kurulum gerekmez, bir kez izin sorulur.</p></div><span class="o2-switch ${prefs().steps ? 'on' : ''}"></span></div>
-            <p style="margin:16px 2px 0;font-size:14px;line-height:1.6;color:var(--o2-text-2)">Apple Fitness'taki <b>aktif kaloriyi</b> birebir almak için aşağıdaki kestirmeyi bir kez kur. Uyku, nabız ve kiloyu Bugün ekranından elle de girebilirsin.${last ? ` <b>Son aktarım: ${new Date(last).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</b>` : ''}</p>
-            <div class="o2-section-head"><h3>Kestirme ile (Apple Sağlık'taki değerler)</h3></div>
+            <div class="o2-section-head"><h3>Hangi veri nereden geliyor?</h3></div>
+            <div class="o2-card" style="padding:4px 16px"><div class="o2-list">${[
+                ['Adım, mesafe, kat', 'Telefonun sayacı', 'Kendiliğinden'],
+                ['Egzersiz', 'Yürüme, koşu ve bisiklet telefondan; salon seansı Olympus\'tan', 'Kendiliğinden'],
+                ['Hareket (kcal)', 'Adımların, kilon ve seanslarından hesaplanır', 'Tahmini'],
+                ['Sağlık\'taki kalori, uyku, nabız', 'Aşağıdaki kestirmeyle', 'Bir kez kurulur']
+            ].map(([a, b, c]) => `<div class="o2-row"><div class="o2-row-main"><h5>${a}</h5><p style="white-space:normal">${b}</p></div><div class="o2-row-end">${c}</div></div>`).join('')}</div></div>
+            ${last ? `<p style="margin:12px 2px 0;font-size:14px;color:var(--o2-text-2)"><b>Son Sağlık aktarımı: ${new Date(last).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</b></p>` : ''}
+            <div class="o2-section-head"><h3>1. Kestirmeyi kur</h3></div>
             ${steps([
-                ['Kestirmeler uygulamasını aç', 'Sağ üstteki + işaretine dokun. Boş bir kestirme açılır.'],
-                ['Arama kutusuna "Sağlık" yaz', '"Sağlık Örneklerini Bul" eylemine dokun. Ekrana bir kutu eklenir.'],
-                ['Kutudaki filtreleri ayarla', '"Tür" yanındaki değere dokunup Adımlar\'ı seç. "Başlangıç Tarihi" satırını "bugün" yap.'],
-                ['Aramaya "Olympus" yaz', '"Sağlık verisi gönder" eylemine dokun. İlk kutunun altına eklenir.'],
-                ['Kutudaki "Adım" alanına dokun', 'Klavyenin üstünde beliren "Sağlık Örnekleri" değişkenini seç. Alanları görmüyorsan kutudaki oka dokun.'],
-                ['Sağ alttaki ▶ düğmesine bas', 'Sağlık izni sorulursa İzin Ver. "Olympus\'a 1 değer gönderildi" yazmalı.'],
-                ['Olympus\'u aç', 'Birkaç saniye içinde "sağlık verisi eklendi" bildirimi çıkar.']
+                ['Kestirmeler → sağ üstteki +', 'Boş bir kestirme açılır. Adını "Olympus Sağlık" yap.'],
+                ['"Sağlık Örneklerini Bul" ekle', 'Aramaya "Sağlık" yaz, eyleme dokun. Türü <b>Aktif Enerji</b> yap, Başlangıç Tarihi "bugün" olsun.'],
+                ['"Sağlık verisi gönder" ekle', 'Aramaya "Olympus" yaz. Kutudaki oku açıp <b>Aktif kalori</b> alanına dokun, klavyenin üstündeki "Sağlık Örnekleri"ni seç.'],
+                ['▶ düğmesine bas', 'İzin sorulursa hepsine İzin Ver. "Olympus\'a 1 değer gönderildi" yazmalı.']
             ])}
-            <p style="margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--o2-text-2)"><b>Adım iki katı görünüyorsa</b> telefon ve saat ayrı ayrı sayıyordur: 3. adımda "Filtre Ekle" ile Kaynak olarak yalnız birini seç.</p>
-            <div class="o2-section-head" style="margin-top:22px"><h3>Her gün kendiliğinden</h3></div>
+            <p style="margin:12px 2px 0;font-size:14px;line-height:1.55;color:var(--o2-text-2)"><b>Uyku, nabız ve egzersiz için</b> 2. adımı aynı kestirmede tekrarla, türü değiştir (Uyku, Dinlenme Kalp Atış Hızı, Egzersiz Dakikası) ve gönderme kutusunda kendi alanına bağla. Gönderme kutusu en altta kalsın. Sağlık uygulamasında o veri yoksa kestirme de getiremez; saatinin verisi için Huawei Health\'in Apple Sağlık\'a yazmasına izin vermelisin.</p>
+            <div class="o2-section-head" style="margin-top:22px"><h3>2. Her açılışta kendiliğinden gelsin</h3></div>
             ${steps([
-                ['Kestirmeler → alttaki Otomasyon', '+ → Günün Saati → örneğin 22:00 → Her Gün'],
-                ['"Hemen Çalıştır"ı seç', 'Böylece her akşam onay sormaz.'],
-                ['Az önceki kestirmeni seç', 'Telefon o saatte kilitliyse Sağlık verisi okunamayabilir; telefonu kullandığın bir saat seç.']
+                ['Kestirmeler → Otomasyon → +', '"Uygulama"yı seç, listeden <b>Olympus Training</b>\'i işaretle, "Açıldığında" kalsın.'],
+                ['"Hemen Çalıştır"ı seç', 'Böylece her seferinde onay sormaz.'],
+                ['"Olympus Sağlık" kestirmesini seç', 'Olympus\'u her açtığında veriler birkaç saniye içinde güncellenir. Telefon o an açık olduğundan kilit sorunu da olmaz.']
             ])}
-            <p style="margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--o2-text-2)"><b>Kalori ve diğerleri:</b> aynı kestirmenin en üstüne yeni bir "Sağlık Örneklerini Bul" ekle, Tür olarak <b>Aktif Enerji</b> seç, tarihini bugün yap; sonra "Sağlık verisi gönder" kutusundaki <b>Aktif kalori</b> alanına onu bağla. Egzersiz dakikası, yürüme mesafesi, nabız ve kilo için de aynısını yapabilirsin. Gelen her şey Bugün → Hareket kartında görünür.</p>
             <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:16px" onclick="location.href='shortcuts://create-shortcut'">Kestirmeler'i aç</button>
             <button class="o2-link" style="display:block;margin:14px auto 0" onclick="O2.healthConnect()">Doğrudan bağlan (ücretli geliştirici hesabı)</button>`);
     };
@@ -250,13 +253,14 @@
     document.addEventListener('DOMContentLoaded', () => {
         lock();
         if (!O2.activeSession || !O2.activeSession()) quiet(N.endWorkout()); // yarıda kapanmış uygulamadan kalan sayaç
-        if (typeof auth !== 'undefined') auth.onAuthStateChanged(u => { if (u) setTimeout(() => { inbox(); syncSteps(); }, 4000); }); // bulut eşitlemesinden sonra
+        if (typeof auth !== 'undefined') auth.onAuthStateChanged(u => { if (u) [4000, 12000].forEach(t => setTimeout(() => { inbox(); syncSteps(); }, t)); }); // bulut eşitlemesinden sonra
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) { hiddenAt = Date.now(); return; }
             if (hiddenAt && Date.now() - hiddenAt > 60000) lock(); else ask();
             if (onPos) drain();
             syncSteps();
             inbox();
+            [5000, 12000].forEach(t => setTimeout(inbox, t)); // "uygulama açılınca" otomasyonu birkaç saniye sürer
             setTimeout(inbox, 1500); // simge kısayolu, uygulama öne geldikten hemen sonra yazılır
         });
     });
