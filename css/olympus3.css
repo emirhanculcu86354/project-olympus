@@ -360,3 +360,12 @@ body.light-mode .modal { background: rgba(60, 52, 32, .4) !important; }
 .o2-today-n { flex: 0 0 52px; height: 52px; display: flex; align-items: baseline; justify-content: center; line-height: 52px; border-radius: 16px; background: color-mix(in srgb, var(--acad) 15%, transparent); color: var(--acad); }
 .o2-today-n strong { font-size: 22px; font-weight: 800; letter-spacing: -.5px; } .o2-today-n small { font-size: 12px; font-weight: 700; } .o2-today-n svg { width: 24px; height: 24px; align-self: center; }
 .o2-st-foot .o2-btn { min-width: 0; padding-left: 10px; padding-right: 10px; }
+
+/* Dokunma alanı: küçük görünen düğmelerin görünmez kısmı en az 44 piksel */
+.o2 :is(button.o2-link, a.o2-link, button.o2-chip, button.o2-check, .o2-tab-chip) { position: relative; }
+.o2 :is(button.o2-link, a.o2-link)::after { content: ''; position: absolute; inset: -14px -10px; }
+.o2 button.o2-chip::after { content: ''; position: absolute; inset: -8px -2px; }
+.o2 button.o2-check::after { content: ''; position: absolute; inset: -7px; }
+.o2-btn svg { flex-shrink: 0; }
+.o2 button.o2-icon-btn { position: relative; } .o2 button.o2-icon-btn::after { content: ''; position: absolute; inset: -6px; }
+
