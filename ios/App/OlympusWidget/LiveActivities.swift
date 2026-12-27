@@ -62,8 +62,10 @@ private struct WorkoutButtons: View {
     var body: some View {
         HStack(spacing: 8) {
             if w.resting {
+                // Süre bitince iOS bu görünümü geç yenileyebilir; set tamamlama o yüzden dinlenirken de durur
                 Button(intent: ExtendRestIntent()) { Pill(text: "+15 sn") }
-                Button(intent: SkipRestIntent()) { Pill(text: "Atla", symbol: "forward.fill", filled: true) }
+                Button(intent: SkipRestIntent()) { Pill(text: "Atla") }
+                if w.canComplete { Button(intent: CompleteSetIntent()) { Pill(text: "Set tamam", filled: true) } }
             } else if w.canComplete {
                 Button(intent: CompleteSetIntent()) { Pill(text: "Set tamam", symbol: "checkmark", filled: true) }
             } else {

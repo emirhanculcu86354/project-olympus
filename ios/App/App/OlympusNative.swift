@@ -431,6 +431,8 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
     }
 
     // MARK: Canlı antrenman
+    private var restRefresh: Task<Void, Never>?
+
     @objc func showWorkout(_ call: CAPPluginCall) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return call.resolve(["shown": false]) }
         func date(_ key: String) -> Date? { call.getDouble(key).map { Date(timeIntervalSince1970: $0 / 1000) } }
@@ -444,6 +446,19 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         let title = call.getString("title") ?? "Antrenman", started = date("startedAt") ?? Date()
         // Dinlenme bitince içerik "eskimiş" sayılır; ekran o anda set görünümüne geçer
         let content = ActivityContent(state: state, staleDate: until)
+        restRefresh?.cancel()
+        if let until, until > Date() {
+            restRefresh = Task {
+                try? await Task.sleep(for: .seconds(until.timeIntervalSinceNow + 0.5))
+                guard !Task.isCancelled else { return }
+                for activity in Activity<WorkoutAttributes>.activities where activity.content.state.restUntil == until {
+                    var ended = activity.content.state
+                    ended.restStart = nil
+                    ended.restUntil = nil
+                    await activity.update(ActivityContent(state: ended, staleDate: nil))
+                }
+            }
+        }
         Task {
             if let current = Activity<WorkoutAttributes>.activities.first(where: { $0.activityState == .active || $0.activityState == .stale }) {
                 await current.update(content)
@@ -459,6 +474,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
     }
 
     @objc func endWorkout(_ call: CAPPluginCall) {
+        restRefresh?.cancel()
         Task {
             for activity in Activity<WorkoutAttributes>.activities { await activity.end(nil, dismissalPolicy: .immediate) }
             call.resolve()
