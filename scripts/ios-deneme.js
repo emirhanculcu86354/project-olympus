@@ -13,10 +13,11 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         O2.startSession(o);
         await wait(500);
         const S = O2.activeSession();
-log('canli', await N.showWorkout({ title: 'İtme (Push)', exercise: 'Bench Press', setNo: 2, setCount: 4, load: '82,5 kg × 8', done: 5, total: 28, restSec: 90, startedAt: S.startedAt, restStart: Date.now(), restUntil: Date.now() + 90000, next: 'Incline DB Press', nextSets: 4, nextLoad: '30 kg × 10' }));
+log('canli', await N.showWorkout({ title: 'İtme (Push)', exercise: 'Bench Press', setNo: 2, setCount: 4, load: '82,5 kg × 8', done: 5, total: 28, restSec: 90, startedAt: S.startedAt, restStart: Date.now(), restUntil: Date.now() + 25000, next: 'Incline DB Press', nextSets: 4, nextLoad: '30 kg × 10' }));
         // Eklentiyi arayüzü atlayarak ölç: her satır, son sorgudan beri gelen ham noktalar
         let all = [], tur = 0;
         const al = async (ad) => { const r = await N.takePoints(); all.push(...r.points); log('konum ' + ad, { yeni: r.points.length, toplam: all.length, hata: r.error, red: r.denied, son: r.points.slice(-1)[0] || null }); };
+        await N.sprintArm(); await N.sprintStart({ target: 400, factor: 1, start: Date.now() }); log('mesafe', await N.sprintState()); await N.sprintStop();
         log('adim', await N.steps({ days: 7 }));
         let sozler = 0; N.addListener('spoken', () => sozler++);
         await N.speakQueue({ items: [{ text: 'Bir', after: 1 }, { text: 'İki', after: 1 }, { text: 'Üç', after: 1 }] });

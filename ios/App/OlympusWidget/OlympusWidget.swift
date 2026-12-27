@@ -284,7 +284,7 @@ struct ActionsProvider: TimelineProvider {
 
 struct ActionsWidget: Widget {
     private let items: [(String, String, String, Color)] = [
-        ("start", "Antrenman", "dumbbell.fill", gold), ("run", "Koşu", "figure.run", .green), ("listen", "Dinle", "headphones", .purple), ("kamp", "Kamp", "tent.fill", ember)
+        ("start", "Antrenman", "dumbbell.fill", gold), ("run", "Koşu", "figure.run", .green), ("sprint", "400 m", "stopwatch.fill", sky), ("kamp", "Kamp", "tent.fill", ember)
     ]
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "OlympusActions", provider: ActionsProvider()) { _ in
@@ -302,7 +302,7 @@ struct ActionsWidget: Widget {
             .containerBackground(ink, for: .widget)
         }
         .configurationDisplayName("Hızlı işlemler")
-        .description("Antrenman, koşu, sesli çalışma ve kamp")
+        .description("Antrenman, koşu, 400 metre ve kamp")
         .supportedFamilies([.systemMedium])
     }
 }

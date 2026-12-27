@@ -165,7 +165,7 @@
     // 📒 SEANS KAYITLARI
     // ==========================================
     O2.sessions = () => LS.get('oly2_sessions', []);
-    O2.saveSessions = (list) => LS.set('oly2_sessions', list.slice(-300));
+    O2.saveSessions = (list) => LS.set('oly2_sessions', list.slice(-1500));
 
     // Eski "olympus_past_workouts" kayıtları + yeni seanslar: takvim/ısı haritası için tek kaynak
     O2.activityDays = () => {

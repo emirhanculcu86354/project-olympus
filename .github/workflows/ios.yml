@@ -74,6 +74,11 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             ARCHS=arm64 build | grep -E "error:|BUILD|^\*\*" || exit 1
+      - name: Mesafe ölçer (Swift) hesabını dene
+        run: |
+          mkdir sd && cp ios/App/App/SprintMeter.swift sd/ && cp scripts/sprint-deneme.swift sd/main.swift
+          swiftc -o sd/deneme sd/SprintMeter.swift sd/main.swift
+          a=$(sd/deneme); b=$(node scripts/sprint-deneme.js); echo "DENEME swift $a"; echo "DENEME js    $b"; test "$a" = "$b"
       - name: Aç ve görüntüle
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/App.app

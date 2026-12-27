@@ -446,6 +446,7 @@
                 <div><h5>${esc(ev.name)}</h5><p>${head}</p></div>
                 <div class="o2-acad-ev-val" style="color:${tone}"><strong>${l ? fmtVal(ev, l.v) : '—'}</strong><small>${sc === null ? 'kayıt yok' : `${sc} puan${sc < passPts(n) ? ' · baraj altı' : ''}`}</small></div>
             </div>
+            ${ev.id === 'run400' && O2.sprintOpen ? `<button class="o2-link o2-acad-ev-measure" onclick="O2.sprintOpen(400)">${I('run')}GPS ile ölç, 400 metrede kendisi dursun</button>` : ''}
             ${trackOf(st).test === 'fyt' ? `<button class="o2-link o2-acad-ev-measure" onclick="O2.acadStopwatch('${ev.id}')">${I(ev.unit === 'sn' ? 'clock' : 'bolt')}${ev.unit === 'sn' ? 'Kronometreyle ölç' : `${(ev.dur || 60) / 60} dakika say`}</button>` : ''}
             <div class="o2-bar" style="margin-top:8px"><i data-w="${sc || 0}%" style="width:0;background:${tone}"></i></div>
             ${next || (b !== null && l && b !== l.v) ? `<p class="o2-acad-ev-best">${next ? `Sonraki: ${fmtVal(ev, next.v)}${ev.unit === 'sn' ? '' : ' tekrar'} → ${next.pts} puan` : ''}${next && b !== null && l && b !== l.v ? ' · ' : ''}${b !== null && l && b !== l.v ? `En iyi: ${fmtVal(ev, b)}` : ''}</p>` : ''}

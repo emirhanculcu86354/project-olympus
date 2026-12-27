@@ -1,3 +1,10 @@
+# Hareket, 400 metre ve Strava — 2026-12-27 (v111)
+
+- **Hareket** (`js/60`, `css/hareket.css`): Bugün kartı ve ayrıntı ekranı; adım, kalori, mesafe, egzersiz, kat, uyku, nabız, kilo, saatlik adım, 7/30 günlük grafik, günlük hedefler. iPhone sayacından mesafe, kat ve yürüme süresi de gelir. Kalori Sağlık'tan gelmediyse tahmindir ve öyle yazar.
+- **Mesafe koşusu** (`js/61`, `SprintMeter.swift`): 100 m - 5 km; hedefte süre kendisi durur. GPS'in Doppler hızı toplanır, geçiş anı ara değerle bulunur, "çizgiye göre ayarla" ile telefona uydurulur. 400 m derecesi Akademi testine yazılır. JS ve Swift hesabı bulutta karşılaştırılır.
+- **Strava** (`js/62`): activities.csv, GPX, TCX ve .gz dosyalarından geçmiş alınır. API Haziran 2026'dan beri Strava aboneliği istediği için kullanılmadı.
+- Antrenman geçmişi sınırı 300'den 1500 kayda çıktı.
+
 # Kamp ve canlı ekranlar — 2026-12-27 (v110)
 
 - **Kamp** baştan yapıldı (`js/09-kamp.js`, `css/kamp.css`): gerçek güneş saatine göre değişen sahne, sefer ve hedef havası, akıllı çanta, işaretli rota ve dönüş yönü, fotoğraflı el yazısı defter, kamp ateşi, SOS ışığı, el kitabı. Eski kayıt anahtarları aynı.

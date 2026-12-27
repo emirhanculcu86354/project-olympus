@@ -1,4 +1,5 @@
 import ActivityKit
+import AudioToolbox
 import AVFoundation
 import Capacitor
 import CoreLocation
@@ -29,6 +30,10 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "steps", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "sprintArm", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "sprintStart", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "sprintState", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "sprintStop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speakQueue", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "speakStop", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "probe", returnType: CAPPluginReturnPromise)
@@ -103,6 +108,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
     @objc func startTrack(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             self.points = []
+            self.sprintArmed = false
             self.denied = false
             self.lastError = 0
             let m = self.manager ?? CLLocationManager()
@@ -193,6 +199,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        if sprintArmed { return locations.forEach(measureSprint) }
         locations.forEach(measure)
         lastError = 0
         points.append(contentsOf: locations.filter { $0.horizontalAccuracy >= 0 })
@@ -206,8 +213,29 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
     }
 
-    // MARK: Adım sayacı (telefonun kendi sayacı son 7 günü tutar)
+    // MARK: Hareket (telefonun kendi sayacı son 7 günü tutar; Sağlık yetkisi istemez)
     private let pedometer = CMPedometer()
+    private let motion = CMMotionActivityManager()
+
+    private func pedometerData(_ from: Date, _ to: Date) async -> CMPedometerData? {
+        await withCheckedContinuation { done in
+            pedometer.queryPedometerData(from: from, to: to) { data, _ in done.resume(returning: data) }
+        }
+    }
+
+    /// Yürüme, koşma ve bisiklet dakikaları
+    private func activeMinutes(_ from: Date, _ to: Date) async -> Int {
+        guard CMMotionActivityManager.isActivityAvailable() else { return 0 }
+        let list: [CMMotionActivity] = await withCheckedContinuation { done in
+            motion.queryActivityStarting(from: from, to: to, to: .main) { items, _ in done.resume(returning: items ?? []) }
+        }
+        var seconds = 0.0
+        for (i, a) in list.enumerated() where (a.walking || a.running || a.cycling) && a.confidence != .low {
+            let end = i + 1 < list.count ? list[i + 1].startDate : to
+            seconds += min(3 * 3600, max(0, end.timeIntervalSince(a.startDate)))
+        }
+        return Int(seconds / 60)
+    }
 
     @objc func steps(_ call: CAPPluginCall) {
         guard CMPedometer.isStepCountingAvailable() else { return call.resolve(["available": false]) }
@@ -222,15 +250,123 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
             for back in 0..<count {
                 guard let start = calendar.date(byAdding: .day, value: -back, to: today),
                       let next = calendar.date(byAdding: .day, value: 1, to: start) else { continue }
-                let steps: Int? = await withCheckedContinuation { done in
-                    self.pedometer.queryPedometerData(from: start, to: min(next, now)) { data, _ in done.resume(returning: data?.numberOfSteps.intValue) }
-                }
+                let end = min(next, now), data = await self.pedometerData(start, end)
                 // Bugün okunamıyorsa izin yoktur; eski günlerin boş olması olağan
-                if steps == nil && back == 0 { return call.resolve(["available": true]) }
-                if let steps, steps > 0 { days.append(["day": format.string(from: start), "steps": steps]) }
+                if data == nil && back == 0 { return call.resolve(["available": true]) }
+                guard let data, data.numberOfSteps.intValue > 0 else { continue }
+                var day: JSObject = ["day": format.string(from: start), "steps": data.numberOfSteps.intValue, "dist": data.distance?.doubleValue ?? 0, "floors": data.floorsAscended?.intValue ?? 0]
+                day["min"] = await self.activeMinutes(start, end)
+                if back < 2 {
+                    var hours = [Int](repeating: 0, count: 24)
+                    for h in 0..<24 {
+                        guard let a = calendar.date(byAdding: .hour, value: h, to: start), a < end else { break }
+                        hours[h] = await self.pedometerData(a, min(a.addingTimeInterval(3600), end))?.numberOfSteps.intValue ?? 0
+                    }
+                    day["hours"] = hours
+                }
+                days.append(day)
             }
             call.resolve(["available": true, "days": days])
         }
+    }
+
+    // MARK: Mesafe koşusu (hedefte kendisi durur; ekran kapalıyken de)
+    private var sprint: SprintMeter?
+    private var sprintAcc = -1.0
+    private var sprintArmed = false
+    private var spokenSplits = 0
+
+    @objc func sprintArm(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let m = self.manager ?? CLLocationManager()
+            self.manager = m
+            m.delegate = self
+            m.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+            m.distanceFilter = kCLDistanceFilterNone
+            m.activityType = .fitness
+            m.pausesLocationUpdatesAutomatically = false
+            m.allowsBackgroundLocationUpdates = true
+            self.denied = m.authorizationStatus == .denied || m.authorizationStatus == .restricted
+            if m.authorizationStatus == .notDetermined { m.requestWhenInUseAuthorization() }
+            self.sprint = nil
+            self.sprintAcc = -1
+            self.sprintArmed = true
+            m.startUpdatingLocation()
+            call.resolve()
+        }
+    }
+
+    @objc func sprintStart(_ call: CAPPluginCall) {
+        let target = call.getDouble("target") ?? 400, factor = call.getDouble("factor") ?? 1, start = (call.getDouble("start") ?? Date().timeIntervalSince1970 * 1000) / 1000
+        DispatchQueue.main.async {
+            self.sprint = SprintMeter(target: target, factor: factor, start: start)
+            self.spokenSplits = 0
+            let at = Date(timeIntervalSince1970: start)
+            self.track = .init(meters: 0, speed: 0, timerStart: at, paused: false, elapsed: 0)
+            self.shownAt = .distantPast
+            self.beginTrackActivity(title: "\(Int(target)) metre", symbol: "figure.run", showsSpeed: false)
+            // Geri sayım ve başlangıç sesi ekran kapansa da gelir
+            self.announce("Hazır", after: 0)
+            DispatchQueue.main.asyncAfter(deadline: .now() + max(0, at.timeIntervalSinceNow)) { if self.sprint != nil { self.announce("Başla", after: 0) } }
+            call.resolve()
+        }
+    }
+
+    @objc func sprintState(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            call.resolve(["acc": self.sprintAcc, "denied": self.denied, "meters": self.sprint?.meters ?? 0, "splits": self.sprint?.splits ?? [], "finish": self.sprint?.finish ?? 0])
+        }
+    }
+
+    @objc func sprintStop(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.sprintArmed = false
+            self.sprint = nil
+            self.track = nil
+            self.manager?.stopUpdatingLocation()
+            self.manager?.allowsBackgroundLocationUpdates = false
+            Task { for a in Activity<TrackAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) } }
+            call.resolve()
+        }
+    }
+
+    private func spoken(_ seconds: Double) -> String {
+        let m = Int(seconds) / 60, s = Int(seconds) % 60, tenth = Int(seconds * 10) % 10
+        return (m > 0 ? "\(m) dakika " : "") + "\(s) nokta \(tenth) saniye"
+    }
+
+    private func measureSprint(_ p: CLLocation) {
+        sprintAcc = p.horizontalAccuracy
+        guard var s = sprint, s.finish == nil else { return }
+        s.add(.init(t: p.timestamp.timeIntervalSince1970, lat: p.coordinate.latitude, lon: p.coordinate.longitude, acc: p.horizontalAccuracy, speed: p.speed, speedAcc: p.speedAccuracy))
+        sprint = s
+        track?.meters = s.meters
+        track?.speed = max(0, p.speed)
+        if let finish = s.finish {
+            track?.paused = true
+            track?.elapsed = finish
+            showTrack()
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+            announce("Bitti. \(Int(s.target)) metre. \(spoken(finish))", after: 0)
+        } else {
+            // 400 metrede 200'ü, uzun mesafede her 500 metreyi söyler
+            let every = s.target <= 800 ? 2 : 5
+            if s.splits.count > spokenSplits, s.splits.count % every == 0, let t = s.splits.last { announce("\(s.splits.count * 100) metre. \(spoken(t))", after: 0) }
+            if Date().timeIntervalSince(shownAt) >= 4 { showTrack() }
+        }
+        spokenSplits = s.splits.count
+    }
+
+    private var announcer = AVSpeechSynthesizer()
+    private func announce(_ text: String, after: Double) {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .voicePrompt, options: [.duckOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        let u = AVSpeechUtterance(string: text)
+        u.voice = AVSpeechSynthesisVoice(language: "tr-TR")
+        u.preUtteranceDelay = after
+        announcer.stopSpeaking(at: .immediate)
+        announcer.speak(u)
     }
 
     // MARK: Sesli çalışma (ekran kapalıyken de sürer: UIBackgroundModes → audio)

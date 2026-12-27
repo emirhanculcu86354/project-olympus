@@ -52,7 +52,7 @@
 		</dict>
 	</array>
 	<key>NSMotionUsageDescription</key>
-	<string>Günlük adımlarını hazırlık skoruna katmak için telefonun adım sayacı okunur.</string>
+	<string>Adım, mesafe, kat ve yürüme süreni göstermek için telefonun hareket sayacı okunur.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Uygulama kilidini Face ID ile açmak için.</string>
 	<key>NSSupportsLiveActivities</key>

@@ -11,6 +11,9 @@ struct SendHealthIntent: AppIntent {
     @Parameter(title: "Uyku") var sleep: [Double]?
     @Parameter(title: "Aktif kalori") var calories: [Double]?
     @Parameter(title: "Kilo") var weight: [Double]?
+    @Parameter(title: "Mesafe (km)") var distance: [Double]?
+    @Parameter(title: "Egzersiz dakikası") var exercise: [Double]?
+    @Parameter(title: "Çıkılan kat") var floors: [Double]?
 
     static var parameterSummary: some ParameterSummary {
         Summary("Olympus'a sağlık verisi gönder") {
@@ -19,6 +22,9 @@ struct SendHealthIntent: AppIntent {
             \.$sleep
             \.$calories
             \.$weight
+            \.$distance
+            \.$exercise
+            \.$floors
         }
     }
 
@@ -26,7 +32,8 @@ struct SendHealthIntent: AppIntent {
         // Kestirmeler tek değer de, "Sağlık Örnekleri" listesinin tamamını da verebilir
         let values: [String: Double?] = [
             "steps": steps?.reduce(0, +), "rhr": heartRate?.last, "sleep": sleep?.reduce(0, +),
-            "kcal": calories?.reduce(0, +), "weight": weight?.last
+            "kcal": calories?.reduce(0, +), "weight": weight?.last,
+            "dist": distance?.reduce(0, +), "min": exercise?.reduce(0, +), "floors": floors?.reduce(0, +)
         ]
         let filled = values.compactMapValues { $0 }.filter { $0.value > 0 }
         guard !filled.isEmpty else { return .result(dialog: "Gönderilecek değer yok") }
@@ -54,10 +61,24 @@ struct StartWorkoutIntent: AppIntent {
 }
 
 @available(iOS 17.0, *)
+struct SprintIntent: AppIntent {
+    static var title: LocalizedStringResource = "Mesafe koşusu"
+    static var description = IntentDescription("400 metre gibi bir mesafede süreyi kendisi durduran ölçümü açar.")
+    static var openAppWhenRun = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        Inbox.update { $0["action"] = "sprint" }
+        return .result()
+    }
+}
+
+@available(iOS 17.0, *)
 struct OlympusShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: AddWaterIntent(), phrases: ["\(.applicationName) su ekle"], shortTitle: "Su ekle", systemImageName: "drop.fill")
         AppShortcut(intent: StartWorkoutIntent(), phrases: ["\(.applicationName) antrenmanı başlat"], shortTitle: "Antrenmanı başlat", systemImageName: "dumbbell.fill")
         AppShortcut(intent: SendHealthIntent(), phrases: ["\(.applicationName) sağlık verisi gönder"], shortTitle: "Sağlık verisi gönder", systemImageName: "heart.fill")
+        AppShortcut(intent: SprintIntent(), phrases: ["\(.applicationName) dört yüz metre"], shortTitle: "Mesafe koşusu", systemImageName: "figure.run")
     }
 }

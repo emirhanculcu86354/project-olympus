@@ -262,7 +262,7 @@
         const water = O2.water();
         const week = O2.weekStats(0);
         const settings = O2.settings();
-        const todayKcal = kcalToday();
+        const todayKcal = O2.moveDay ? O2.moveDay().kcal : kcalToday();
         const active = O2.activeSession && O2.activeSession();
         const doneToday = O2.sessions().filter(s => s.dayKey === O2.dayKey() && s.type !== 'cardio').pop();
 
@@ -294,9 +294,11 @@
                 </div>
             </div>
 
+            ${O2.moveCard ? O2.moveCard() : ''}
+
             <div class="o2-grid-3" style="margin-top:12px;">
                 ${miniRing(water.amount / water.goal, 'var(--o2-blue)', 'drop', `${O2.fmtNum(water.amount / 1000, 1)} L`, `/ ${O2.fmtNum(water.goal / 1000, 1)} L su`, "O2.quickWater()")}
-                ${miniRing(todayKcal / settings.kcalGoal, 'var(--o2-orange)', 'flame', `${O2.fmtNum(todayKcal)}`, 'kcal hareket', "O2.logSheet('kcal')")}
+                ${miniRing(todayKcal / settings.kcalGoal, 'var(--o2-orange)', 'flame', `${O2.fmtNum(todayKcal)}`, 'kcal hareket', "O2.moveSheet ? O2.moveSheet() : O2.logSheet('kcal')")}
                 ${miniRing(week.sessions / settings.weeklyTarget, 'url(#o2Gold)', 'bolt', `${week.sessions}/${settings.weeklyTarget}`, 'haftalık seans', "O2.go('train')")}
             </div>
 
@@ -1047,6 +1049,7 @@
             <div class="o2-section-head" style="margin-top:26px"><h3>Akademi & veri</h3></div>
             <div class="o2-list">
                 <div class="o2-row is-tap" onclick="O2.openAcademyHub()"><div class="o2-row-idx">${I('shield')}</div><div class="o2-row-main"><h5>Olympus Akademi</h5><p>TSK · Jandarma · Polis sınav ve mülakat hazırlığı</p></div>${I('chev', 'chev')}</div>
+                <div class="o2-row is-tap" onclick="O2.stravaSheet()"><div class="o2-row-idx">${I('run')}</div><div class="o2-row-main"><h5>Strava geçmişini al</h5><p>Koşuların Olympus antrenman geçmişine eklensin</p></div>${I('chev', 'chev')}</div>
                 ${O2.iosFeaturesSheet ? `<div class="o2-row is-tap" onclick="O2.iosFeaturesSheet()"><div class="o2-row-idx">${I('spark')}</div><div class="o2-row-main"><h5>iPhone özellikleri</h5><p>Face ID kilidi, canlı sayaç, widget, Siri</p></div>${I('chev', 'chev')}</div>` : ''}
                 <div class="o2-row is-tap" onclick="O2.healthSheet()"><div class="o2-row-idx">${I('heart')}</div><div class="o2-row-main"><h5>${O2.healthName ? O2.healthName() : 'Sağlık verileri'}</h5><p>${O2.healthSupported && O2.healthSupported() ? 'Adım, nabız, uyku ve kilo otomatik gelsin' : 'Telefon uygulamasında adım, nabız, uyku'}</p></div>${I('chev', 'chev')}</div>
                 <div class="o2-row is-tap" onclick="O2.backupSheet()"><div class="o2-row-idx">${I('settings')}</div><div class="o2-row-main"><h5>Veri & yedek</h5><p>${user ? 'Bulut yedeği açık · uygulamayı silsen de veriler kalır' : 'Misafir · yedek için giriş yap'}</p></div>${I('chev', 'chev')}</div>

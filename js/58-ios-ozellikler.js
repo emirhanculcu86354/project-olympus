@@ -121,6 +121,8 @@
         else if (name === 'today') O2.acadPractice(false, 'today');
         else if (name === 'listen') O2.acadListen();
         else if (name === 'run') O2.openCardio();
+        else if (name === 'sprint') O2.sprintOpen();
+        else if (name === 'move') O2.moveSheet();
     };
 
     // ---------- Kestirmeler, Siri ve widget'tan gelenler ----------
@@ -152,21 +154,26 @@
         const res = await quiet(N.steps({ days: 7 }));
         if (!res || !res.days) return 0;
         stepsAt = Date.now();
+        const days = {};
+        res.days.forEach(d => { days[d.day] = d; });
+        const before = localStorage.getItem('olympus_move_days');
+        O2.moveSave(days);
+        const n = localStorage.getItem('olympus_move_days') !== before ? 1 : 0;
+        // Adım meydan okumaları ve hazırlık skoru eski listeyi okur
         const saved = LS.get('olympus_cardio_history', []) || [];
-        let n = 0;
-        // Saatten ya da elle daha yüksek bir değer geldiyse ona dokunma
-        res.days.forEach(d => { const tr = O2.parseDate(d.day).toLocaleDateString('tr-TR'), old = Math.max(0, ...saved.filter(x => x.date === tr).map(x => +x.val || 0)); if (d.steps > old) n += O2.healthApply(d.day, { steps: d.steps }); });
+        res.days.forEach(d => { const tr = O2.parseDate(d.day).toLocaleDateString('tr-TR'), old = Math.max(0, ...saved.filter(x => x.date === tr).map(x => +x.val || 0)); if (d.steps > old) O2.healthApply(d.day, { steps: d.steps }); });
         if (n && O2.ui && ['today', 'progress'].includes(O2.ui.tab) && !O2.isSheetOpen()) O2.render();
         return n;
     }
-    O2.toggleIosSteps = async () => {
+    O2.iosSyncMove = () => syncSteps(true);
+    O2.toggleIosSteps = async (stay) => {
         if (prefs().steps) { setPref({ steps: false }); return O2.healthSheet(); }
         const res = await quiet(N.steps({ days: 7 }));
         if (!res || !res.days) { O2.toast(res && res.available === false ? 'Bu cihazda adım sayacı yok' : 'İzin verilmedi · Ayarlar → Olympus Training → Hareket ve Fitness', 'run'); return; }
         setPref({ steps: true });
-        const n = await syncSteps(true);
-        O2.healthSheet();
-        O2.toast(n ? 'Adımların geldi' : 'Adım sayacı bağlandı', 'run');
+        await syncSteps(true);
+        if (stay) O2.render(); else O2.healthSheet();
+        O2.toast('Son 7 günün hareketi geldi', 'run');
     };
 
     // ---------- Face ID kilidi (ekran perdesi; verileri şifrelemez) ----------
@@ -215,10 +222,10 @@
     };
     O2.healthSheet = () => {
         const last = LS.get('oly2_health_shortcut', 0);
-        O2.sheet('Apple Sağlık', `
-            <div class="o2-toggle-row" onclick="O2.toggleIosSteps()"><div><h5>Adımlar otomatik gelsin</h5><p>iPhone'un kendi adım sayacını okur. Kurulum gerekmez, bir kez izin sorulur. Saatin saydığı adımları içermez.</p></div><span class="o2-switch ${prefs().steps ? 'on' : ''}"></span></div>
-            <p style="margin:16px 2px 0;font-size:14px;line-height:1.6;color:var(--o2-text-2)">Uyku, nabız ve kiloyu Bugün ekranından elle girebilirsin. Saatinden kendiliğinden gelmelerini istersen aşağıdaki kestirmeyi bir kez kur.${last ? ` <b>Son aktarım: ${new Date(last).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</b>` : ''}</p>
-            <div class="o2-section-head"><h3>Kestirme ile (saat dahil)</h3></div>
+        O2.sheet('Hareket ve sağlık verisi', `
+            <div class="o2-toggle-row" onclick="O2.toggleIosSteps()"><div><h5>Hareketim otomatik gelsin</h5><p>Adım, mesafe, kat ve yürüme süresini iPhone'un kendi sayacından okur. Kurulum gerekmez, bir kez izin sorulur.</p></div><span class="o2-switch ${prefs().steps ? 'on' : ''}"></span></div>
+            <p style="margin:16px 2px 0;font-size:14px;line-height:1.6;color:var(--o2-text-2)">Apple Fitness'taki <b>aktif kaloriyi</b> birebir almak için aşağıdaki kestirmeyi bir kez kur. Uyku, nabız ve kiloyu Bugün ekranından elle de girebilirsin.${last ? ` <b>Son aktarım: ${new Date(last).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</b>` : ''}</p>
+            <div class="o2-section-head"><h3>Kestirme ile (Apple Sağlık'taki değerler)</h3></div>
             ${steps([
                 ['Kestirmeler uygulamasını aç', 'Sağ üstteki + işaretine dokun. Boş bir kestirme açılır.'],
                 ['Arama kutusuna "Sağlık" yaz', '"Sağlık Örneklerini Bul" eylemine dokun. Ekrana bir kutu eklenir.'],
@@ -235,7 +242,7 @@
                 ['"Hemen Çalıştır"ı seç', 'Böylece her akşam onay sormaz.'],
                 ['Az önceki kestirmeni seç', 'Telefon o saatte kilitliyse Sağlık verisi okunamayabilir; telefonu kullandığın bir saat seç.']
             ])}
-            <p style="margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--o2-text-2)">Uyku, nabız ve kilo için aynı kestirmeye yeni bir "Sağlık Örneklerini Bul" ekleyip (Tür: Dinlenme Kalp Atış Hızı, Ağırlık…) "Sağlık verisi gönder" kutusundaki ilgili alana bağla. Uykuyu elle girmek daha kolaydır.</p>
+            <p style="margin:12px 2px 0;font-size:13px;line-height:1.55;color:var(--o2-text-2)"><b>Kalori ve diğerleri:</b> aynı kestirmenin en üstüne yeni bir "Sağlık Örneklerini Bul" ekle, Tür olarak <b>Aktif Enerji</b> seç, tarihini bugün yap; sonra "Sağlık verisi gönder" kutusundaki <b>Aktif kalori</b> alanına onu bağla. Egzersiz dakikası, yürüme mesafesi, nabız ve kilo için de aynısını yapabilirsin. Gelen her şey Bugün → Hareket kartında görünür.</p>
             <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:16px" onclick="location.href='shortcuts://create-shortcut'">Kestirmeler'i aç</button>
             <button class="o2-link" style="display:block;margin:14px auto 0" onclick="O2.healthConnect()">Doğrudan bağlan (ücretli geliştirici hesabı)</button>`);
     };

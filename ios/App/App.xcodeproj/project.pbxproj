@@ -24,6 +24,7 @@
 		87360C5DD5FFE6FDEAEE0635 /* OlympusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25102B9497DC8934FED85F88 /* OlympusWidget.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		989670F32A99591CB936E275 /* OlympusLive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */; };
+		B16CB42BDF6371B95EACCACC /* SprintMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948149A4700C33113A2038D0 /* SprintMeter.swift */; };
 		D397ED5488F4D7ED84930B3E /* OlympusShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FD0EC12527F697730A008 /* OlympusShared.swift */; };
 		DE48533D33B50B8BC2B30514 /* Questions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D86463332F3011033D2408 /* Questions.swift */; };
 		EC0BF4BE7F1447F0621F2585 /* OlympusWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6A31F69D96EEDDA6BBBE6746 /* OlympusWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -72,6 +73,7 @@
 		69BBBE6B1CEC451107F09FFB /* OlympusLive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OlympusLive.swift; sourceTree = "<group>"; };
 		6A31F69D96EEDDA6BBBE6746 /* OlympusWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OlympusWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7DB26B7767C03154EEC55476 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		948149A4700C33113A2038D0 /* SprintMeter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SprintMeter.swift; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		C1D86463332F3011033D2408 /* Questions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Questions.swift; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 				561BA2A6F6C8C4D0FA6A3B12 /* OlympusNative.swift */,
 				CFC6086AC64CB69E84158C87 /* OlympusIntents.swift */,
 				D3C9C3FD81D30440917C5F29 /* olympus.wav */,
+				948149A4700C33113A2038D0 /* SprintMeter.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -293,6 +296,7 @@
 				7A74066EC4D09573FF49F933 /* OlympusIntents.swift in Sources */,
 				F7FC429EC34493199854D27D /* OlympusShared.swift in Sources */,
 				989670F32A99591CB936E275 /* OlympusLive.swift in Sources */,
+				B16CB42BDF6371B95EACCACC /* SprintMeter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

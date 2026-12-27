@@ -43,6 +43,7 @@
                     <b>${v.label}</b>
                 </button>`).join('')}
             </div>
+            ${O2.sprintOpen ? `<div class="o2-card is-tap o2-sp-entry" onclick="O2.sprintOpen()"><strong>400<small>m</small></strong><div class="o2-row-main"><h4>Mesafe koşusu</h4><p>Mesafe dolunca süre kendisi durur</p></div>${I('chev', 'chev')}</div>` : ''}
             ${O2.weatherCard ? O2.weatherCard() : ''}
             ${O2.indoorListHTML ? O2.indoorListHTML() : ''}
             ${recent.length ? `<div class="o2-section-head" style="margin-top:22px"><h3>Son kardiyolar</h3></div>
@@ -51,7 +52,8 @@
                     <div class="o2-row-idx" style="color:${KINDS[s.kind] ? KINDS[s.kind].color : 'var(--o2-gold)'}">${I('run')}</div>
                     <div class="o2-row-main"><h5>${esc(s.title)}</h5><p>${O2.prettyDate(s.dayKey)} · ${O2.fmtClock(s.durationSec)}</p></div>
                     <div class="o2-row-end"><strong>${s.distanceKm ? O2.fmtNum(s.distanceKm, 2) : O2.fmtNum(s.kcal)}</strong>${s.distanceKm ? 'km' : 'kcal'}</div>
-                </div>`).join('')}</div>` : ''}`);
+                </div>`).join('')}</div>` : ''}
+            ${O2.stravaSheet ? `<button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:16px" onclick="O2.stravaSheet()">Strava geçmişini al</button>` : ''}`);
     };
 
     // ==========================================
@@ -259,7 +261,8 @@
                 const best = Math.min(...s.splits);
                 return `<div class="o2-row"><div class="o2-row-idx">${i + 1}</div><div class="o2-row-main"><div class="o2-bar" style="height:7px"><i style="width:${Math.round(best / sec * 100)}%;background:${sec === best ? 'var(--o2-gold-grad)' : k.color}"></i></div></div><div class="o2-row-end"><strong>${O2.fmtPace(sec)}</strong></div></div>`;
             }).join('')}</div>` : ''}
-            <p style="margin:14px 0 0;font-size:12px;color:var(--o2-text-3)">${O2.fmtNum(s.kcal)} kcal · ${O2.prettyDate(s.dayKey)}</p>`;
+            ${s.sprint && s.laps && s.laps.length > 1 ? `<div class="o2-section-head"><h3>100 metre araları</h3></div><div class="o2-list">${s.laps.map((t, i) => `<div class="o2-row"><div class="o2-row-main"><h5>${(i + 1) * 100} m</h5></div><div class="o2-row-end"><strong>${O2.fmtNum(t - (s.laps[i - 1] || 0), 1)}</strong>sn</div></div>`).join('')}</div>` : ''}
+            <p style="margin:14px 0 0;font-size:12px;color:var(--o2-text-3)">${s.sprint ? `Derece ${O2.fmtNum(s.timeSec, 1)} sn · ` : ''}${s.src === 'strava' ? 'Strava\'dan · ' : ''}${O2.fmtNum(s.kcal)} kcal · ${O2.prettyDate(s.dayKey)}</p>`;
     };
 
     // ==========================================
