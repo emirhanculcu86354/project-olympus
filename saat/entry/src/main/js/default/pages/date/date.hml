@@ -1,0 +1,9 @@
+<div class="page" onswipe="onSwipe">
+    <text class="t">Mülakat tarihi</text>
+    <div class="row">
+        <picker-view class="p" type="text" range="{{ days }}" selected="{{ d }}" onchange="setDay"></picker-view>
+        <picker-view class="m" type="text" range="{{ months }}" selected="{{ m }}" onchange="setMonth"></picker-view>
+        <picker-view class="p" type="text" range="{{ years }}" selected="{{ y }}" onchange="setYear"></picker-view>
+    </div>
+    <input class="ok" type="button" value="Kaydet" onclick="done"></input>
+</div>

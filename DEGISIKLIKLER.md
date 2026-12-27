@@ -1,3 +1,61 @@
+# Ana ekran düzenleme, haftalık rapor, sesler ve yeni ayarlar — 2026-12-27 (v113)
+
+- **Ana ekranı düzenle** (`js/64`): karta basılı tut ya da "Düzenle"ye dokun; sürükleyerek sırala, eksiyle gizle, artıyla ekle. `renderToday` içindeki `<!--s:ad-->` işaretleri bölümleri belirler, düzen `oly2_settings.home`da durur ve buluta eşitlenir. Sade görünüm artık varsayılan.
+- **Haftalık rapor** (`js/65`): dört sayfa (özet, güç, hareket ve uyku, koç notu). Seçilen gün (Pazar 18:00 sonrası ya da Pazartesi) ilk açılışta tam ekran gelir, PDF olarak iner ya da paylaşılır, aynı içerik e-postayla gider. Koç notu Gemini anahtarı varsa yapay zekâdan, yoksa kayıtlardan çıkarılır.
+- **Bildirim sesleri**: 7 seçenek, hatırlatıcı ve dinlenme için ayrı (`assets/sesler`, `scripts/ses-uret.py`).
+- **Ayarlar** (`js/66`): gruplu, kendiliğinden kaydeden ekran; alt ekranlardan geri dönülür.
+- **Hareket**: egzersiz süresi artık telefonun saydığı yürüme/koşu ile salon seansının toplamı. Kestirme rehberi kısaldı, "uygulama açılınca" otomasyonuna geçti.
+
+# Hız, Koşularım ve Sade görünüm — 2026-12-27 (v112)
+
+- **Hız:** antrenman geçmişi her çizimde yüze yakın kez çözümleniyordu, artık değişince bir kez (`LS.list`). 4 kat yavaşlatılmış işlemcide Bugün ~600 → ~60 ms, Profil ~450 → ~50 ms. Açılışta görünmeyen modüllerin 66 dış isteği 3'e indi (`loading="lazy"`), oyun müzikleri ancak oyunda yüklenir.
+- **Koşularım** (`js/63`): haftalık, aylık, yıllık kilometre, 12 hafta grafiği, en iyi dereceler, bütün geçmiş.
+- **Sade görünüm** (`js/64`, varsayılan kapalı): Bugün'ü yeniden sıralar, İlerleme'yi sekmelere ayırır, uzun ızgaraları kısaltır. Hiçbir bölüm silinmez; kapatılınca sayfa aynen eski hâlindedir.
+- iPhone: sesli koç açıksa koşuda her kilometre süresiyle okunur (ekran kapalıyken de).
+
+# Hareket, 400 metre ve Strava — 2026-12-27 (v111)
+
+- **Hareket** (`js/60`, `css/hareket.css`): Bugün kartı ve ayrıntı ekranı; adım, kalori, mesafe, egzersiz, kat, uyku, nabız, kilo, saatlik adım, 7/30 günlük grafik, günlük hedefler. iPhone sayacından mesafe, kat ve yürüme süresi de gelir. Kalori Sağlık'tan gelmediyse tahmindir ve öyle yazar.
+- **Mesafe koşusu** (`js/61`, `SprintMeter.swift`): 100 m - 5 km; hedefte süre kendisi durur. GPS'in Doppler hızı toplanır, geçiş anı ara değerle bulunur, "çizgiye göre ayarla" ile telefona uydurulur. 400 m derecesi Akademi testine yazılır. JS ve Swift hesabı bulutta karşılaştırılır.
+- **Strava** (`js/62`): activities.csv, GPX, TCX ve .gz dosyalarından geçmiş alınır. API Haziran 2026'dan beri Strava aboneliği istediği için kullanılmadı.
+- Antrenman geçmişi sınırı 300'den 1500 kayda çıktı.
+
+# Kamp ve canlı ekranlar — 2026-12-27 (v110)
+
+- **Kamp** baştan yapıldı (`js/09-kamp.js`, `css/kamp.css`): gerçek güneş saatine göre değişen sahne, sefer ve hedef havası, akıllı çanta, işaretli rota ve dönüş yönü, fotoğraflı el yazısı defter, kamp ateşi, SOS ışığı, el kitabı. Eski kayıt anahtarları aynı.
+- Bildirim sesi: `ios/App/App/olympus.wav` (iPhone, dosya verilmeyen bildirimi sessiz gösteriyordu).
+- Dinamik Ada ve kilit ekranı yeniden: set tamamla, dinlenmeyi atla, +15 sn düğmeleri; koşu ve keşifte canlı mesafe ve tempo.
+- Altı widget: Bugün, Haftalık program, Mülakat sayacı, Günün sorusu, Hızlı işlemler, Kamp sayacı.
+- Telefon paketinde yazı tipleri de içeride. iPhone uygulaması artık iOS 17 ister.
+
+# Mülakat ve tam ekran — 2026-12-27
+
+- **157 yeni mülakat sorusu** (`js/59`); hedef başına 132-155 soru. "Bugünün soruları": aralıklı tekrar (1, 3, 7, 16, 35 gün). "Sesli çalışma": soruyu okur, bekler, örnek cevabı okur; iPhone uygulamasında ekran kapalıyken de.
+- iPhone uygulaması tam ekran (üst siyah şerit yalnız PWA'da kaldı).
+- Adımlar iPhone'un kendi sayacından (CMPedometer), Sağlık yetkisi olmadan. Kestirme rehberi ayrıntılandı.
+- Simgeye basılı tutunca kısayollar. Hazır kestirme dosyası denenip bırakıldı: Apple imza için iCloud girişi istiyor.
+
+# iPhone özellikleri — 2026-12-26
+
+- `ios/App/App/OlympusNative.swift` + `js/58-ios-ozellikler.js`: titreşim, ekran kapalıyken koşu, Face ID kilidi, canlı antrenman sayacı ve dinlenme bildirimi.
+- `ios/App/OlympusWidget/`: "Bugün" widget'ı ve Dinamik Ada. Ücretsiz hesapta ortak depo olmadığından widget bilgilerini kendi ayarından alır.
+- Kestirmeler ve Siri: su ekle, antrenmanı başlat, sağlık verisi gönder.
+- Bulut denemesinde Dinamik Ada görüldü. Konum: sanal iPhone yalnızca ilk noktayı iletiyor (düz CLLocationManager dahil dört ayarda aynı); hareketli ve arka planda takip gerçek telefonda denenmeli.
+
+# Saat uygulaması — 2026-12-26
+
+- `saat/`: Huawei Watch GT 4 için küçük uygulama (antrenman, dinlenme sayacı, su, mülakata kalan gün). `.github/workflows/saat.yml` imzasız derler; imza ve yükleme: `SAAT-KURULUM.md`.
+- Saatten telefona aktarma karekodla: saat `olympus://saat?...` gösterir, iPhone uygulaması onay alıp kaydeder (`js/57-saat.js`).
+- Program değişirse `node scripts/saat-plan.js` saatteki planı yeniler.
+
+# iPhone uygulaması — 2026-12-26 (v109)
+
+- `ios/`: Capacitor iPhone projesi. `.github/workflows/ios.yml` kurulum dosyasını bulut Mac'te üretir; Apple hesabı gerekmez. Kurulum: `IPHONE-KURULUM.md`.
+- Açılıştaki kütüphaneler telefon paketinin içine alındı (Android dahil), internetsiz açılış CDN'e bağlı değil.
+- Firebase'in açılışta Google penceresini beklemesi iPhone uygulamasında kapatıldı; giriş ekranı takılıyordu.
+- Apple Sağlık: adım, aktif kalori, nabız, uyku, kilo. Çakışan uyku dilimleri bir kez sayılır.
+- Yedek ve raporlar iPhone uygulamasında paylaşım sayfasıyla kaydedilir.
+
 # Olympus 3 görünümü ve Mülakat Salonu — 2026-12-26 (v108)
 
 Önceki sürüm: `yedek/2026-12-26-v107` dalı.

@@ -43,15 +43,17 @@
                     <b>${v.label}</b>
                 </button>`).join('')}
             </div>
+            ${O2.sprintOpen ? `<div class="o2-card is-tap o2-sp-entry" onclick="O2.sprintOpen()"><strong>400<small>m</small></strong><div class="o2-row-main"><h4>Mesafe koşusu</h4><p>Mesafe dolunca süre kendisi durur</p></div>${I('chev', 'chev')}</div>` : ''}
             ${O2.weatherCard ? O2.weatherCard() : ''}
             ${O2.indoorListHTML ? O2.indoorListHTML() : ''}
-            ${recent.length ? `<div class="o2-section-head" style="margin-top:22px"><h3>Son kardiyolar</h3></div>
+            ${recent.length ? `<div class="o2-section-head" style="margin-top:22px"><h3>Son kardiyolar</h3>${O2.runSheet ? '<button class="o2-link" onclick="O2.runSheet()">Koşularım</button>' : ''}</div>
             <div class="o2-list">${recent.map(s => `
                 <div class="o2-row is-tap" onclick="O2.sessionSheet('${esc(s.id)}')">
                     <div class="o2-row-idx" style="color:${KINDS[s.kind] ? KINDS[s.kind].color : 'var(--o2-gold)'}">${I('run')}</div>
                     <div class="o2-row-main"><h5>${esc(s.title)}</h5><p>${O2.prettyDate(s.dayKey)} · ${O2.fmtClock(s.durationSec)}</p></div>
                     <div class="o2-row-end"><strong>${s.distanceKm ? O2.fmtNum(s.distanceKm, 2) : O2.fmtNum(s.kcal)}</strong>${s.distanceKm ? 'km' : 'kcal'}</div>
-                </div>`).join('')}</div>` : ''}`);
+                </div>`).join('')}</div>` : ''}
+            ${O2.stravaSheet ? `<button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:16px" onclick="O2.stravaSheet()">Strava geçmişini al</button>` : ''}`);
     };
 
     // ==========================================
@@ -64,7 +66,9 @@
         O2.closeSheet(true);
         C = { id: 'o2c_' + Date.now(), kind, startedAt: Date.now(), movingMs: 0, lastTick: Date.now(), paused: false, distance: 0, route: [], splits: [], lastPoint: null, accuracy: null };
         openLayer();
-        watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
+        // iPhone uygulamasında konum telefon kilitliyken de toplanır (js/58)
+        if (O2.nativeTrack) O2.nativeTrack.start(onPosition, onGeoError, KINDS[kind].label, kind === 'ride');
+        else watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
         O2.haptic([30, 60, 30]);
     };
 
@@ -92,7 +96,8 @@
             if (Math.floor(C.distance / 1000) > Math.floor(before / 1000)) {
                 const km = Math.floor(C.distance / 1000);
                 const prevTotal = C.splits.reduce((a, s) => a + s, 0);
-                C.splits.push(Math.round(C.movingMs / 1000 - prevTotal));
+                // Süre, ölçümün alındığı ana göre: arka planda biriken noktalar sonradan toplu işlenir
+                C.splits.push(Math.max(1, Math.round((C.movingMs + pos.timestamp - C.lastTick) / 1000 - prevTotal)));
                 O2.haptic([60, 80, 60]);
                 O2.toast(`${km}. km · ${O2.fmtPace(C.splits[C.splits.length - 1])}`, 'run');
             }
@@ -169,18 +174,21 @@
         $('o2-c-kcal').textContent = O2.fmtNum(km * bodyWeight() * KINDS[C.kind].kcalPerKgKm);
     }
 
-    O2.cardioTogglePause = () => {
+    O2.cardioTogglePause = async () => {
         if (!C) return;
+        if (O2.nativeTrack) { await O2.nativeTrack.drain(); if (!C) return; }
         C.paused = !C.paused;
         C.lastTick = Date.now();
         if (!C.paused) C.lastPoint = null; // duraklama sırasında yürünen yolu sayma
+        if (O2.nativeTrack) O2.nativeTrack.pause(C.paused, C.movingMs);
         $('o2-c-pause').innerHTML = C.paused ? `${I('play')}Devam et` : `${I('pause')}Duraklat`;
         O2.haptic(20);
     };
 
     O2.isCardioOpen = () => !$('o2-cardio').classList.contains('hidden');
 
-    O2.cardioFinish = () => {
+    O2.cardioFinish = async () => {
+        if (O2.nativeTrack) await O2.nativeTrack.drain();
         if (!C) return closeLayer();
         if (C.distance < 50) {
             if (!confirm('50 metreden kısa bir aktivite kaydedilmez. Kapatılsın mı?')) return;
@@ -217,6 +225,7 @@
     function closeLayer() {
         if (watchId !== null) navigator.geolocation.clearWatch(watchId);
         watchId = null;
+        if (O2.nativeTrack) O2.nativeTrack.stop();
         clearInterval(ticker);
         if (map) { map.remove(); map = null; }
         if (wakeLock) { wakeLock.release().catch(() => { }); wakeLock = null; }
@@ -252,7 +261,8 @@
                 const best = Math.min(...s.splits);
                 return `<div class="o2-row"><div class="o2-row-idx">${i + 1}</div><div class="o2-row-main"><div class="o2-bar" style="height:7px"><i style="width:${Math.round(best / sec * 100)}%;background:${sec === best ? 'var(--o2-gold-grad)' : k.color}"></i></div></div><div class="o2-row-end"><strong>${O2.fmtPace(sec)}</strong></div></div>`;
             }).join('')}</div>` : ''}
-            <p style="margin:14px 0 0;font-size:12px;color:var(--o2-text-3)">${O2.fmtNum(s.kcal)} kcal · ${O2.prettyDate(s.dayKey)}</p>`;
+            ${s.sprint && s.laps && s.laps.length > 1 ? `<div class="o2-section-head"><h3>100 metre araları</h3></div><div class="o2-list">${s.laps.map((t, i) => `<div class="o2-row"><div class="o2-row-main"><h5>${(i + 1) * 100} m</h5></div><div class="o2-row-end"><strong>${O2.fmtNum(t - (s.laps[i - 1] || 0), 1)}</strong>sn</div></div>`).join('')}</div>` : ''}
+            <p style="margin:14px 0 0;font-size:12px;color:var(--o2-text-3)">${s.sprint ? `Derece ${O2.fmtNum(s.timeSec, 1)} sn · ` : ''}${s.src === 'strava' ? 'Strava\'dan · ' : ''}${O2.fmtNum(s.kcal)} kcal · ${O2.prettyDate(s.dayKey)}</p>`;
     };
 
     // ==========================================

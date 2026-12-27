@@ -197,7 +197,7 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webk
 body { font-family: var(--x-font); background: var(--x-bg); }
 #app-content, .full-screen-overlay:not(#racer-screen):not(#camp-book-screen):not(#dilala-special-screen):not(#polaroid-wall-screen), #garage-screen, .modal, .messages-page, #profile-switcher-screen, #oly-ai-wizard-modal, #manual-builder-modal, #new-profile-modal { font-family: var(--x-font); }
 :is(#app-content, .full-screen-overlay, #garage-screen, .modal, .messages-page, #oly-ai-wizard-modal, #manual-builder-modal, #new-profile-modal, #profile-switcher-screen) :is(h1, h2, h3, h4, h5, p, span, strong, b, div, button, input, select, textarea, label, td, th, small, a, li) { font-family: inherit; }
-:is(#camp-book-screen, #polaroid-wall-screen) :is(h1, h2, h3, h4, p, span, div, button, textarea, input) { font-family: revert-layer; }
+#polaroid-wall-screen :is(h1, h2, h3, h4, p, span, div, button, textarea, input) { font-family: revert-layer; }
 
 /* Üst barlar: aynı yükseklik, cam zemin, ince çizgi */
 :is(#business-screen, #kpss-screen, #arcade-screen, #cardio-hub-screen, #garage-screen, #olyos-screen, #minigame-screen) > div:first-of-type,
@@ -346,3 +346,27 @@ body.light-mode #app-content .track-icon { background: rgba(134, 96, 12, .1) !im
 body.light-mode .modal { background: rgba(60, 52, 32, .4) !important; }
 #profile-sec h2, #profile-sec h1 { font-style: normal !important; text-shadow: none !important; letter-spacing: -.5px !important; }
 .checklist-item { background: linear-gradient(180deg, var(--x-surface-2), var(--x-surface)) !important; border: 1px solid var(--x-line) !important; border-radius: 18px !important; box-shadow: none !important; }
+
+/* iPhone uygulama kilidi */
+#ios-lock { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #050506; color: #f5f5f7; font-family: var(--x-font); }
+#ios-lock h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+#ios-lock button { min-height: 50px; padding: 0 28px; border: 0; border-radius: 16px; background: var(--x-gold-grad); color: #171104; font: 800 15px var(--x-font); }
+
+/* iPhone uygulaması tam ekran: PWA için konan üst siyah şerit burada yok, arka plan Dinamik Ada'nın altından devam eder */
+.ios-app body::before { display: none; }
+.o2-today { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 16px 18px; }
+.o2-today + .o2-acad-tools { margin-top: 12px; }
+.o2-today h4 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.2px; } .o2-today p { margin: 3px 0 0; font-size: 13px; color: var(--o2-text-2); }
+.o2-today-n { flex: 0 0 52px; height: 52px; display: flex; align-items: baseline; justify-content: center; line-height: 52px; border-radius: 16px; background: color-mix(in srgb, var(--acad) 15%, transparent); color: var(--acad); }
+.o2-today-n strong { font-size: 22px; font-weight: 800; letter-spacing: -.5px; } .o2-today-n small { font-size: 12px; font-weight: 700; } .o2-today-n svg { width: 24px; height: 24px; align-self: center; }
+.o2-st-foot .o2-btn { min-width: 0; padding-left: 10px; padding-right: 10px; }
+
+/* Dokunma alanı: küçük görünen düğmelerin görünmez kısmı en az 44 piksel */
+.o2 :is(button.o2-link, a.o2-link, button.o2-chip, button.o2-check, .o2-tab-chip) { position: relative; }
+.o2 :is(button.o2-link, a.o2-link)::after { content: ''; position: absolute; inset: -14px -10px; }
+.o2 button.o2-chip::after { content: ''; position: absolute; inset: -8px -2px; }
+.o2 button.o2-check::after { content: ''; position: absolute; inset: -7px; }
+.o2-btn svg { flex-shrink: 0; }
+.o2 button.o2-icon-btn { position: relative; } .o2 button.o2-icon-btn::after { content: ''; position: absolute; inset: -6px; }
+
+.o2 button.o2-meal-swap { position: relative; } .o2 button.o2-meal-swap::after { content: ''; position: absolute; inset: -14px -12px; }

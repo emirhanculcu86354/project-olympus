@@ -270,6 +270,7 @@
 
         const tab = O2.ui.acadTab || 'mulakat';
         const lastIv = (LS.get('oly2_ai_interviews', []) || []).filter(x => x.score).slice(-1)[0];
+        const today = tab === 'mulakat' && O2.acadToday ? O2.acadToday() : null;
         const mulakat = () => `
             <section class="o2-salon" onclick="O2.interviewStudio()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')O2.interviewStudio()">
                 <div class="o2-salon-lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -278,6 +279,14 @@
                 <p>Üç üye sorar, cevabını dinler, eksik görürse üstüne gider. Puanını en sonda öğrenirsin.</p>
                 <div class="o2-salon-foot"><span class="o2-btn o2-btn-gold">${I('play')}Salona gir</span>${lastIv ? `<div><strong>${lastIv.score}</strong><small>son puanın</small></div>` : ''}</div>
             </section>
+            ${today ? `<div class="o2-card is-tap o2-today" onclick="O2.acadPractice(false, 'today')">
+                <div class="o2-today-n"><strong>${Math.min(today.done, today.goal)}</strong><small>/${today.goal}</small></div>
+                <div class="o2-row-main"><h4>${today.done >= today.goal ? 'Bugünün soruları tamam' : 'Bugünün soruları'}</h4><p>${today.done >= today.goal ? 'Yarın yenileri gelecek' : today.due ? `${today.due} kart tekrar zamanında` : 'Bilmediklerin daha sık gelir'}</p></div>${I('chev', 'chev')}
+            </div>
+            <div class="o2-card is-tap o2-today" onclick="O2.acadListen()">
+                <div class="o2-today-n">${I('sound')}</div>
+                <div class="o2-row-main"><h4>Sesli çalışma</h4><p>Yürürken dinle: soru, bekleme, örnek cevap</p></div>${I('chev', 'chev')}
+            </div>` : ''}
             <div class="o2-grid-3 o2-acad-tools">
                 <button class="o2-card is-tap" onclick="O2.acadQuiz()"><i style="color:var(--o2-gold)">${I('medal')}</i><h4>Rütbe testi</h4><p>${st.quiz[st.branch] ? `En iyi ${st.quiz[st.branch]}/10` : '10 soru'}</p></button>
                 <button class="o2-card is-tap" onclick="O2.acadNewsDeck && O2.acadNewsDeck()"><i style="color:var(--o2-green)">${I('bolt')}</i><h4>Güncel olaylar</h4><p>Yeni kart üret</p></button>
@@ -437,6 +446,7 @@
                 <div><h5>${esc(ev.name)}</h5><p>${head}</p></div>
                 <div class="o2-acad-ev-val" style="color:${tone}"><strong>${l ? fmtVal(ev, l.v) : '—'}</strong><small>${sc === null ? 'kayıt yok' : `${sc} puan${sc < passPts(n) ? ' · baraj altı' : ''}`}</small></div>
             </div>
+            ${ev.id === 'run400' && O2.sprintOpen ? `<button class="o2-link o2-acad-ev-measure" onclick="O2.sprintOpen(400)">${I('run')}GPS ile ölç, 400 metrede kendisi dursun</button>` : ''}
             ${trackOf(st).test === 'fyt' ? `<button class="o2-link o2-acad-ev-measure" onclick="O2.acadStopwatch('${ev.id}')">${I(ev.unit === 'sn' ? 'clock' : 'bolt')}${ev.unit === 'sn' ? 'Kronometreyle ölç' : `${(ev.dur || 60) / 60} dakika say`}</button>` : ''}
             <div class="o2-bar" style="margin-top:8px"><i data-w="${sc || 0}%" style="width:0;background:${tone}"></i></div>
             ${next || (b !== null && l && b !== l.v) ? `<p class="o2-acad-ev-best">${next ? `Sonraki: ${fmtVal(ev, next.v)}${ev.unit === 'sn' ? '' : ' tekrar'} → ${next.pts} puan` : ''}${next && b !== null && l && b !== l.v ? ' · ' : ''}${b !== null && l && b !== l.v ? `En iyi: ${fmtVal(ev, b)}` : ''}</p>` : ''}

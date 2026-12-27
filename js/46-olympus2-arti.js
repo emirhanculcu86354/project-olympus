@@ -343,6 +343,7 @@
             <p class="noprint" style="margin-top:30px;color:#888">PDF olarak kaydetmek için yazdırma penceresinde "PDF olarak kaydet"i seç.</p>
             <script>setTimeout(function(){window.print()},400)<\/script>
         </body></html>`;
+        if (O2.isIOSApp && O2.isIOSApp()) return O2.shareFile(new Blob([html], { type: 'text/html' }), `olympus-rapor-${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}.html`);
         const w = window.open('', '_blank');
         if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
         // Açılır pencere engellendiyse dosya olarak indir

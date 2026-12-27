@@ -1,5 +1,16 @@
 {
   "appId": "com.project.olympus",
   "appName": "Olympus Training",
-  "webDir": "www"
+  "webDir": "www",
+  "ios": {
+    "backgroundColor": "#050506",
+    "contentInset": "never",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "includePlugins": [
+      "@capacitor/local-notifications",
+      "@capgo/capacitor-health"
+    ]
+  }
 }

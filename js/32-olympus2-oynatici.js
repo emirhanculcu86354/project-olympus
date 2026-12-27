@@ -12,7 +12,7 @@
     let wakeLock = null;
     let summaryMode = false;
 
-    const persist = () => { if (S) LS.set('oly2_active_session', S); };
+    const persist = () => { if (S) { LS.set('oly2_active_session', S); if (O2.onSession) O2.onSession(S); } }; // onSession: js/58 (iPhone canlı sayaç)
     O2.activeSession = () => S || LS.get('oly2_active_session', null);
     O2.isPlayerOpen = () => !$('o2-player').classList.contains('hidden');
 
@@ -629,6 +629,8 @@
         if (typeof toggleAct === 'function') { try { toggleAct(3, true); } catch (e) { } }
     }
 
+    O2.writeLegacySession = writeLegacy; // saatten gelen seanslar (js/57)
+
     function discard() {
         localStorage.removeItem('oly2_active_session');
         S = null;
@@ -641,6 +643,7 @@
     }
 
     function cleanup() {
+        if (O2.onSession) O2.onSession(null);
         stopTicker();
         releaseWakeLock();
         if (typeof stopWorkoutBackgroundEngine === 'function') stopWorkoutBackgroundEngine();

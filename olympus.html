@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/olympus2.css">
     <link rel="stylesheet" href="css/olympus3.css">
+    <link rel="stylesheet" href="css/kamp.css">
+    <link rel="stylesheet" href="css/hareket.css">
 
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -77,7 +79,7 @@
                 <div class="ot-divider"><span>veya</span></div>
 
                 <button id="google-login-btn" class="ot-btn ot-btn-ghost">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="" width="18" height="18"> Google ile devam et
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="" width="18" height="18"> Google ile devam et
                 </button>
                 <div class="ot-btn-row">
                     <button onclick="appleLogin()" class="ot-btn ot-btn-ghost">
@@ -195,7 +197,7 @@
                 <h1 id="hub-greeting-name">Sporcu</h1>
             </div>
             <div class="hub2-orb">
-                <img id="hub-header-img" src="icon.png" alt="Profil fotoğrafı">
+                <img loading="lazy" decoding="async" id="hub-header-img" src="icon.png" alt="Profil fotoğrafı">
             </div>
         </header>
 
@@ -210,7 +212,7 @@
             <section id="hub2-training" class="hub2-pane active">
                 <div class="hub2-app-card" onclick="O2.openFromHub()" role="button" aria-label="Olympus Training'i aç">
                     <div class="hub2-app-head">
-                        <img src="assets/olympus-training-icon-192.png" alt="" class="hub2-app-icon">
+                        <img loading="lazy" decoding="async" src="assets/olympus-training-icon-192.png" alt="" class="hub2-app-icon">
                         <div>
                             <h2>Olympus <b>Training</b></h2>
                             <p>Antrenman · Beslenme · İlerleme</p>
@@ -257,7 +259,7 @@
                 <div class="hub2-section-title">Anılar</div>
                 <div class="hub-carousel-container hub2-carousel">
                     <div id="hub-carousel-track">
-                        <div class="hub-slide hub-brand-slide"><img src="icon.png" alt="Project Olympus"></div>
+                        <div class="hub-slide hub-brand-slide"><img loading="lazy" decoding="async" src="icon.png" alt="Project Olympus"></div>
                     </div>
                     <button onclick="document.getElementById('hub-photo-upload').click()" class="hub-memory-button">📷 Anı Ekle</button>
                     <input type="file" id="hub-photo-upload" accept="image/*" style="display: none;" onchange="addHubPhoto(event)">
@@ -282,7 +284,7 @@
         <div class="o2-aurora"></div>
         <header class="o2-top">
             <button class="o2-brand" onclick="O2.go('today')" aria-label="Olympus Training ana ekran">
-                <img src="assets/olympus-training-mark.svg" alt="" class="o2-brand-mark">
+                <img loading="lazy" decoding="async" src="assets/olympus-training-mark.svg" alt="" class="o2-brand-mark">
                 <span>OLYMPUS <b>TRAINING</b></span>
             </button>
             <div style="display:flex;align-items:center;gap:10px">
@@ -290,7 +292,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
                     <span id="o2-notif-badge" class="o2-notif-badge hidden"></span>
                 </button>
-                <button class="o2-avatar" onclick="O2.go('profile')" aria-label="Profil"><img id="o2-avatar-img" src="icon.png" alt=""></button>
+                <button class="o2-avatar" onclick="O2.go('profile')" aria-label="Profil"><img loading="lazy" decoding="async" id="o2-avatar-img" src="icon.png" alt=""></button>
             </div>
         </header>
         <main id="o2-view" class="o2-view"></main>
@@ -343,7 +345,7 @@
                         <span id="notif-badge"
                             style="position:absolute; top:-2px; right:-2px; background:var(--x-red); color:var(--x-text); font-size: 11.5px; font-weight:bold; padding:2px 6px; border-radius:10px; display:none;">0</span>
                     </button>
-                    <img id="header-profile-img" src="icon.png" class="header-avatar top-nav-btn"
+                    <img loading="lazy" decoding="async" id="header-profile-img" src="icon.png" class="header-avatar top-nav-btn"
                         data-target="profile-sec" alt="Profil">
                 </div>
 
@@ -727,7 +729,7 @@
                                 <div class="fut-card-front fut-card">
                                     <!-- Arka Plan Maskeli Resim -->
                                     <div class="fut-card-img-container">
-                                        <img id="fut-avatar-img" src="icon.png" alt="oyuncu" class="fut-player-img">
+                                        <img loading="lazy" decoding="async" id="fut-avatar-img" src="icon.png" alt="oyuncu" class="fut-player-img">
                                     </div>
 
                                     <!-- Sol Üst Bilgiler (Resmin Üstünde Kalacak) -->
@@ -814,7 +816,7 @@
                         style="position: absolute; right: 0; top: 0; background: transparent; border: none; color: var(--goldnova); font-size: 28px; cursor: pointer; padding: 5px;">☰</button>
                     <div class="profile-img-container">
                         <input type="file" id="profile-img-upload" accept="image/*" style="display:none;">
-                        <img id="profile-image-large" src="icon.png" alt="Profile"
+                        <img loading="lazy" decoding="async" id="profile-image-large" src="icon.png" alt="Profile"
                             style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--goldnova); object-fit: cover; margin-bottom: 10px; cursor: pointer; transition: transform 0.2s;"
                             onclick="openProfileSwitcher()" title="Program Değiştir">
                         <button onclick="document.getElementById('profile-img-upload').click();" class="edit-btn"
@@ -845,13 +847,13 @@
                 <div id="security-modes-container"
                     style="display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 20px; margin-bottom: 10px;">
                     <div class="sec-logo-wrapper" onclick="toggleSecurityMode('polis')">
-                        <img id="logo-polis"
+                        <img loading="lazy" decoding="async" id="logo-polis"
                             src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Logo_of_General_Directorate_of_Security_%28Turkey%29.svg/500px-Logo_of_General_Directorate_of_Security_%28Turkey%29.svg.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
                             class="sec-logo sec-logo-passive" alt="Polis">
                         <span class="sec-logo-label">POMEM</span>
                     </div>
                     <div class="sec-logo-wrapper" onclick="toggleSecurityMode('jandarma')">
-                        <img id="logo-jandarma"
+                        <img loading="lazy" decoding="async" id="logo-jandarma"
                             src="https://upload.wikimedia.org/wikipedia/tr/6/6e/Jandarma_Genel_Komutanl%C4%B1%C4%9F%C4%B1_logo.png?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20231215194509"
                             class="sec-logo sec-logo-passive" alt="Jandarma">
                         <span class="sec-logo-label">JASEM</span>
@@ -1553,131 +1555,8 @@
         </div>
     </div>
     <!-- ================= DOĞA GÜNLÜĞÜ (KAMP) EKRANI ================= -->
-    <div id="camp-book-screen" class="full-screen-overlay hidden"
-        style="z-index: 6000; background: rgba(20, 15, 5, 0.95); perspective: 1200px;">
-        <!-- Kapatma Butonu -->
-        <div style="position:absolute; top:calc(env(safe-area-inset-top) + 20px); right:20px; z-index:6010;">
-            <button onclick="closeCampBook()"
-                style="background:transparent; border:none; font-size:30px; color:#f39c12; cursor:pointer;">✖</button>
-        </div>
-
-        <div id="camp-book" class="camp-book">
-            <!-- 5. SAYFA: KAMP ANILARI (Geçmiş Günlükler) -->
-            <div class="book-page" id="page-5" style="z-index: 0;">
-                <div class="page-content">
-                    <h2 class="book-title">Eski Anılar</h2>
-                    <div id="saved-diary-list" style="flex: 1; overflow-y: auto; padding-right: 5px;">
-                        <p style="text-align:center; color:#a1887f;">Henüz anı yazılmadı.</p>
-                    </div>
-                    <div class="page-footer">Sayfa 5</div>
-                </div>
-            </div>
-            <!-- 4. SAYFA: PLANLAR VE GEÇMİŞ ROTALAR -->
-            <div class="book-page" id="page-4" style="z-index: 1;">
-                <div class="page-content">
-                    <h2 class="book-title">Gelecek Planları</h2>
-                    <div id="camp-plans-list"
-                        style="flex: 1; overflow-y: auto; margin-bottom: 5px; padding-right: 5px;">
-                        <p style="text-align:center; color:#a1887f;">Henüz kamp planı yok.</p>
-                    </div>
-
-                    <!-- GELİŞMİŞ YENİ PLAN EKLEME ALANI -->
-                    <div
-                        style="display:flex; flex-direction:column; gap:8px; margin-bottom:15px; border-top:1px dashed #8b5a2b; padding-top:10px;">
-                        <input type="text" id="new-plan-item" placeholder="Rota / Konum (Örn: Yedigöller)"
-                            style="background:transparent; border:none; border-bottom:1px solid #8b5a2b; outline:none; font-family:'Caveat', cursive; font-size:24px; color:#2c1a0e; width: 100%;">
-                        <div style="display:flex; gap:5px;">
-                            <input type="datetime-local" id="new-plan-date"
-                                style="flex:1; background:rgba(139, 90, 43, 0.1); border:1px solid #8b5a2b; border-radius:5px; outline:none; font-family:sans-serif; font-size:12px; color:#3e2723; padding:5px;">
-                            <button class="book-btn" style="margin-top:0; padding:2px 15px; font-size:16px;"
-                                onclick="addCampPlan()">Hedefi Kur</button>
-                        </div>
-                    </div>
-
-                    <h2 class="book-title">Geçmiş Keşifler</h2>
-                    <div id="saved-routes-list" style="flex: 1; overflow-y: auto; padding-right: 5px;">
-                        <p style="text-align:center; color:#a1887f;">Henüz rota kaydedilmedi.</p>
-                    </div>
-                    <div class="page-footer">Sayfa 4</div>
-                </div>
-            </div>
-
-            <!-- 3. SAYFA: GPS ROTA VE HARİTA -->
-            <div class="book-page" id="page-3" style="z-index: 2;">
-                <div class="page-content">
-                    <h2 class="book-title">Keşif Rotası</h2>
-                    <div
-                        style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:5px; color:#5d4037;">
-                        <span>Mesafe: <span id="gps-distance" style="font-family:sans-serif;">0.00</span> km</span>
-                        <span>Süre: <span id="gps-time" style="font-family:sans-serif;">00:00</span></span>
-                    </div>
-
-                    <div id="gps-map-area"
-                        style="flex:1; width:100%; border:2px solid #8b5a2b; border-radius:8px; position:relative; z-index:0;">
-                        <!-- YENİ: Konumuma Dön Butonu -->
-                        <button onclick="centerMapToUser()"
-                            style="position:absolute; bottom:15px; right:10px; z-index:400; background:#fff; border:2px solid #8b5a2b; border-radius:50%; width:35px; height:35px; cursor:pointer; font-size:16px; box-shadow:0 2px 5px rgba(0,0,0,0.3);">🎯</button>
-                    </div>
-
-                    <div style="display:flex; gap:8px; margin-top:10px;">
-                        <button id="btn-start-gps" class="book-btn" style="flex:2; background:#27ae60; color:#fff;"
-                            onclick="startGPS()">📍 Başlat</button>
-                        <button id="btn-reset-gps" class="book-btn hidden"
-                            style="flex:1; background:#f39c12; color:#fff;" onclick="resetGPS()">🔄 Sıfırla</button>
-                        <button id="btn-stop-gps" class="book-btn hidden"
-                            style="flex:2; background:#e74c3c; color:#fff;" onclick="stopGPS()">🛑 Kaydet</button>
-                    </div>
-                    <div class="page-footer">Sayfa 3 <br> <span style="font-size:10px;">(Sola Kaydır ⬅)</span></div>
-                </div>
-            </div>
-
-            <!-- 2. SAYFA: MALZEME LİSTESİ -->
-            <div class="book-page" id="page-2" style="z-index: 3;">
-                <div class="page-content">
-                    <h2 class="book-title">Çanta Kontrolü</h2>
-                    <div class="camp-checklist" id="camp-checklist"></div>
-                    <div
-                        style="display:flex; gap:5px; margin-top:15px; border-top:2px solid #8b5a2b; padding-top:10px;">
-                        <input type="text" id="new-camp-item" placeholder="Yeni malzeme..."
-                            style="flex:1; background:transparent; border:none; border-bottom:1px solid #8b5a2b; outline:none;">
-                        <button class="book-btn" style="margin-top:0; padding:5px 15px;"
-                            onclick="addCampItem()">Ekle</button>
-                    </div>
-                    <div class="page-footer">Sayfa 2 <br> <span style="font-size:10px;">(Sola Kaydır ⬅)</span></div>
-                </div>
-            </div>
-
-            <!-- 1. SAYFA: KAMP GÜNLÜĞÜ (Anılar ve Hava Durumu) -->
-            <div class="book-page" id="page-1" style="z-index: 4;">
-                <div class="page-content">
-                    <h2 class="book-title">Kamp Günlüğü</h2>
-                    <!-- YENİ EKLENEN: Otomatik Hava Durumu ve Konum Bilgisi Alanı -->
-                    <div id="camp-meta-info"
-                        style="font-size: 18px; color: #8b5a2b; margin-bottom: 10px; border-bottom:1px dashed #8b5a2b; padding-bottom:5px;">
-                        ⛅ Veriler doğadan çekiliyor...
-                    </div>
-                    <textarea id="camp-notes"
-                        placeholder="Sevgili günlük, bugün ateşin sıcaklığı ve ormanın sessizliği..."></textarea>
-                    <button class="book-btn" onclick="saveCampNotes()">Notu Deriye Kazı</button>
-                    <div class="page-footer">Sayfa 1 <br> <span style="font-size:10px;">(Sola Kaydır ⬅)</span></div>
-                </div>
-            </div>
-
-            <!-- 0. SAYFA: KAPAK -->
-            <div class="book-page book-cover" id="page-0" style="z-index: 5;">
-                <div class="cover-content">
-                    <h1
-                        style="color:var(--goldnova); font-family:'Georgia', serif; font-style:italic; font-size: 32px; margin-bottom: 20px; text-shadow: 2px 2px 4px #000;">
-                        OLYMPUS</h1>
-                    <div style="font-size: 70px; margin-bottom: 20px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));">
-                        🏕️</div>
-                    <h2
-                        style="color:#fff; font-family:'Georgia', serif; font-size: 20px; letter-spacing: 3px; text-shadow: 2px 2px 4px #000;">
-                        DOĞA GÜNLÜĞÜ</h2>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- İçeriği js/09-kamp.js çizer, görünümü css/kamp.css -->
+    <div id="camp-book-screen" class="full-screen-overlay hidden"></div>
     <!-- GİZLİ GEÇİT: MATRIX TERMINALI (CULBASE) -->
     <div id="matrix-terminal" class="hidden"
         style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 9999999; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'Courier New', monospace; color: #0f0; backdrop-filter: blur(10px);">
@@ -2652,7 +2531,7 @@
             <div class="chat-room-panel">
                 <div class="chat-room-header">
                     <button class="chat-back-button" onclick="closeChatRoom()" aria-label="Mesajlara dön">←</button>
-                    <img id="chat-room-avatar" class="chat-room-avatar" src="icon.png" alt="Sporcu profili">
+                    <img loading="lazy" decoding="async" id="chat-room-avatar" class="chat-room-avatar" src="icon.png" alt="Sporcu profili">
                     <div class="chat-room-person">
                         <h3 id="chat-room-name">Sporcu</h3>
                         <span><i id="chat-room-presence-dot"></i><b id="chat-room-presence-text">Çevrimiçi</b></span>
@@ -2709,7 +2588,7 @@
         <button class="progress-viewer-nav progress-viewer-prev" type="button"
             onclick="changeFullscreenPhoto(-1, event)" aria-label="Önceki fotoğraf">‹</button>
         <div class="progress-viewer-content" onclick="handleProgressViewerClick(event)">
-            <img id="fullscreen-image-element" src="" alt="Gelişim fotoğrafı"
+            <img loading="lazy" decoding="async" id="fullscreen-image-element" src="" alt="Gelişim fotoğrafı"
                 onclick="handleProgressViewerClick(event)">
             <div class="progress-viewer-details">
                 <strong id="fullscreen-photo-date"></strong>
@@ -2952,8 +2831,8 @@
     <audio id="workout-bg-audio" loop playsinline
         src="data:audio/mp3;base64,//OExAAAAANIAAAAAExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"></audio>
     <!-- 🏁 RACER OYUNU SAFARİ SES MOTORU -->
-    <audio id="racer-bg-audio" loop preload="auto" src="music.mp3"></audio>
-    <audio id="racer-engine-audio" loop preload="auto" src="engine.mp3"></audio>
+    <audio id="racer-bg-audio" loop preload="none" src="music.mp3"></audio>
+    <audio id="racer-engine-audio" loop preload="none" src="engine.mp3"></audio>
 
     <!-- ==========================================
          📚 KPSS AKADEMİ (ÇALIŞMA MERKEZİ) - V3.0 PRO
@@ -3177,7 +3056,7 @@
         <div class="header-top"
             style="width:100%; padding: calc(env(safe-area-inset-top) + 15px) 20px 15px 20px; background:var(--bg-dark); border-bottom: 1px solid var(--sec-accent); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;">
             <div style="display:flex; align-items:center; gap:10px;">
-                <img id="sec-header-logo" src="" style="width:25px; height:25px; object-fit:contain;">
+                <img loading="lazy" decoding="async" id="sec-header-logo" src="" style="width:25px; height:25px; object-fit:contain;">
                 <h2 id="sec-header-title"
                     style="color:var(--x-text); font-weight:900; font-size: 18px; margin:0; letter-spacing: 0;">
                     Akademi</h2>
@@ -3246,7 +3125,7 @@
                     Parkur & Resmi Kurum Sayfası</h3>
 
                 <!-- Parkur Görseli (Buraya src kısmına parkur resminin linkini/dosyasını koyabilirsin) -->
-                <img id="sec-parkur-img"
+                <img loading="lazy" decoding="async" id="sec-parkur-img"
                     src="https://cdn2.pa.edu.tr/Upload/editor/files/33_D%C3%96NEM%20POMEM%20ERKEK%20PARKURU1.jpg"
                     onclick="openImageViewer(this.src)"
                     style="width: 100%; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--x-line-2); object-fit: contain; background: #fff; cursor: pointer;"
@@ -3402,7 +3281,7 @@
     <!-- 🦅 GÜVENLİK GÜÇLERİ YÜKLEME ANİMASYONU -->
     <div id="sec-loading-overlay" class="hidden"
         style="position:fixed; top:0; left:0; width:100%; height:100%; background:#020202; z-index:99999; flex-direction:column; justify-content:center; align-items:center;">
-        <img id="sec-loading-img" src="" style="width: 150px; height: 150px; object-fit: contain;">
+        <img loading="lazy" decoding="async" id="sec-loading-img" src="" style="width: 150px; height: 150px; object-fit: contain;">
     </div>
     <!-- 🦅 TAM EKRAN FOTOĞRAF İNCELEYİCİ (Güvenli Versiyon) -->
     <div id="image-viewer-modal" class="hidden"
@@ -3412,7 +3291,7 @@
             ✖</button>
         <div
             style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; overflow: auto;">
-            <img id="image-viewer-img" src=""
+            <img loading="lazy" decoding="async" id="image-viewer-img" src=""
                 style="max-width: 200%; max-height: 200%; object-fit: contain; transition: transform 0.3s; transform-origin: center;"
                 alt="Parkur İnceleme">
         </div>
@@ -3668,13 +3547,13 @@
 
             <div
                 style="position: relative; width: 100%; height: 60px; display: flex; justify-content: center; z-index: 10;">
-                <img src="bank.png" id="bank-login-logo"
+                <img loading="lazy" decoding="async" src="bank.png" id="bank-login-logo"
                     style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3); transition: all 1s cubic-bezier(0.645, 0.045, 0.355, 1);">
             </div>
             <div id="bank-login-content"
                 style="display: flex; flex-direction: column; align-items: center; transition: opacity 0.3s ease; z-index: 10; margin-top: 10px;">
                 <div style="position: relative; margin-bottom: 15px;">
-                    <img src="icon.png" class="dynamic-user-avatar"
+                    <img loading="lazy" decoding="async" src="icon.png" class="dynamic-user-avatar"
                         style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #00d2ff; padding: 3px; background: rgba(0,0,0,0.3); box-shadow: 0 8px 25px rgba(0, 210, 255, 0.3);">
                     <div
                         style="position: absolute; bottom: 5px; right: 5px; background: #27ae60; width: 15px; height: 15px; border-radius: 50%; border: 2px solid #2b8f88; box-shadow: 0 0 8px rgba(39,174,96,0.8);">
@@ -3717,7 +3596,7 @@
                 <div class="bank-header">
                     <span onclick="closeWealthApp()"
                         style="cursor:pointer; font-size:24px; color:#fff; z-index:2; flex:1;">←</span>
-                    <img src="bank.png" class="bank-center-logo" alt="Olympus Logo">
+                    <img loading="lazy" decoding="async" src="bank.png" class="bank-center-logo" alt="Olympus Logo">
                     <div style="flex:1; display:flex; justify-content:flex-end; z-index:2;"
                         onclick="openBankNotifications()">
                         <div style="position: relative; cursor: pointer;">
@@ -3769,7 +3648,7 @@
             <div class="bank-header-light" style="background: transparent;">
                 <span onclick="closeWealthApp()"
                     style="cursor:pointer; font-size:24px; color:var(--x-text); z-index:2; flex:1;">←</span>
-                <img src="bank.png" class="bank-center-logo" alt="Olympus Logo"
+                <img loading="lazy" decoding="async" src="bank.png" class="bank-center-logo" alt="Olympus Logo"
                     style="box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
                 <div style="flex:1; display:flex; justify-content:flex-end; z-index:2;"
                     onclick="openBankNotifications()">
@@ -3808,7 +3687,7 @@
                 <div class="bank-header">
                     <span onclick="closeWealthApp()"
                         style="cursor:pointer; font-size:24px; color:#fff; z-index:2; flex:1;">←</span>
-                    <img src="bank.png" class="bank-center-logo" alt="Olympus Logo">
+                    <img loading="lazy" decoding="async" src="bank.png" class="bank-center-logo" alt="Olympus Logo">
                     <div style="flex:1; display:flex; justify-content:flex-end; z-index:2;"
                         onclick="openBankNotifications()">
                         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"
@@ -3875,7 +3754,7 @@
                 </div>
 
                 <div class="bank-profile-header" style="z-index: 2; padding-top: 10px;">
-                    <img src="icon.png" class="bank-profile-avatar dynamic-user-avatar" alt="Profil Fotoğrafı"
+                    <img loading="lazy" decoding="async" src="icon.png" class="bank-profile-avatar dynamic-user-avatar" alt="Profil Fotoğrafı"
                         style="border-color: var(--x-surface);">
                     <h2 class="bank-profile-name dynamic-user-name" style="color: #fff;">Emirhan Çulcu</h2>
                     <span class="bank-profile-title" style="color: rgba(255,255,255,0.8);">Olympus Premium
@@ -4119,7 +3998,7 @@
         style="position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; background: var(--x-bg); z-index: 100100; display: none; justify-content: center; align-items: center; overflow: hidden;">
 
         <!-- Karanlıkta Beliren Agresif BMW Görseli -->
-        <img id="bmw-headlight-img" src="bmw.png"
+        <img loading="lazy" decoding="async" id="bmw-headlight-img" src="bmw.png"
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1); z-index: 1;">
 
         <!-- Far Parlaması (BMW Farının Konumuna Göre: top 52%, left 45%) -->
@@ -4310,13 +4189,13 @@
 
             <div
                 style="display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scroll-snap-type: x mandatory; scrollbar-width: none;">
-                <img id="gar-img-1" src=""
+                <img loading="lazy" decoding="async" id="gar-img-1" src=""
                     style="width: 250px; height: 160px; object-fit: cover; border-radius: 12px; scroll-snap-align: start; flex-shrink: 0; border: 1px solid var(--x-line-2); box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
-                <img id="gar-img-2" src=""
+                <img loading="lazy" decoding="async" id="gar-img-2" src=""
                     style="width: 250px; height: 160px; object-fit: cover; border-radius: 12px; scroll-snap-align: start; flex-shrink: 0; border: 1px solid var(--x-line-2); box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
-                <img id="gar-img-3" src=""
+                <img loading="lazy" decoding="async" id="gar-img-3" src=""
                     style="width: 250px; height: 160px; object-fit: cover; border-radius: 12px; scroll-snap-align: start; flex-shrink: 0; border: 1px solid var(--x-line-2); box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
-                <img id="gar-img-4" src=""
+                <img loading="lazy" decoding="async" id="gar-img-4" src=""
                     style="width: 250px; height: 160px; object-fit: cover; border-radius: 12px; scroll-snap-align: start; flex-shrink: 0; border: 1px solid var(--x-line-2); box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
             </div>
         </div>
@@ -4560,7 +4439,7 @@
 
         <div id="olyscore-splash"
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--x-bg); z-index: 12000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease;">
-            <img src="https://assets.football-logos.cc/logos/turkey/512x512/galatasaray.beadfca5.png"
+            <img loading="lazy" decoding="async" src="https://assets.football-logos.cc/logos/turkey/512x512/galatasaray.beadfca5.png"
                 style="width: 100px; height: 100px; margin-bottom: 20px; animation: pulse 2s infinite;">
             <!-- Soldan Sağa Dolan Premium Yazı Efekti -->
             <h1 class="oly-loading-text">GALATASARAY</h1>
@@ -4590,11 +4469,11 @@
             <!-- 1. SAYFA: ANA SAYFA (HOME) -->
             <div id="oly-page-home" class="oly-page-content" style="display: flex; flex-direction: column; gap: 20px;">
                 <div class="oly-hero-card">
-                    <img src="https://assets.goal.com/images/v3/bltb037e2ab76b009e5/Mauro_Icardi_Galatasaray_2023-24.jpg"
+                    <img loading="lazy" decoding="async" src="https://assets.goal.com/images/v3/bltb037e2ab76b009e5/Mauro_Icardi_Galatasaray_2023-24.jpg"
                         class="oly-hero-bg" alt="Icardi">
                     <div class="oly-hero-content">
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                            <img src="https://upload.wikimedia.org/wikipedia/tr/5/5e/Trendyol-super-lig-dikey-logo.png"
+                            <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/tr/5/5e/Trendyol-super-lig-dikey-logo.png"
                                 style="height: 25px; object-fit: contain;">
                             <span id="oly-hero-league" style="color: var(--x-text); font-size: 12px; font-weight: bold;">Süper
                                 Lig</span>
@@ -4610,11 +4489,11 @@
                             style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px;">
                             <div
                                 style="display: flex; align-items: center; gap: 8px; background: rgba(20,20,30,0.6); border: 1px solid rgba(255,255,255,0.1); padding: 8px 12px; border-radius: 12px; backdrop-filter: blur(10px);">
-                                <img id="oly-hero-home-img" src=""
+                                <img loading="lazy" decoding="async" id="oly-hero-home-img" src=""
                                     style="width: 28px; height: 28px; object-fit: contain;">
                                 <span
                                     style="color: var(--x-text); font-weight: bold; font-size: 12px; opacity: 0.5;">V/S</span>
-                                <img id="oly-hero-away-img" src=""
+                                <img loading="lazy" decoding="async" id="oly-hero-away-img" src=""
                                     style="width: 28px; height: 28px; object-fit: contain;">
                             </div>
                             <div style="text-align: right;">
@@ -4661,7 +4540,7 @@
                 <!-- Haber Kartı 1 -->
                 <div
                     style="background: var(--x-surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--x-line-2); display: flex; flex-direction: column;">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgplvN4D1lWUA9HsNMcx7zUrB1m4ud8Pl57-NJNPgtL1dNhtgVU94LVAc&s=10"
+                    <img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgplvN4D1lWUA9HsNMcx7zUrB1m4ud8Pl57-NJNPgtL1dNhtgVU94LVAc&s=10"
                         style="width: 100%; height: 160px; object-fit: cover; border-bottom: 1px solid var(--goldnova);">
                     <div style="padding: 15px;">
                         <span
@@ -4677,7 +4556,7 @@
                 <!-- Haber Kartı 2 -->
                 <div
                     style="background: var(--x-surface); border-radius: 12px; padding: 12px; border: 1px solid var(--x-line-2); display: flex; gap: 15px; align-items: center;">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx7Cboo1O5NrgjsjyObM9baBe4YyMnZm5agO8IM3mwQg&s=10"
+                    <img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSx7Cboo1O5NrgjsjyObM9baBe4YyMnZm5agO8IM3mwQg&s=10"
                         style="width: 80px; height: 80px; border-radius: 8px; object-fit: cover;">
                     <div style="flex: 1;">
                         <span
@@ -4721,65 +4600,65 @@
                     <!-- GS Oyuncuları (GERÇEK FOTOĞRAFLAR) -->
                     <!-- Kaleci -->
                     <div class="lineup-player" style="bottom: 4%; left: 50%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/292199-1756290095.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/292199-1756290095.png?lm=4711"
                             alt="Muslera">
                         <small>1 Uğurcan Çakır</small>
                     </div>
 
                     <!-- Defans -->
                     <div class="lineup-player" style="bottom: 22%; left: 15%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/375137-1779995347.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/375137-1779995347.png?lm=4711"
                             alt="Jakobs">
                         <small>4 Jakobs</small>
                     </div>
                     <div class="lineup-player" style="bottom: 18%; left: 35%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/199316-1781169010.jpg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/199316-1781169010.jpg?lm=4711"
                             alt="Abdülkerim">
                         <small>42 Abdülkerim</small>
                     </div>
                     <div class="lineup-player" style="bottom: 18%; left: 65%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/341429-1779992459.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/341429-1779992459.png?lm=4711"
                             alt="Davinson">
                         <small>6 Davinson</small>
                     </div>
                     <div class="lineup-player" style="bottom: 22%; left: 85%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/119031-1742638125.jpeg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/119031-1742638125.jpeg?lm=4711"
                             alt="Kaan">
                         <small>23 Kaan</small>
                     </div>
 
                     <!-- Orta Saha (Ön Libero) -->
                     <div class="lineup-player" style="bottom: 40%; left: 35%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/318077-1671110829.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/318077-1671110829.png?lm=4711"
                             alt="Torreira">
                         <small>34 Torreira</small>
                     </div>
                     <div class="lineup-player" style="bottom: 40%; left: 65%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/553469-1779994043.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/553469-1779994043.png?lm=4711"
                             alt="Sara">
                         <small>20 Sara</small>
                     </div>
 
                     <!-- Orta Saha (Hücum / Kanat) -->
                     <div class="lineup-player" style="bottom: 60%; left: 15%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/396908-1781169458.jpg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/396908-1781169458.jpg?lm=4711"
                             alt="Yunus">
                         <small>11 Yunus</small>
                     </div>
                     <div class="lineup-player" style="bottom: 65%; left: 50%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/720286-1721715848.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/720286-1721715848.png?lm=4711"
                             alt="Batrakov">
                         <small>83 Batrakov</small>
                     </div>
                     <div class="lineup-player" style="bottom: 60%; left: 85%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/541537-1781169266.jpg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/541537-1781169266.jpg?lm=4711"
                             alt="Barış">
                         <small>53 Barış A.</small>
                     </div>
 
                     <!-- Forvet -->
                     <div class="lineup-player" style="bottom: 84%; left: 50%;">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/401923-1779987631.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/401923-1779987631.png?lm=4711"
                             alt="Osimhen">
                         <small>45 Osimhen</small>
                     </div>
@@ -4792,7 +4671,7 @@
                     <div class="oly-squad-header">Kaleciler</div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/292199-1756290095.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/292199-1756290095.png?lm=4711"
                             class="oly-squad-photo" alt="Uğurcan">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4800,7 +4679,7 @@
                                 <span class="oly-squad-number">#1</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -4808,7 +4687,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://tmssl.akamaized.net/images/portrait/header/144723-1725455324.jpg"
+                        <img loading="lazy" decoding="async" src="https://tmssl.akamaized.net/images/portrait/header/144723-1725455324.jpg"
                             class="oly-squad-photo" alt="Günay">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4816,7 +4695,7 @@
                                 <span class="oly-squad-number">#19</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -4824,7 +4703,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://tmssl.akamaized.net/images/portrait/header/883445-1694701297.jpg"
+                        <img loading="lazy" decoding="async" src="https://tmssl.akamaized.net/images/portrait/header/883445-1694701297.jpg"
                             class="oly-squad-photo" alt="Jankat">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4832,7 +4711,7 @@
                                 <span class="oly-squad-number">#24</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -4843,7 +4722,7 @@
                     <div class="oly-squad-header">Defans</div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/199316-1781169010.jpg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/199316-1781169010.jpg?lm=4711"
                             class="oly-squad-photo" alt="Abdülkerim">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4851,7 +4730,7 @@
                                 <span class="oly-squad-number">#42</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -4859,7 +4738,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/341429-1779992459.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/341429-1779992459.png?lm=4711"
                             class="oly-squad-photo" alt="Sanchez">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4867,7 +4746,7 @@
                                 <span class="oly-squad-number">#6</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/co.png" class="oly-squad-flag" alt="Kolombiya">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/co.png" class="oly-squad-flag" alt="Kolombiya">
                                 <span>Kolombiya</span>
                             </div>
                         </div>
@@ -4875,7 +4754,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://tmssl.akamaized.net/images/portrait/header/515668-1718873619.jpg"
+                        <img loading="lazy" decoding="async" src="https://tmssl.akamaized.net/images/portrait/header/515668-1718873619.jpg"
                             class="oly-squad-photo" alt="Nelsson">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4883,7 +4762,7 @@
                                 <span class="oly-squad-number">#25</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/dk.png" class="oly-squad-flag" alt="Danimarka">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/dk.png" class="oly-squad-flag" alt="Danimarka">
                                 <span>Danimarka</span>
                             </div>
                         </div>
@@ -4891,7 +4770,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://tmssl.akamaized.net/images/portrait/header/669227-1694701380.jpg"
+                        <img loading="lazy" decoding="async" src="https://tmssl.akamaized.net/images/portrait/header/669227-1694701380.jpg"
                             class="oly-squad-photo" alt="Metehan">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4899,7 +4778,7 @@
                                 <span class="oly-squad-number">#90</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -4907,7 +4786,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/375137-1779995347.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/375137-1779995347.png?lm=4711"
                             class="oly-squad-photo" alt="Jakobs">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4915,7 +4794,7 @@
                                 <span class="oly-squad-number">#4</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/sn.png" class="oly-squad-flag" alt="Senegal">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/sn.png" class="oly-squad-flag" alt="Senegal">
                                 <span>Senegal</span>
                             </div>
                         </div>
@@ -4926,7 +4805,7 @@
                     <div class="oly-squad-header">Orta Saha</div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/318077-1671110829.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/318077-1671110829.png?lm=4711"
                             class="oly-squad-photo" alt="Torreira">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4934,7 +4813,7 @@
                                 <span class="oly-squad-number">#34</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/uy.png" class="oly-squad-flag" alt="Uruguay">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/uy.png" class="oly-squad-flag" alt="Uruguay">
                                 <span>Uruguay</span>
                             </div>
                         </div>
@@ -4942,7 +4821,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/553469-1779994043.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/553469-1779994043.png?lm=4711"
                             class="oly-squad-photo" alt="Sara">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4950,7 +4829,7 @@
                                 <span class="oly-squad-number">#20</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/br.png" class="oly-squad-flag" alt="Brezilya">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/br.png" class="oly-squad-flag" alt="Brezilya">
                                 <span>Brezilya</span>
                             </div>
                         </div>
@@ -4958,7 +4837,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/720286-1721715848.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/720286-1721715848.png?lm=4711"
                             class="oly-squad-photo" alt="Batrakov">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4966,7 +4845,7 @@
                                 <span class="oly-squad-number">#83</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/ru.png" class="oly-squad-flag" alt="Rusya">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/ru.png" class="oly-squad-flag" alt="Rusya">
                                 <span>Rusya</span>
                             </div>
                         </div>
@@ -4977,7 +4856,7 @@
                     <div class="oly-squad-header">Hücum</div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/401923-1779987631.png?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/401923-1779987631.png?lm=4711"
                             class="oly-squad-photo" alt="Osimhen">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -4985,7 +4864,7 @@
                                 <span class="oly-squad-number">#45</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/ng.png" class="oly-squad-flag" alt="Nijerya">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/ng.png" class="oly-squad-flag" alt="Nijerya">
                                 <span>Nijerya</span>
                             </div>
                         </div>
@@ -4993,7 +4872,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://tmssl.akamaized.net/images/portrait/header/177456-1718873266.jpg"
+                        <img loading="lazy" decoding="async" src="https://tmssl.akamaized.net/images/portrait/header/177456-1718873266.jpg"
                             class="oly-squad-photo" alt="Batshuayi">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -5001,7 +4880,7 @@
                                 <span class="oly-squad-number">#44</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/be.png" class="oly-squad-flag" alt="Belçika">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/be.png" class="oly-squad-flag" alt="Belçika">
                                 <span>Belçika</span>
                             </div>
                         </div>
@@ -5009,7 +4888,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/541537-1781169266.jpg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/541537-1781169266.jpg?lm=4711"
                             class="oly-squad-photo" alt="Barış">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -5017,7 +4896,7 @@
                                 <span class="oly-squad-number">#53</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -5025,7 +4904,7 @@
                     </div>
 
                     <div class="oly-squad-item">
-                        <img src="https://img.a.transfermarkt.technology/portrait/medium/396908-1781169458.jpg?lm=4711"
+                        <img loading="lazy" decoding="async" src="https://img.a.transfermarkt.technology/portrait/medium/396908-1781169458.jpg?lm=4711"
                             class="oly-squad-photo" alt="Yunus">
                         <div class="oly-squad-info">
                             <div class="oly-squad-name-row">
@@ -5033,7 +4912,7 @@
                                 <span class="oly-squad-number">#11</span>
                             </div>
                             <div class="oly-squad-nation">
-                                <img src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
+                                <img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tr.png" class="oly-squad-flag" alt="Türkiye">
                                 <span>Türkiye</span>
                             </div>
                         </div>
@@ -5050,7 +4929,7 @@
                 <button class="oly-nav-item" onclick="switchOlyNav('news', this)">📄</button>
                 <!-- Sağdaki GS logolu profil butonu (LINEUP açar) -->
                 <button class="oly-nav-item oly-shield-btn" onclick="switchOlyNav('lineup', this)">
-                    <img src="https://assets.football-logos.cc/logos/turkey/512x512/galatasaray.beadfca5.png"
+                    <img loading="lazy" decoding="async" src="https://assets.football-logos.cc/logos/turkey/512x512/galatasaray.beadfca5.png"
                         style="width: 22px;">
                 </button>
             </div>
@@ -5128,19 +5007,19 @@
                         </div>
                         <div class="social-story-node"
                             onclick="openSocialStory('dilala.g', 'https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff', 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80')">
-                            <div class="story-ring active"><img
+                            <div class="story-ring active"><img loading="lazy" decoding="async"
                                     src="https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff"></div>
                             <span class="story-name">dilala.g</span>
                         </div>
                         <div class="social-story-node"
                             onclick="openSocialStory('furkan_eng', 'https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff', 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&q=80')">
-                            <div class="story-ring active"><img
+                            <div class="story-ring active"><img loading="lazy" decoding="async"
                                     src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff"></div>
                             <span class="story-name">furkan_eng</span>
                         </div>
                         <div class="social-story-node"
                             onclick="openSocialStory('m_emin_reis', 'https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff', 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80')">
-                            <div class="story-ring"><img
+                            <div class="story-ring"><img loading="lazy" decoding="async"
                                     src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff"></div>
                             <span class="story-name">m_emin_reis</span>
                         </div>
@@ -5152,14 +5031,14 @@
                         <div class="social-post-card-light">
                             <div class="social-post-header">
                                 <div style="display: flex; align-items: center; gap: 10px;">
-                                    <img src="https://ui-avatars.com/api/?name=Oly&background=00d2ff&color=fff"
+                                    <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Oly&background=00d2ff&color=fff"
                                         style="width:36px; height:36px; border-radius:50%;">
                                     <span
                                         style="font-weight: 700; font-size: 14px; color: var(--x-text);">olympus_official</span>
                                 </div>
                                 <span style="color: var(--x-text-2); font-weight: bold; letter-spacing: 2px;">...</span>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&auto=format&fit=crop&q=60"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&auto=format&fit=crop&q=60"
                                 class="social-post-img">
                             <div class="social-post-body">
                                 <p style="margin: 0 0 10px 0; font-size: 13px; color: var(--x-text); line-height: 1.5;">Bugün
@@ -5201,7 +5080,7 @@
 
                     <div class="social-masonry-grid" style="padding: 10px 20px;">
                         <div class="masonry-col">
-                            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500&q=60"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500&q=60"
                                 style="height: 180px;">
                             <div class="social-masonry-quote">
                                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
@@ -5211,13 +5090,13 @@
                                 <p>"When life gives you lemons, don't make lemonade. Make a lemon cake - it will make
                                     you happier."</p>
                             </div>
-                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=60"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=60"
                                 style="height: 200px;">
                         </div>
                         <div class="masonry-col">
-                            <img src="https://images.unsplash.com/photo-1526506118080-60fc8eb8fb38?w=500&q=60"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1526506118080-60fc8eb8fb38?w=500&q=60"
                                 style="height: 220px;">
-                            <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=500&q=60"
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=500&q=60"
                                 style="height: 160px;">
                         </div>
                     </div>
@@ -5239,7 +5118,7 @@
                             onchange="previewSocialPostPhoto(event)">
                         <div style="position:relative; width: 100%; height: 350px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); overflow:hidden; cursor:pointer;"
                             onclick="document.getElementById('social-post-file').click()">
-                            <img id="new-post-preview"
+                            <img loading="lazy" decoding="async" id="new-post-preview"
                                 src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80"
                                 style="width: 100%; height: 100%; object-fit: cover;">
                             <div
@@ -5278,14 +5157,14 @@
                             </div>
                             <div class="social-story-node"
                                 onclick="openSocialChat('dilala.g', 'https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff')">
-                                <div class="story-ring active"><img
+                                <div class="story-ring active"><img loading="lazy" decoding="async"
                                         src="https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff"></div>
                                 <span class="story-name">dilala.g</span>
                                 <div class="online-dot"></div>
                             </div>
                             <div class="social-story-node"
                                 onclick="openSocialChat('furkan_eng', 'https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff')">
-                                <div class="story-ring active"><img
+                                <div class="story-ring active"><img loading="lazy" decoding="async"
                                         src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff"></div>
                                 <span class="story-name">furkan_eng</span>
                                 <div class="online-dot"></div>
@@ -5300,7 +5179,7 @@
                         <div class="social-chat-list">
                             <div class="social-chat-item"
                                 onclick="openSocialChat('dilala.g', 'https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff')">
-                                <img src="https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff">
+                                <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff">
                                 <div class="chat-info">
                                     <div style="display: flex; justify-content: space-between;">
                                         <h4>dilala.g</h4><span class="time">Şimdi</span>
@@ -5311,7 +5190,7 @@
                             </div>
                             <div class="social-chat-item"
                                 onclick="openSocialChat('furkan_eng', 'https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff')">
-                                <img src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff">
+                                <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff">
                                 <div class="chat-info">
                                     <div style="display: flex; justify-content: space-between;">
                                         <h4>furkan_eng</h4><span class="time">12 min.</span>
@@ -5321,7 +5200,7 @@
                             </div>
                             <div class="social-chat-item"
                                 onclick="openSocialChat('m_emin_reis', 'https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff')">
-                                <img src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff">
+                                <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff">
                                 <div class="chat-info">
                                     <div style="display: flex; justify-content: space-between;">
                                         <h4>m_emin_reis</h4><span class="time">1 d.</span>
@@ -5340,7 +5219,7 @@
                         style="background-image: url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=800&q=80');">
                     </div>
                     <div class="profile-details-section">
-                        <img id="social-my-avatar" src="icon.png" class="profile-avatar-img">
+                        <img loading="lazy" decoding="async" id="social-my-avatar" src="icon.png" class="profile-avatar-img">
                         <h2 id="social-my-name" class="profile-fullname">Emirhan Çulcu</h2>
                         <span id="social-my-username" class="profile-username">@emirhan_clc</span>
 
@@ -5371,10 +5250,10 @@
                                 <span style="font-weight: bold; font-size: 18px;">›</span>
                             </div>
                             <div id="social-profile-photos" class="profile-photo-grid">
-                                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400"
+                                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400"
                                     style="grid-row: span 2; height: 100%;">
-                                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400">
-                                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400">
+                                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400">
+                                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400">
                             </div>
                         </div>
 
@@ -5382,10 +5261,10 @@
                         <div style="width: 100%; text-align: left; margin-bottom: 25px;">
                             <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px 0; color: var(--x-text);">Videolar</h3>
                             <div class="profile-photo-grid">
-                                <div style="position:relative;"><img
+                                <div style="position:relative;"><img loading="lazy" decoding="async"
                                         src="https://images.unsplash.com/photo-1526506118080-60fc8eb8fb38?w=400"><span
                                         style="position:absolute; top:5px; right:5px; font-size:16px;">▶️</span></div>
-                                <div style="position:relative;"><img
+                                <div style="position:relative;"><img loading="lazy" decoding="async"
                                         src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=400"><span
                                         style="position:absolute; top:5px; right:5px; font-size:16px;">▶️</span></div>
                             </div>
@@ -5417,7 +5296,7 @@
                 <div id="social-comments-list"
                     style="flex:1; overflow-y:auto; padding:15px 20px; display:flex; flex-direction:column; gap:15px;">
                     <div style="display:flex; gap:10px;">
-                        <img src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff"
+                        <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff"
                             style="width:30px; height:30px; border-radius:50%;">
                         <div style="background:var(--x-surface-2); padding:10px; border-radius:12px; border-top-left-radius:2px;">
                             <strong style="font-size:12px; color:var(--x-text);">furkan_eng</strong>
@@ -5448,7 +5327,7 @@
                     <!-- Liste Elemanları (Demo) -->
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <img src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff"
+                            <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff"
                                 style="width:40px; height:40px; border-radius:50%;">
                             <div>
                                 <h4 style="margin:0; font-size:14px; color:var(--x-text);">m_emin_reis</h4><span
@@ -5490,7 +5369,7 @@
                     <button onclick="closeSocialChat()"
                         style="background:transparent; border:none; font-size:24px; color:var(--x-text); cursor:pointer; padding: 0 10px;">←</button>
                     <div style="display:flex; align-items:center; gap:10px; flex:1; margin-left:10px;">
-                        <img id="social-active-chat-avatar" src=""
+                        <img loading="lazy" decoding="async" id="social-active-chat-avatar" src=""
                             style="width:36px; height:36px; border-radius:50%; object-fit:cover;">
                         <div style="display:flex; flex-direction:column;">
                             <h3 id="social-active-chat-name" style="margin:0; font-size:15px; color:var(--x-text);">Name</h3>
@@ -5527,7 +5406,7 @@
                 <div
                     style="display:flex; justify-content:space-between; align-items:center; padding:10px 15px; z-index:2;">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <img id="story-viewer-avatar" src=""
+                        <img loading="lazy" decoding="async" id="story-viewer-avatar" src=""
                             style="width:36px; height:36px; border-radius:50%; border: 2px solid var(--x-surface);">
                         <span id="story-viewer-name"
                             style="color:#fff; font-weight:bold; font-size:14px;">Name</span>
@@ -5539,7 +5418,7 @@
                 </div>
                 <div
                     style="flex:1; display:flex; justify-content:center; align-items:center; overflow:hidden; position:relative; margin-top:-60px; z-index:1;">
-                    <img id="story-viewer-img" src=""
+                    <img loading="lazy" decoding="async" id="story-viewer-img" src=""
                         style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
                 </div>
                 <div
@@ -5560,7 +5439,7 @@
 
                     <div style="display:flex; justify-content:center; margin-bottom:10px;">
                         <div style="position:relative;">
-                            <img id="edit-social-avatar-preview" src="icon.png"
+                            <img loading="lazy" decoding="async" id="edit-social-avatar-preview" src="icon.png"
                                 style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:3px solid var(--x-line-2);">
                             <div
                                 style="position:absolute; bottom:0; right:0; background:var(--goldnova); color:#fff; width:28px; height:28px; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:14px; border:2px solid var(--x-surface); cursor:pointer;">
@@ -5602,7 +5481,7 @@
                 <div style="flex:1; overflow-y:auto; padding:10px 20px; display:flex; flex-direction:column; gap:15px;">
                     <!-- Gerçek Bildirimler -->
                     <div style="display:flex; gap:12px; align-items:center; cursor: pointer;">
-                        <img src="https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff"
+                        <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Dilala&background=ffb3c6&color=fff"
                             style="width:40px; height:40px; border-radius:50%;">
                         <div style="flex:1;">
                             <p style="margin:0; font-size:13px; color:var(--x-text);"><strong>dilala.g</strong> liked your post.
@@ -5611,7 +5490,7 @@
                         </div>
                     </div>
                     <div style="display:flex; gap:12px; align-items:center; cursor: pointer;">
-                        <img src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff"
+                        <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Furkan&background=00d2ff&color=fff"
                             style="width:40px; height:40px; border-radius:50%;">
                         <div style="flex:1;">
                             <p style="margin:0; font-size:13px; color:var(--x-text);"><strong>furkan_eng</strong> started
@@ -5620,7 +5499,7 @@
                         </div>
                     </div>
                     <div style="display:flex; gap:12px; align-items:center; cursor: pointer;">
-                        <img src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff"
+                        <img loading="lazy" decoding="async" src="https://ui-avatars.com/api/?name=Muhammet&background=27ae60&color=fff"
                             style="width:40px; height:40px; border-radius:50%;">
                         <div style="flex:1;">
                             <p style="margin:0; font-size:13px; color:var(--x-text);"><strong>m_emin_reis</strong> commented:
@@ -6027,8 +5906,19 @@
     <script defer src="js/51-olympus2-takvim.js"></script>
     <script defer src="js/52-olympus2-mulakat-rapor.js"></script>
     <script defer src="js/53-olympus2-sorular.js"></script>
+    <script defer src="js/59-olympus2-sorular-ek.js"></script>
     <script defer src="js/54-olympus2-mulakat-salonu.js"></script>
     <script defer src="js/55-olympus3-dokunus.js"></script>
+    <script defer src="js/56-ios-uygulama.js"></script>
+    <script defer src="js/57-saat.js"></script>
+    <script defer src="js/60-hareket.js"></script>
+    <script defer src="js/61-mesafe-kosusu.js"></script>
+    <script defer src="js/62-strava.js"></script>
+    <script defer src="js/63-kosularim.js"></script>
+    <script defer src="js/64-sade.js"></script>
+    <script defer src="js/65-haftalik-rapor.js"></script>
+    <script defer src="js/66-ayarlar.js"></script>
+    <script defer src="js/58-ios-ozellikler.js"></script>
 </body>
 
 </html>

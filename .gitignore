@@ -25,3 +25,13 @@ android/local.properties
 .vscode/
 .DS_Store
 Thumbs.db
+
+# iPhone derlemesi
+/build/
+/out/
+/Payload/
+*.ipa
+
+# Saat derlemesi
+saat/build/
+/ohos/

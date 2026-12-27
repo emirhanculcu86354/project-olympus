@@ -1,0 +1,67 @@
+# Huawei saat uygulamasını derler (imzasız). İmza kullanıcının Huawei geliştirici hesabıyla atılır: SAAT-KURULUM.md
+name: Saat uygulaması
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['saat/**', 'scripts/saat-*', '.github/workflows/saat.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bin:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    env:
+      SDK_URL: https://repo.huaweicloud.com/openharmony/os/3.2-Release/ohos-sdk-windows_linux-public.tar.gz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+      - uses: actions/cache/restore@v4
+        id: sdk
+        with:
+          path: ohos
+          key: ohos-3.2-release-js-toolchains-v2
+      - name: OpenHarmony SDK
+        if: steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o sdk.tgz "$SDK_URL"
+          sum=$(curl -fsSL --retry 3 "$SDK_URL.sha256" | awk '{print $1}')
+          echo "$sum  sdk.tgz" | sha256sum -c -
+          tar tzf sdk.tgz | grep -v '/$' | head -40
+          mkdir raw ohos && tar xzf sdk.tgz -C raw --wildcards '*linux*js-*' '*linux*toolchains-*' && rm sdk.tgz
+          find raw -name '*.zip' -exec unzip -q {} -d ohos \;
+          rm -rf raw
+          # Derleyicinin bağımlılıkları SDK'da yok; DevEco Studio bunları ilk açılışta kurar
+          cd ohos/js/build-tools/ace-loader && ls && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund)
+          ls ../binary-tools
+      - uses: actions/cache/save@v4
+        if: steps.sdk.outputs.cache-hit != 'true'
+        with:
+          path: ohos
+          key: ohos-3.2-release-js-toolchains-v2
+      - run: OHOS_SDK="$PWD/ohos" scripts/saat-derle.sh
+      - name: Paketle ve anahtar komutlarını dene
+        run: |
+          mkdir paket && cp saat/build/out/*.bin ohos/toolchains/lib/hap-sign-tool.jar saat/imza/*.bat SAAT-KURULUM.md paket/
+          # .bat içindeki komutların aynısı, geçici bir şifreyle
+          mkdir deneme && cp paket/hap-sign-tool.jar deneme/ && cd deneme
+          grep -hE "^java .*generate-" ../saat/imza/1-anahtar-olustur.bat | sed 's/ || (.*//; s/%PW%/Deneme1234/g' | tr -d '\r' > k.sh
+          bash -e k.sh && ls -la olympus.p12 olympus.csr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olympus-saat
+          path: paket
+          retention-days: 90

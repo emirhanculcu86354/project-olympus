@@ -18,7 +18,7 @@
     };
     O2.LS = LS;
 
-    const DEFAULT_SETTINGS = { program: 'p1', restSec: 90, weeklyMail: true, weeklyTarget: 5, kcalGoal: 600 };
+    const DEFAULT_SETTINGS = { program: 'p1', restSec: 90, weeklyMail: true, weeklyTarget: 5, kcalGoal: 600, sade: true, reportDay: 'mon', reportShow: true };
     O2.settings = () => ({ ...DEFAULT_SETTINGS, ...LS.get('oly2_settings', {}) });
     O2.saveSettings = (patch) => {
         LS.set('oly2_settings', { ...O2.settings(), ...patch });
@@ -164,14 +164,25 @@
     // ==========================================
     // 📒 SEANS KAYITLARI
     // ==========================================
-    O2.sessions = () => LS.get('oly2_sessions', []);
-    O2.saveSessions = (list) => LS.set('oly2_sessions', list.slice(-300));
+    // Büyük listeler tek çizimde yüze yakın kez isteniyor: metin değişmedikçe yeniden çözümlenmez. Dönen dizi kopyadır.
+    const memo = {};
+    LS.list = (key) => {
+        const raw = localStorage.getItem(key), m = memo[key];
+        if (m && m.raw === raw) return m.list.slice();
+        let list = [];
+        try { list = JSON.parse(raw) || []; } catch (e) { }
+        if (!Array.isArray(list)) list = [];
+        memo[key] = { raw, list };
+        return list.slice();
+    };
+    O2.sessions = () => LS.list('oly2_sessions');
+    O2.saveSessions = (list) => LS.set('oly2_sessions', list.slice(-1500));
 
     // Eski "olympus_past_workouts" kayıtları + yeni seanslar: takvim/ısı haritası için tek kaynak
     O2.activityDays = () => {
         const set = new Set();
         O2.sessions().forEach(s => set.add(s.dayKey));
-        (LS.get('olympus_past_workouts', []) || []).forEach(w => {
+        LS.list('olympus_past_workouts').forEach(w => {
             const d = O2.parseDate(w.date);
             if (d) set.add(O2.dayKey(d));
         });
@@ -512,6 +523,7 @@
 
     // Yeni haftanın ilk açılışında geçen haftanın raporunu bir kez gönder (ayarlardan kapatılabilir)
     O2.maybeSendWeeklyReport = async () => {
+        if (O2.weeklyAuto) return O2.weeklyAuto(); // js/65: raporu ekranda açar ve e-postalar
         if (!O2.settings().weeklyMail) return;
         const thisWeek = O2.isoWeekId();
         if (LS.raw('oly2_last_report_week', '') === thisWeek) return;

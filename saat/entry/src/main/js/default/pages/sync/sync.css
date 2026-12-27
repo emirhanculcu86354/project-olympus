@@ -1,0 +1,6 @@
+.page { width: 466px; height: 466px; flex-direction: column; justify-content: center; align-items: center; background-color: #000000; }
+.t { width: 330px; height: 40px; text-align: center; font-size: 26px; color: #a9a9b4; }
+.box { width: 250px; height: 250px; margin-top: 6px; margin-bottom: 6px; justify-content: center; align-items: center; border-radius: 18px; background-color: #ffffff; }
+.qr { width: 222px; height: 222px; color: #000000; background-color: #ffffff; }
+.s { width: 300px; height: 38px; text-align: center; font-size: 26px; color: #e6c374; }
+.ok { width: 190px; height: 64px; border-radius: 32px; background-color: #22222a; color: #ffffff; font-size: 30px; }

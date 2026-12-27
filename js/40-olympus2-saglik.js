@@ -9,6 +9,8 @@
     const esc = (v) => escapeHTML(v);
 
     const HC = () => window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.Health;
+    const IOS = () => !!(O2.isIOSApp && O2.isIOSApp());
+    O2.healthName = () => IOS() ? 'Apple Sağlık' : 'Health Connect';
     const TYPES = ['steps', 'calories', 'restingHeartRate', 'heartRate', 'sleep', 'weight'];
     const cfg = () => ({ on: false, last: 0, ...(LS.get('oly2_health', {}) || {}) });
     const saveCfg = (patch) => LS.set('oly2_health', { ...cfg(), ...patch });
@@ -34,20 +36,59 @@
         try {
             const av = await plugin.isAvailable();
             if (!av.available) {
-                O2.toast('Health Connect bulunamadı · Play Store\'dan yükle', 'heart');
+                O2.toast(IOS() ? 'Apple Sağlık bu cihazda kullanılamıyor' : 'Health Connect bulunamadı · Play Store\'dan yükle', 'heart');
                 return false;
             }
             await plugin.requestAuthorization({ read: TYPES, write: [] });
             saveCfg({ on: true });
             const n = await O2.healthSync(true);
-            O2.toast(n ? `Health Connect bağlandı · ${n} kayıt alındı` : 'Health Connect bağlandı', 'heart');
+            // iOS, okuma izni reddedilse bile bunu söylemez: kayıt gelmediyse nereye bakılacağını yaz
+            O2.toast(n ? `${O2.healthName()} bağlandı · ${n} kayıt alındı` : IOS() ? 'Kayıt gelmedi · Huawei Health\'in Apple Sağlık iznini kontrol et' : 'Health Connect bağlandı', 'heart');
             return true;
         } catch (e) {
-            console.warn('Health Connect yetkisi alınamadı:', e);
-            O2.toast('İzin verilmedi', 'heart');
+            console.warn('Sağlık verisi yetkisi alınamadı:', e);
+            O2.toast(IOS() ? 'Apple Sağlık açılamadı · ücretsiz kurulum bu izni vermiyor olabilir' : 'İzin verilmedi', 'heart');
             return false;
         }
     };
+
+    // Kestirmeler'den gelen günlük değerler (iPhone, js/58): akla yatkın olmayanlar atlanır, yazılan kayıt sayısı döner
+    O2.healthApply = (dayKey, v) => {
+        const d = O2.parseDate(dayKey);
+        if (!d || !v) return 0;
+        let n = 0;
+        // Hareket ekranı (js/60): mesafe km ya da metre gelebilir
+        const ok = (x, lo, hi) => +x >= lo && +x <= hi ? +x : 0, extra = { dist: +v.dist > 200 ? ok(v.dist, 1, 2e5) : ok(v.dist, .01, 200) * 1000, ex: ok(v.min, 1, 1440), floors: ok(v.floors, 1, 500), kcal: ok(v.kcal, 1, 8000), steps: ok(v.steps, 1, 1e5) };
+        if (O2.moveSave && Object.values(extra).some(Boolean)) { O2.moveSave({ [dayKey]: extra }); n += ['dist', 'ex', 'floors'].filter(k => extra[k]).length; }
+        const put = (key, val, lo, hi) => { if (val >= lo && val <= hi) { upsert(key, d, val); n++; } };
+        put('olympus_cardio_history', Math.round(+v.steps), 1, 100000);
+        put('olympus_active_kcal_history', Math.round(+v.kcal), 1, 8000);
+        put('olympus_bpm_history', Math.round(+v.rhr), 26, 150);
+        // Kestirmeler uykuyu saat, dakika ya da saniye olarak verebilir
+        const h = +v.sleep > 1440 ? v.sleep / 3600 : +v.sleep > 24 ? v.sleep / 60 : +v.sleep;
+        put('olympus_sleep_history', Math.round(h * 10) / 10, 1, 16);
+        if (+v.weight >= 30 && +v.weight <= 250) {
+            const kg = String(Math.round(v.weight * 10) / 10), date = d.toLocaleDateString('tr-TR'), hist = LS.get('olympus_history', []) || [];
+            const last = hist[hist.length - 1];
+            if (last && last.date === date) last.weight = kg; else hist.push({ date, weight: kg });
+            LS.set('olympus_history', hist);
+            LS.set('olympus_profile', { ...(LS.get('olympus_profile', {}) || {}), w: kg });
+            n++;
+        }
+        return n;
+    };
+
+    // Apple Sağlık uykuyu evre evre ve birden çok kaynaktan (saat + telefon) verir: çakışan dilimler bir kez sayılır
+    function sleepByDay(samples, byDay) {
+        const spans = samples.filter(s => /^(asleep|rem|deep|light|core|sleeping)/i.test(String(s.sleepState || '')))
+            .map(s => [+new Date(s.startDate), +new Date(s.endDate)]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+        const merged = [];
+        spans.forEach(([a, b]) => { const l = merged[merged.length - 1]; if (l && a <= l[1]) l[1] = Math.max(l[1], b); else merged.push([a, b]); });
+        // Bir gecenin dilimleri (aradaki uyanıklık < 2 saat) uyanılan güne yazılır
+        const nights = [];
+        merged.forEach(([a, b]) => { const n = nights[nights.length - 1]; if (n && a - n.end < 2 * 36e5) { n.end = b; n.ms += b - a; } else nights.push({ end: b, ms: b - a }); });
+        nights.forEach(n => { const d = O2.startOfDay(new Date(n.end)), k = O2.dayKey(d); byDay[k] = byDay[k] || { d, min: 0 }; byDay[k].min += n.ms / 60000; });
+    }
 
     O2.healthSync = async (force) => {
         const plugin = HC();
@@ -72,9 +113,10 @@
         rhr.forEach(s => { if (s.value > 25) { upsert('olympus_bpm_history', new Date(s.startDate), Math.round(s.value)); count++; } });
         // Uyku: oturumlar uyanılan güne yazılır (uyanık dilimler hariç)
         try {
-            const { samples = [] } = await plugin.readSamples({ dataType: 'sleep', startDate: O2.addDays(start, -1).toISOString(), endDate: end.toISOString(), limit: 500 });
+            const { samples = [] } = await plugin.readSamples({ dataType: 'sleep', startDate: O2.addDays(start, -1).toISOString(), endDate: end.toISOString(), limit: IOS() ? 5000 : 500 });
             const byDay = {};
-            samples.forEach(s => {
+            if (IOS()) sleepByDay(samples, byDay);
+            else samples.forEach(s => {
                 if (/awake|out_of_bed/i.test(String(s.sleepState || ''))) return;
                 const d = O2.startOfDay(new Date(s.endDate));
                 const k = O2.dayKey(d);
@@ -108,30 +150,30 @@
 
     O2.healthDisconnect = () => {
         saveCfg({ on: false });
-        O2.toast('Health Connect eşitlemesi kapatıldı', 'heart');
+        O2.toast(`${O2.healthName()} eşitlemesi kapatıldı`, 'heart');
         O2.healthSheet();
     };
 
     O2.healthSheet = () => {
         const c = cfg(), supported = O2.healthSupported();
         const last = c.last ? new Date(c.last).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
-        O2.sheet('Health Connect', `
+        O2.sheet(O2.healthName(), `
             <div class="o2-card o2-card-glow" style="margin-bottom:14px">
                 <div class="o2-coach">
                     <div class="o2-backup-orb ${c.on && supported ? 'on' : ''}">${I('heart')}</div>
-                    <div style="flex:1"><h4>${!supported ? 'Android uygulamasında kullanılabilir' : c.on ? 'Bağlı' : 'Bağlı değil'}</h4>
-                    <p>${supported ? (c.on ? `Son eşitleme: ${esc(last)}` : 'Samsung Health, Google Fit, Mi Fitness ve saatlerin Health Connect\'e yazdığı veriler') : 'Bu özellik telefondaki Olympus Training (APK) uygulamasında çalışır.'}</p></div>
+                    <div style="flex:1"><h4>${!supported ? 'Telefon uygulamasında kullanılabilir' : c.on ? 'Bağlı' : 'Bağlı değil'}</h4>
+                    <p>${supported ? (c.on ? `Son eşitleme: ${esc(last)}` : IOS() ? 'Huawei Health ve saatinin Apple Sağlık\'a yazdığı veriler' : 'Samsung Health, Google Fit, Mi Fitness ve saatlerin Health Connect\'e yazdığı veriler') : 'Bu özellik telefona kurulan Olympus Training uygulamasında çalışır; web sürümünde çalışmaz.'}</p></div>
                 </div>
             </div>
             <div class="o2-list">
                 ${[['run', 'Adımlar', 'Hareket halkası ve kardiyo'], ['flame', 'Aktif kalori', 'Bugün ekranındaki kcal halkası'], ['heart', 'Dinlenik nabız', 'Hazırlık skoru'], ['moon', 'Uyku', 'Hazırlık skoru ve haftalık rapor'], ['scale', 'Kilo', 'Ağırlık trendi ve Akademi VKİ']]
                     .map(([ic, t, d]) => `<div class="o2-row"><div class="o2-row-idx">${I(ic)}</div><div class="o2-row-main"><h5>${t}</h5><p>${d}</p></div></div>`).join('')}
             </div>
-            <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--o2-text-3)">Veriler yalnızca okunur, son 7 gün alınır ve uygulama her açıldığında güncellenir. İzinleri Health Connect ayarlarından istediğin zaman geri alabilirsin.</p>
+            <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--o2-text-3)">Veriler yalnızca okunur, son 7 gün alınır ve uygulama her açıldığında güncellenir. İzinleri ${IOS() ? 'Ayarlar → Uygulamalar → Sağlık bölümünden' : 'Health Connect ayarlarından'} istediğin zaman geri alabilirsin.</p>
             ${supported ? (c.on ? `
             <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:16px" onclick="O2.healthSync(true).then(n => O2.toast(n + ' kayıt güncellendi', 'heart'))">${I('swap')}Şimdi eşitle</button>
             <button class="o2-btn o2-btn-ghost o2-btn-block" style="margin-top:10px" onclick="O2.healthDisconnect()">Bağlantıyı kes</button>` : `
-            <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:16px" onclick="O2.healthConnect().then(ok => ok && O2.healthSheet())">${I('heart')}Health Connect'e bağlan</button>`) : ''}`);
+            <button class="o2-btn o2-btn-gold o2-btn-block" style="margin-top:16px" onclick="O2.healthConnect().then(ok => ok && O2.healthSheet())">${I('heart')}${IOS() ? 'Apple Sağlık\'a bağlan' : 'Health Connect\'e bağlan'}</button>`) : ''}`);
     };
 
     // Açılışta ve uygulama öne geldiğinde arka planda eşitle
