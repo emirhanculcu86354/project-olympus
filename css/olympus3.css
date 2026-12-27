@@ -369,3 +369,4 @@ body.light-mode .modal { background: rgba(60, 52, 32, .4) !important; }
 .o2-btn svg { flex-shrink: 0; }
 .o2 button.o2-icon-btn { position: relative; } .o2 button.o2-icon-btn::after { content: ''; position: absolute; inset: -6px; }
 
+.o2 button.o2-meal-swap { position: relative; } .o2 button.o2-meal-swap::after { content: ''; position: absolute; inset: -14px -12px; }
