@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['ios/**', 'js/58-ios-ozellikler.js', 'capacitor.config.json', 'package-lock.json', 'scripts/build-www.js', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'js/**', 'css/**', 'olympus.html', 'capacitor.config.json', 'package-lock.json', 'scripts/build-www.js', '.github/workflows/ios.yml']
 
 permissions:
   contents: read
