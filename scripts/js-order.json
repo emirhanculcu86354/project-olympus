@@ -53,6 +53,7 @@
   "52-olympus2-mulakat-rapor.js",
   "53-olympus2-sorular.js",
   "59-olympus2-sorular-ek.js",
+  "67-olympus2-sorular-kaynakli.js",
   "54-olympus2-mulakat-salonu.js",
   "55-olympus3-dokunus.js",
   "56-ios-uygulama.js",
@@ -64,5 +65,9 @@
   "64-sade.js",
   "65-haftalik-rapor.js",
   "66-ayarlar.js",
+  "68-kardiyo-olcer.js",
+  "69-harita.js",
+  "70-kardiyo.js",
+  "71-aktivite.js",
   "58-ios-ozellikler.js"
 ]

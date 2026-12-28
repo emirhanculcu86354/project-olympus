@@ -19,7 +19,8 @@
     "@capacitor/core": "^8.5.0",
     "@capacitor/ios": "^8.7.2",
     "@capacitor/local-notifications": "^8.3.1",
-    "@capgo/capacitor-health": "^8.11.13"
+    "@capgo/capacitor-health": "^8.11.13",
+    "maplibre-gl": "5.24.2"
   },
   "devDependencies": {
     "@emailjs/browser": "^3.12.1",

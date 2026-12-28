@@ -32,9 +32,9 @@ fs.writeFileSync(path.join(root, 'ios/App/OlympusWidget/Plan.swift'), `// Otomat
 // "Günün sorusu" widget'ı: kısa cevaplı bilgi soruları, hedef kuruma göre
 const box = { window: {}, escapeHTML: String };
 box.window.O2 = {}; vm.createContext(box);
-for (const n of ['53-olympus2-sorular.js', '59-olympus2-sorular-ek.js']) vm.runInContext(fs.readFileSync(path.join(root, 'js', n), 'utf8'), box);
+for (const n of ['53-olympus2-sorular.js', '59-olympus2-sorular-ek.js', '67-olympus2-sorular-kaynakli.js']) vm.runInContext(fs.readFileSync(path.join(root, 'js', n), 'utf8'), box);
 const track = { tsk: 'astsubay', jandarma: 'asem', polis: 'pomem' };
-const cards = Object.keys(track).map(b => box.window.O2.INTERVIEW.cards(b, track[b]).filter(q => q.cat !== 'Kişisel' && q.cat !== 'Güncel' && q.q.length < 90 && q.a.length < 210).map(q => [q.q, q.a]));
+const cards = Object.keys(track).map(b => box.window.O2.INTERVIEW.cards(b, track[b]).filter(q => q.cat !== 'Kişisel' && q.cat !== 'Güncel' && q.q.length < 90 && q.a.length < 210).map(q => q.src ? [q.q, q.a, q.src] : [q.q, q.a]));
 fs.writeFileSync(path.join(root, 'ios/App/OlympusWidget/Questions.swift'), `// Otomatik üretildi: node scripts/saat-plan.js\nlet interviewCards: [[[String]]] = [\n${cards.map(l => '    [\n' + l.map(q => `        [${q.map(t => JSON.stringify(t)).join(', ')}]`).join(',\n') + '\n    ]').join(',\n')}\n]\n`);
 console.log('widget soruları', cards.map(l => l.length).join(' + '));
 console.log(`saat planı: ${out.map(p => p.length).join('+')} gün, ${fs.statSync(dest).size} bayt`);

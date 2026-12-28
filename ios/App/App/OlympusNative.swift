@@ -25,7 +25,11 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         CAPPluginMethod(name: "unlock", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "startTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pauseTrack", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "takePoints", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "trackState", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "trackClear", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "trackVoice", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "trackArm", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "trackFeed", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopTrack", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showWorkout", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "endWorkout", returnType: CAPPluginReturnPromise),
@@ -100,68 +104,81 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         }
     }
 
-    // MARK: Arka planda konum
-    private var manager: CLLocationManager?
-    private var points: [CLLocation] = []
-    private var denied = false
-    private var lastError = 0
+    // MARK: Kardiyo kaydı (motor: TrackRecorder.swift)
+    private let recorder = TrackRecorder.shared
 
     @objc func startTrack(_ call: CAPPluginCall) {
+        let goal = call.getArray("goal") ?? [], ghost = call.getArray("ghost") ?? []
+        func numbers(_ l: JSArray) -> [Double] { l.compactMap { ($0 as? NSNumber)?.doubleValue } }
+        let meta = TrackRecorder.Meta(
+            id: call.getString("id") ?? "", kind: call.getString("kind") ?? "run", title: call.getString("title") ?? "Kardiyo", symbol: call.getString("symbol") ?? "figure.run",
+            showsSpeed: call.getBool("speed") ?? false, voice: call.getBool("voice") ?? false, maxSpeed: call.getDouble("max") ?? 12,
+            start: (call.getDouble("start") ?? Date().timeIntervalSince1970 * 1000) / 1000, goal: numbers(goal), ghost: numbers(ghost))
         DispatchQueue.main.async {
-            self.points = []
-            self.sprintArmed = false
-            self.denied = false
-            self.lastError = 0
-            let m = self.manager ?? CLLocationManager()
-            self.manager = m
-            m.delegate = self
-            m.desiredAccuracy = kCLLocationAccuracyBest
-            m.distanceFilter = 3
-            m.activityType = .fitness
-            m.pausesLocationUpdatesAutomatically = false
-            m.allowsBackgroundLocationUpdates = true
-            m.showsBackgroundLocationIndicator = true
-            if m.authorizationStatus == .notDetermined { m.requestWhenInUseAuthorization() }
-            m.startUpdatingLocation()
-            self.meters = 0
-            self.lastPoint = nil
-            self.shownAt = .distantPast
-            self.kmVoice = call.getBool("voice") ?? false
-            self.kmStart = 0
-            self.track = .init(meters: 0, speed: 0, timerStart: Date(), paused: false, elapsed: 0)
-            self.beginTrackActivity(title: call.getString("title") ?? "Kardiyo", symbol: call.getString("symbol") ?? "figure.run", showsSpeed: call.getBool("speed") ?? false)
+            self.recorder.begin(meta)
             call.resolve()
         }
     }
 
-    @objc func takePoints(_ call: CAPPluginCall) {
+    /// Kaydın durumu ve "from" sırasından sonraki satırlar
+    @objc func trackState(_ call: CAPPluginCall) {
+        let from = max(0, call.getInt("from") ?? 0)
         DispatchQueue.main.async {
-            let taken = self.points.map { p -> JSObject in
-                ["lat": p.coordinate.latitude, "lon": p.coordinate.longitude, "acc": p.horizontalAccuracy, "t": p.timestamp.timeIntervalSince1970 * 1000]
-            }
-            self.points = []
-            call.resolve(["points": taken, "denied": self.denied, "error": self.lastError])
+            let r = self.recorder
+            var out: JSObject = ["active": r.active, "paused": r.paused, "restored": r.restored, "denied": r.denied, "coarse": r.coarse, "error": r.error, "count": r.rows.count, "meters": r.meters, "activities": r.activities,
+                                 "pulse": r.pulse, "pulseState": r.pulseState, "pulseName": r.pulseName]
+            if let m = r.meta { out["id"] = m.id; out["kind"] = m.kind; out["title"] = m.title; out["start"] = m.start * 1000; out["voice"] = m.voice; out["goal"] = m.goal; out["ghost"] = m.ghost }
+            if let p = r.fix { out["fix"] = [p.coordinate.latitude, p.coordinate.longitude, p.horizontalAccuracy, p.timestamp.timeIntervalSince1970 * 1000] as [Double] }
+            out["rows"] = r.rows.count > from ? r.rows[from...].map { $0 as JSArray } as JSArray : []
+            call.resolve(out)
         }
+    }
+
+    @objc func pauseTrack(_ call: CAPPluginCall) {
+        let paused = call.getBool("paused") ?? false
+        DispatchQueue.main.async { self.recorder.setPaused(paused); call.resolve() }
     }
 
     @objc func stopTrack(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.recorder.stop(); call.resolve() }
+    }
+
+    /// Web tarafı kaydı sakladı: dosya silinebilir
+    @objc func trackClear(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { self.recorder.clear(); call.resolve() }
+    }
+
+    @objc func trackVoice(_ call: CAPPluginCall) {
+        let on = call.getBool("on") ?? false
+        DispatchQueue.main.async { self.recorder.setVoice(on); call.resolve() }
+    }
+
+    /// Başlangıç ekranı: GPS'i ısıtır, istenirse nabız ölçer arar
+    @objc func trackArm(_ call: CAPPluginCall) {
+        let on = call.getBool("on"), pulse = call.getBool("pulse")
         DispatchQueue.main.async {
-            self.manager?.stopUpdatingLocation()
-            self.manager?.allowsBackgroundLocationUpdates = false
-            self.points = []
-            self.track = nil
-            Task { for a in Activity<TrackAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) } }
+            if let on { self.recorder.arm(on) }
+            if let pulse { self.recorder.findPulse(pulse) }
             call.resolve()
         }
     }
 
-    // Mesafe burada da hesaplanır: ekran kapalıyken web tarafı uyur, kilit ekranı yine güncel kalır
-    private var meters = 0.0
-    private var lastPoint: CLLocation?
+    /// Yalnız bulut denemesinde: yapay konumlar [t, enlem, boylam, doğruluk, hız]
+    @objc func trackFeed(_ call: CAPPluginCall) {
+        #if DEBUG
+        let list = (call.getArray("points") ?? []).compactMap { ($0 as? JSArray)?.compactMap { ($0 as? NSNumber)?.doubleValue } }.filter { $0.count == 5 }.map { p in
+            CLLocation(coordinate: .init(latitude: p[1], longitude: p[2]), altitude: 900, horizontalAccuracy: p[3], verticalAccuracy: 5, course: 0, courseAccuracy: 5, speed: p[4], speedAccuracy: 0.4, timestamp: Date(timeIntervalSince1970: p[0] / 1000))
+        }
+        DispatchQueue.main.async { self.recorder.inject(list); call.resolve(["n": list.count]) }
+        #else
+        call.resolve([:])
+        #endif
+    }
+
+    // MARK: Mesafe koşusunun konumu ve kilit ekranı
+    private var manager: CLLocationManager?
+    private var denied = false
     private var shownAt = Date.distantPast
-    private var kmVoice = false
-    /// Son kilometrenin başladığı süre (sn)
-    private var kmStart = 0.0
     private var track: TrackAttributes.ContentState?
 
     private func beginTrackActivity(title: String, symbol: String, showsSpeed: Bool) {
@@ -178,48 +195,11 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         Task { for a in Activity<TrackAttributes>.activities { await a.update(ActivityContent(state: track, staleDate: nil)) } }
     }
 
-    private func measure(_ p: CLLocation) {
-        guard track != nil, track?.paused == false, p.horizontalAccuracy >= 0, p.horizontalAccuracy <= 35 else { return }
-        if let last = lastPoint {
-            let d = p.distance(from: last), dt = p.timestamp.timeIntervalSince(last.timestamp)
-            if d < 3 || (dt > 0 && d / dt > 25) { return }
-            let km = Int((meters + d) / 1000)
-            if km > Int(meters / 1000), let start = track?.timerStart {
-                let elapsed = p.timestamp.timeIntervalSince(start), split = Int(elapsed - kmStart)
-                kmStart = elapsed
-                if kmVoice, split > 0 { announce("\(km) kilometre. Son kilometre \(split / 60) dakika \(split % 60) saniye", after: 0) }
-            }
-            meters += d
-            // Ani sıçramayı yumuşat
-            if dt > 0 { track?.speed = (track?.speed ?? 0) == 0 ? d / dt : (track?.speed ?? 0) * 0.7 + d / dt * 0.3 }
-        }
-        lastPoint = p
-        track?.meters = meters
-        if Date().timeIntervalSince(shownAt) >= 5 { showTrack() }
-    }
-
-    @objc func pauseTrack(_ call: CAPPluginCall) {
-        let paused = call.getBool("paused") ?? false, elapsed = (call.getDouble("elapsed") ?? 0) / 1000
-        DispatchQueue.main.async {
-            self.track?.paused = paused
-            self.track?.elapsed = elapsed
-            self.track?.timerStart = Date().addingTimeInterval(-elapsed)
-            self.lastPoint = nil
-            self.showTrack()
-            call.resolve()
-        }
-    }
-
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        if sprintArmed { return locations.forEach(measureSprint) }
-        locations.forEach(measure)
-        lastError = 0
-        points.append(contentsOf: locations.filter { $0.horizontalAccuracy >= 0 })
+        if sprintArmed { locations.forEach(measureSprint) }
     }
 
-    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        lastError = (error as NSError).code
-    }
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         denied = manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted
@@ -314,7 +294,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
             self.sprint = SprintMeter(target: target, factor: factor, start: start)
             self.spokenSplits = 0
             let at = Date(timeIntervalSince1970: start)
-            self.track = .init(meters: 0, speed: 0, timerStart: at, paused: false, elapsed: 0)
+            self.track = .init(meters: 0, speed: 0, timerStart: at, paused: false, elapsed: 0, goal: 0)
             self.shownAt = .distantPast
             self.beginTrackActivity(title: "\(Int(target)) metre", symbol: "figure.run", showsSpeed: false)
             // Geri sayım ve başlangıç sesi ekran kapansa da gelir
@@ -353,6 +333,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         s.add(.init(t: p.timestamp.timeIntervalSince1970, lat: p.coordinate.latitude, lon: p.coordinate.longitude, acc: p.horizontalAccuracy, speed: p.speed, speedAcc: p.speedAccuracy))
         sprint = s
         track?.meters = s.meters
+        track?.goal = min(1, s.meters / s.target)
         track?.speed = max(0, p.speed)
         if let finish = s.finish {
             track?.paused = true

@@ -214,7 +214,8 @@
         const fitness = Math.round(evs.length ? scores.reduce((a, b) => a + b, 0) / evs.length : 0);
         const qs = questions(st, false);
         const known = qs.filter(q => st.cards[q.id] && st.cards[q.id].r === 1).length;
-        const interview = Math.round(known / Math.max(1, qs.length) * 100);
+        // Kaynaklı ek sorular (js/67) hazırlık puanını düşürmesin: tam puan için ana banka kadar kart bilmek yeter
+        const interview = Math.min(100, Math.round(known / Math.max(1, qs.filter(q => !q.src).length) * 100));
         const docs = docList(st);
         const docDone = docs.filter((_, i) => (st.docs[st.track] || {})[i]).length;
         const docPct = Math.round(docDone / docs.length * 100);
@@ -920,7 +921,7 @@
         box.innerHTML = Object.keys(O2.INTERVIEW.topics).map(cat => {
             const list = all.filter(q => q.cat === cat);
             return !list.length ? '' : `<details class="o2-acad-lib" ${term ? 'open' : ''}><summary>${cat} <span>${list.length}</span></summary>${list.map(q => `
-                <details><summary>${(st.cards[q.id] || {}).r === 1 ? '<i>✓</i> ' : ''}${esc(q.q)}</summary><p>${esc(q.a)}</p>${q.tip ? `<p class="o2-acad-tip"><b>Dikkat:</b> ${esc(q.tip)}</p>` : ''}
+                <details><summary>${(st.cards[q.id] || {}).r === 1 ? '<i>✓</i> ' : ''}${esc(q.q)}</summary><p>${esc(q.a)}</p>${q.tip ? `<p class="o2-acad-tip"><b>Dikkat:</b> ${esc(q.tip)}</p>` : ''}${O2.srcLine ? O2.srcLine(q) : ''}
                     <button class="o2-link" onclick="O2.acadPractice(false, '', '${q.id}')">Kart olarak çalış</button></details>`).join('')}</details>`;
         }).join('') || '<div class="o2-empty">Eşleşen soru yok.</div>';
     };

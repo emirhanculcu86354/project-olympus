@@ -22,24 +22,25 @@
     } catch (e) { }
 
     // ---------- Koşu: ekran kapalıyken de konum ----------
-    let onPos = null, onErr = null, poll = null, draining = null;
-    const drain = () => draining = draining || quiet(N.takePoints()).then(r => {
+    // Kamp keşfi (js/09). Kardiyo kaydı doğrudan js/70'ten yürür.
+    let onPos = null, onErr = null, poll = null, draining = null, seen = 0;
+    const drain = () => draining = draining || quiet(N.trackState({ from: seen })).then(r => {
         draining = null;
-        if (!r || !onPos) return;
+        if (!r || !onPos || r.id !== 'kesif') return;
         if (r.denied && onErr) onErr({ code: 1 });
-        (r.points || []).forEach(p => onPos({ coords: { latitude: p.lat, longitude: p.lon, accuracy: p.acc }, timestamp: p.t }));
+        seen = r.count;
+        (r.rows || []).filter(p => p[1] === 0).forEach(p => onPos({ coords: { latitude: p[2], longitude: p[3], accuracy: p[4] }, timestamp: p[0] * 1000 }));
     });
     O2.nativeTrack = {
-        start(pos, err, title = 'Kardiyo', speed = false) {
-            onPos = pos; onErr = err;
-            const symbol = speed ? 'bicycle' : /yürü/i.test(title) ? 'figure.walk' : /keşif/i.test(title) ? 'figure.hiking' : 'figure.run';
-            quiet(N.startTrack({ title, symbol, speed, voice: !!O2.settings().voiceCoach })); // sesli koç açıksa her kilometreyi söyler
+        start(pos, err, title = 'Keşif') {
+            if (O2.runActive && O2.runActive()) { O2.toast('Önce süren kardiyo kaydını bitir', 'run'); return; }
+            onPos = pos; onErr = err; seen = 0;
+            quiet(N.startTrack({ id: 'kesif', kind: 'walk', title, symbol: 'figure.hiking', speed: false, voice: false, max: 8, start: Date.now(), goal: [0, 0, 0, 0], ghost: [] }));
             clearInterval(poll);
             poll = setInterval(() => { if (!document.hidden) drain(); }, 1000);
         },
-        pause(paused, elapsed) { quiet(N.pauseTrack({ paused, elapsed })); },
         drain,
-        stop() { if (!onPos) return; onPos = onErr = null; clearInterval(poll); quiet(N.stopTrack()); }
+        stop() { if (!onPos) return; onPos = onErr = null; clearInterval(poll); quiet(N.trackClear()); }
     };
 
     // ---------- Antrenman: kilit ekranı, Dinamik Ada ve dinlenme bildirimi ----------

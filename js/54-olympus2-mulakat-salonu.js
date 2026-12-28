@@ -185,6 +185,7 @@
             back.innerHTML = `
                 <div class="o2-fc-a"><small>${q.cat === 'Kişisel' ? 'Nasıl cevaplanır?' : 'Örnek cevap'}</small><p>${esc(q.a)}</p></div>
                 ${q.tip ? `<p class="o2-acad-tip"><b>Dikkat:</b> ${esc(q.tip)}</p>` : ''}
+                ${O2.srcLine ? O2.srcLine(q) : ''}
                 ${['Kişisel', 'Durum'].includes(q.cat) ? `<label class="o2-acad-own" onclick="event.stopPropagation()"><small>Kendi cevabın</small><textarea class="o2-input" rows="4" placeholder="Kendi cümlelerinle yaz; sonraki tekrarda burada görünür" oninput="O2.acadMine('${q.id}', this.value)">${esc(mine)}</textarea></label>` : ''}`;
             back.hidden = false;
             $('o2-fc-hint').textContent = 'Sola kaydır: tekrar et · sağa kaydır: biliyorum';
@@ -550,7 +551,7 @@ Adayın verdiği cevabı bu soru için bütün olarak değerlendir. Yalnızca ş
     };
     O2.studioOffline = () => { S.ai = false; O2.studioAnswer(); };
     function selfRate(it) {
-        $('o2-st-log').insertAdjacentHTML('beforeend', `<div class="o2-card o2-st-self"><small>Örnek cevap</small><p>${esc(it.q.a)}</p>${it.q.tip ? `<p class="o2-acad-tip"><b>Dikkat:</b> ${esc(it.q.tip)}</p>` : ''}<h5>Cevabını nasıl buldun?</h5><div class="o2-st-rate">${[['Zayıf', 6], ['Orta', 11], ['İyi', 15], ['Çok iyi', 19]].map(([l, v]) => `<button class="o2-btn o2-btn-ghost" onclick="O2.studioSelf(${v}, this)">${l}</button>`).join('')}</div></div>`);
+        $('o2-st-log').insertAdjacentHTML('beforeend', `<div class="o2-card o2-st-self"><small>Örnek cevap</small><p>${esc(it.q.a)}</p>${it.q.tip ? `<p class="o2-acad-tip"><b>Dikkat:</b> ${esc(it.q.tip)}</p>` : ''}${O2.srcLine ? O2.srcLine(it.q) : ''}<h5>Cevabını nasıl buldun?</h5><div class="o2-st-rate">${[['Zayıf', 6], ['Orta', 11], ['İyi', 15], ['Çok iyi', 19]].map(([l, v]) => `<button class="o2-btn o2-btn-ghost" onclick="O2.studioSelf(${v}, this)">${l}</button>`).join('')}</div></div>`);
         $('o2-st-log').scrollTop = 1e6;
         S.busy = true;
         $('o2-st-foot').hidden = true;

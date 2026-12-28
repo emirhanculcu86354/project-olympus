@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "programs": [
   {
    "id": "tsk-astsubay",
@@ -171,6 +171,13 @@
        "end": "2026-11-02",
        "note": "Son başvuru günü",
        "src": "https://gundemenot.com.tr/msb-muvazzaf-subay-basvurulari-2-kasima-kadar-surecek-10258559"
+      },
+      {
+       "k": "fitness",
+       "start": "2027-01-11",
+       "end": "2027-01-22",
+       "note": "Seçim aşaması faaliyetleri (tek haber kaynağı, çağrı tarihini PERTEM'den doğrula)",
+       "src": "https://www.egetelgraf.com/msb-2026-muvazzaf-subay-adaylarini-duyurdu-sinav-takvimi-ve-katilim-sartlari-belli-oldu-iste-gerekli-belgeler"
       }
      ]
     }
@@ -320,6 +327,12 @@
        "official": true,
        "note": "9.000 kişilik kontenjan",
        "src": "https://www.jsga.edu.tr/kurumlar/jsga.edu.tr/Duyurular/2026/kasim/uzman-erbas/2027-UZMAN-ERBAS-BASVURU-KILAVUZU.pdf"
+      },
+      {
+       "k": "pre",
+       "start": "2026-12-18",
+       "note": "Başvuru sonuçları açıklandı; sınav ücreti için Personel Temin sayfasına bak",
+       "src": "https://yenisokegazetesi.com/haber/29359953/jandarma-uzman-erbas-basvuru-sonuclari-aciklandi-mi-18-aralik-sonuc-sorgulama-ekrani-nerede"
       }
      ]
     }

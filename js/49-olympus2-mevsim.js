@@ -164,7 +164,7 @@
     const watcher = new MutationObserver(() => { watch(); sync(); });
     const watched = new Set();
     function watch() {
-        ['oly2-screen', 'hub-screen', 'o2-player', 'o2-cardio', 'o2-sheet-layer', 'o2-inbox', 'o2-studio', 'o2-sprint'].forEach(id => {
+        ['oly2-screen', 'hub-screen', 'o2-player', 'o2-cardio', 'o2-sheet-layer', 'o2-inbox', 'o2-studio', 'o2-sprint', 'o2-run', 'o2-activity'].forEach(id => {
             const el = $(id);
             if (!el || watched.has(el)) return;
             watched.add(el);

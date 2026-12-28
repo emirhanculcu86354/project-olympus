@@ -36,6 +36,8 @@ const VENDOR = {
     'https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js': 'firebase/firebase-database-compat.js',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css': 'leaflet/dist/leaflet.css',
     'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js': 'leaflet/dist/leaflet.js',
+    'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css': 'maplibre-gl/dist/maplibre-gl.css',
+    'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js': 'maplibre-gl/dist/maplibre-gl.js',
     'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js': '@emailjs/browser/dist/email.min.js'
 };
 const page = path.join(out, 'olympus.html');

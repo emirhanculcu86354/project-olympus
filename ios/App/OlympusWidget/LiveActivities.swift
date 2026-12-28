@@ -155,17 +155,23 @@ struct WorkoutLiveActivity: Widget {
 }
 
 // MARK: Koşu, bisiklet, keşif
+
+
 private struct TrackText {
     let a: TrackAttributes
     let s: TrackAttributes.ContentState
-    var distance: String { (s.meters / 1000).formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "tr_TR"))) }
-    var pace: String {
-        guard s.speed > 0.4 else { return "—" }
-        if a.showsSpeed { return (s.speed * 3.6).formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "tr_TR"))) }
-        let sec = Int(1000 / s.speed)
+    private static let tr = Locale(identifier: "tr_TR")
+    var distance: String { (s.meters / 1000).formatted(.number.precision(.fractionLength(2)).locale(Self.tr)) }
+    private func rate(_ v: Double) -> String {
+        guard v > 0.4 else { return "–" }
+        if a.showsSpeed { return (v * 3.6).formatted(.number.precision(.fractionLength(1)).locale(Self.tr)) }
+        let sec = Int(1000 / v)
         return "\(sec / 60):" + String(format: "%02d", sec % 60)
     }
-    var paceUnit: String { a.showsSpeed ? "km/s" : "dk/km" }
+    var pace: String { rate(s.speed) }
+    var average: String { rate(s.average) }
+    var paceUnit: String { a.showsSpeed ? "km/s" : "tempo" }
+    var lead: String? { s.lead.map { "\($0 >= 0 ? "+" : "−")\(abs($0)) sn" } }
 }
 
 private struct TrackClock: View {
@@ -176,66 +182,143 @@ private struct TrackClock: View {
     }
 }
 
+/// Geçilen yol: eski bölümü sönük, son bölümü parlak
+private struct RouteLine: View {
+    let path: [Int]
+    var width: CGFloat = 3.5
+    var body: some View {
+        Canvas { g, size in
+            let n = path.count / 2
+            guard n > 1 else { return }
+            let side = min(size.width, size.height) - 10, ox = (size.width - side) / 2, oy = (size.height - side) / 2
+            func at(_ i: Int) -> CGPoint { CGPoint(x: ox + CGFloat(path[i * 2]) / 99 * side, y: oy + CGFloat(path[i * 2 + 1]) / 99 * side) }
+            for i in 1..<n {
+                var p = Path()
+                p.move(to: at(i - 1))
+                p.addLine(to: at(i))
+                g.stroke(p, with: .color(ember.opacity(0.35 + 0.65 * Double(i) / Double(n))), style: StrokeStyle(lineWidth: width, lineCap: .round))
+            }
+            let e = at(n - 1)
+            g.fill(Path(ellipseIn: CGRect(x: e.x - 7, y: e.y - 7, width: 14, height: 14)), with: .color(gold.opacity(0.35)))
+            g.fill(Path(ellipseIn: CGRect(x: e.x - 4, y: e.y - 4, width: 8, height: 8)), with: .color(.white))
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 private struct Metric<V: View>: View {
     let label: String
     @ViewBuilder var value: V
     var body: some View {
         VStack(alignment: .leading, spacing: 1) {
-            value.font(.system(size: 21, weight: .heavy)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+            value.font(.system(size: 19, weight: .heavy)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
             Text(label).font(.system(size: 12, weight: .semibold)).foregroundStyle(soft)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
+private struct TrackMetrics: View {
+    let t: TrackText
+    var body: some View {
+        HStack(spacing: 10) {
+            Metric(label: "süre") { TrackClock(s: t.s) }
+            Metric(label: t.paceUnit) { Text(t.pace) }
+            if t.s.pulse > 0 { Metric(label: "nabız") { Text("\(t.s.pulse)") } } else { Metric(label: "ortalama") { Text(t.average) } }
+        }
+    }
+}
+
+private struct GoalBar: View {
+    let value: Double
+    var body: some View {
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.white.opacity(0.14))
+                Capsule().fill(LinearGradient(colors: [ember, gold], startPoint: .leading, endPoint: .trailing)).frame(width: max(6, g.size.width * value))
+            }
+        }
+        .frame(height: 6)
+    }
+}
+
+private struct TrackButton: View {
+    let paused: Bool
+    var body: some View {
+        Button(intent: ToggleTrackIntent()) {
+            Image(systemName: paused ? "play.fill" : "pause.fill").font(.system(size: 17, weight: .heavy)).foregroundStyle(ink).frame(width: 44, height: 44).background(paused ? gold : .white, in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(paused ? "Devam et" : "Duraklat")
+    }
+}
+
 struct TrackLiveActivity: Widget {
-    private let tint = Color(red: 0.24, green: 0.86, blue: 0.59)
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: TrackAttributes.self) { context in
-            let t = TrackText(a: context.attributes, s: context.state)
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Label(context.attributes.title, systemImage: context.attributes.symbol).font(.system(size: 14, weight: .bold)).foregroundStyle(tint)
-                    Spacer()
-                    if context.state.paused { Text("Duraklatıldı").font(.system(size: 13, weight: .bold)).foregroundStyle(gold) }
-                }
-                HStack(alignment: .bottom, spacing: 16) {
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(t.distance).font(.system(size: 46, weight: .heavy)).monospacedDigit().contentTransition(.numericText())
-                        Text("km").font(.system(size: 16, weight: .bold)).foregroundStyle(soft)
+            let t = TrackText(a: context.attributes, s: context.state), sprint = context.attributes.title.hasSuffix("metre")
+            VStack(alignment: .leading, spacing: 11) {
+                HStack(spacing: 14) {
+                    if context.state.path.count > 3 {
+                        RouteLine(path: context.state.path).frame(width: 74, height: 74).background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    } else {
+                        Image(systemName: context.attributes.symbol).font(.system(size: 30, weight: .bold)).foregroundStyle(ember).frame(width: 74, height: 74).background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     }
-                    .fixedSize()
-                    Metric(label: "süre") { TrackClock(s: context.state) }
-                    Metric(label: t.paceUnit) { Text(t.pace) }
+                    VStack(alignment: .leading, spacing: 0) {
+                        HStack(spacing: 6) {
+                            Text(context.state.paused ? "Duraklatıldı" : context.attributes.title).foregroundStyle(context.state.paused ? gold : soft)
+                            if let lead = t.lead { Text(lead).foregroundStyle((context.state.lead ?? 0) >= 0 ? gold : ember) }
+                        }
+                        .font(.system(size: 13, weight: .bold))
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            Text(t.distance).font(.system(size: 44, weight: .heavy)).monospacedDigit().contentTransition(.numericText())
+                            Text("km").font(.system(size: 16, weight: .bold)).foregroundStyle(soft)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if !sprint { TrackButton(paused: context.state.paused) }
                 }
+                TrackMetrics(t: t)
+                if context.state.goal >= 0 { GoalBar(value: context.state.goal) }
             }
             .foregroundStyle(.white)
-            .padding(16)
+            .padding(14)
             .activityBackgroundTint(ink)
-            .activitySystemActionForegroundColor(tint)
+            .activitySystemActionForegroundColor(gold)
         } dynamicIsland: { context in
-            let t = TrackText(a: context.attributes, s: context.state)
+            let t = TrackText(a: context.attributes, s: context.state), sprint = context.attributes.title.hasSuffix("metre")
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: context.attributes.symbol).font(.system(size: 22, weight: .bold)).foregroundStyle(ink).frame(width: 48, height: 48).background(tint, in: Circle()).padding(.leading, 4)
+                    Group {
+                        if context.state.path.count > 3 { RouteLine(path: context.state.path, width: 3) } else { Image(systemName: context.attributes.symbol).font(.system(size: 24, weight: .bold)).foregroundStyle(ember) }
+                    }
+                    .frame(width: 58, height: 58)
                 }
                 DynamicIslandExpandedRegion(.center) {
                     HStack(alignment: .firstTextBaseline, spacing: 3) {
-                        Text(t.distance).font(.system(size: 34, weight: .heavy)).monospacedDigit()
+                        Text(t.distance).font(.system(size: 36, weight: .heavy)).monospacedDigit().contentTransition(.numericText())
                         Text("km").font(.system(size: 14, weight: .bold)).foregroundStyle(soft)
                     }
+                    .padding(.top, 8)
                 }
+                DynamicIslandExpandedRegion(.trailing) { if !sprint { TrackButton(paused: context.state.paused).padding(.top, 8) } }
                 DynamicIslandExpandedRegion(.bottom) {
-                    HStack { Metric(label: "süre") { TrackClock(s: context.state) }; Metric(label: t.paceUnit) { Text(t.pace) } }.padding(.horizontal, 8).padding(.top, 4)
+                    VStack(spacing: 9) {
+                        TrackMetrics(t: t)
+                        if context.state.goal >= 0 { GoalBar(value: context.state.goal) }
+                    }
+                    .padding(.horizontal, 6)
                 }
             } compactLeading: {
-                Image(systemName: context.state.paused ? "pause.fill" : context.attributes.symbol).foregroundStyle(tint)
+                if context.state.paused { Image(systemName: "pause.fill").foregroundStyle(gold) }
+                else if context.state.path.count > 7 { RouteLine(path: context.state.path, width: 2).frame(width: 24, height: 24) }
+                else { Image(systemName: context.attributes.symbol).foregroundStyle(ember) }
             } compactTrailing: {
-                Text(t.distance).font(.system(size: 14, weight: .heavy)).monospacedDigit().foregroundStyle(tint)
+                Text(t.distance).font(.system(size: 14, weight: .heavy)).monospacedDigit().foregroundStyle(gold)
             } minimal: {
-                Image(systemName: context.attributes.symbol).foregroundStyle(tint)
+                Image(systemName: context.attributes.symbol).foregroundStyle(ember)
             }
-            .keylineTint(tint)
+            .keylineTint(ember)
         }
     }
 }

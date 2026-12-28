@@ -35,11 +35,33 @@ struct TrackAttributes: ActivityAttributes {
         var timerStart: Date
         var paused: Bool
         var elapsed: Double
+        /// Hareket hâlindeki ortalama hız (m/sn)
+        var average = 0.0
+        var climb = 0.0
+        var pulse = -1
+        /// Hedefin 0–1 ilerlemesi; hedef yoksa -1
+        var goal = -1.0
+        /// Hayaletle fark (sn); artı önde
+        var lead: Int?
+        /// Rota: 0–99 karesinde x, y, x, y…
+        var path: [Int] = []
     }
 
     var title: String
     var symbol: String
     var showsSpeed: Bool
+}
+
+enum TrackSignal { static let toggle = Notification.Name("olympus.track.toggle") }
+
+@available(iOS 17.0, *)
+struct ToggleTrackIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Kardiyoyu duraklat ya da sürdür"
+    static var isDiscoverable = false
+    func perform() async throws -> some IntentResult {
+        await MainActor.run { NotificationCenter.default.post(name: TrackSignal.toggle, object: nil) }
+        return .result()
+    }
 }
 
 enum RestNotice {

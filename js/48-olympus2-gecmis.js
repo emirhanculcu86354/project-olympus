@@ -174,11 +174,7 @@
         return `
             <p class="o2-detail-when">${esc(timeRange(s))}</p>
             ${hasRoute ? `
-            <div class="o2-route-wrap">
-                <div id="o2-route-map" class="o2-cardio-mini o2-route-map"></div>
-                <button class="o2-route-full" onclick="O2.routeFullscreen()" aria-label="Haritayı büyüt">${I('plus')}</button>
-                ${splits.length > 1 ? '<div class="o2-route-legend"><i></i>hızlı<b></b>yavaş</div>' : ''}
-            </div>` : `<div class="o2-card o2-empty" style="padding:22px">${I('run')}<br>Bu seansta GPS rotası kaydedilmedi.</div>`}
+            <button class="rn-open" onclick="O2.activityOpen(${jsArg(s.id)})">${O2.routeSVG(s.route, 180, 340)}<span>3B haritada aç</span></button>` : `<div class="o2-card o2-empty" style="padding:22px">${I('run')}<br>Bu seansta GPS rotası kaydedilmedi.</div>`}
             <div class="o2-grid-3" style="margin-top:12px">
                 ${stat('Mesafe', `${O2.fmtNum(s.distanceKm, 2)}<small> km</small>`)}
                 ${stat('Süre', O2.fmtClock(s.durationSec))}

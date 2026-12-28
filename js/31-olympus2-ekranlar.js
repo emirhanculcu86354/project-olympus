@@ -275,6 +275,7 @@
             </div>
 
             <!--s:resume-->
+            ${O2.runLiveCard ? O2.runLiveCard() : ''}
             ${active ? `
             <div class="o2-card o2-card-glow is-tap" onclick="O2.resumeSession()" style="margin-bottom:12px;">
                 <div class="o2-coach">

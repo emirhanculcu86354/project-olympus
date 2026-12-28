@@ -73,3 +73,5 @@ body.o2-sade .o2-title { font-size: 34px; }
 .o2-report nav { display: flex; justify-content: center; gap: 7px; height: 22px; align-items: center; } .o2-report nav i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); } .o2-report nav i.on { background: var(--o2-gold); }
 .o2-report footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px calc(var(--o2-safe-bottom, env(safe-area-inset-bottom)) + 12px); } .o2-report footer .o2-btn { padding-left: 8px; padding-right: 8px; } .o2-report.none footer { visibility: hidden; } .o2-rp-none { margin: auto; max-width: 300px; text-align: center; font-size: 15px; line-height: 1.6; color: var(--o2-text-2); }
 @media (min-width: 900px) { .o2-report footer { width: 460px; margin: 0 auto; padding-top: 14px; } .o2-report nav { display: none; } }
+
+.o2-acad-src { margin: 12px 0 0 !important; font-size: 13px !important; line-height: 1.5; color: var(--o2-text-2); } .o2-acad-src a { color: var(--o2-text); text-underline-offset: 3px; }
