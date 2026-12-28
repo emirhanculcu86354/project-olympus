@@ -1,3 +1,13 @@
+# Kardiyo baştan — 2026-12-28 (v115)
+
+- **Çökme düzeltildi:** iPhone'da ikinci GPS noktasında uygulama kapanıyordu (`track?.speed = (track?.speed …)`: aynı değere hem yazma hem okuma, Swift çalışma anında durduruyor). Sanal iPhone tek nokta verdiği için görülmemişti; bulut denemesi artık 90 nokta geçiriyor ve kaydın ortasında uygulamayı kapatıp geri gelişini de deniyor.
+- **Kayıt kaybolmaz:** iPhone'da `TrackRecorder.swift` her satırı diske yazar, uygulama açılınca sürdürür. Web'de satırlar IndexedDB'de durur.
+- **Ölçer** (`TrackMeter.swift` = `js/68`): GPS hızı + konum + adım sayacı + barometre; iki sürüm `scripts/takip-deneme.*` ile birebir karşılaştırılır.
+- **Yeni ekranlar** (`js/70`, `js/71`, `css/kardiyo.css`): başlangıç (hedef, aralık, hayalet), canlı kayıt, küçültme, bitmiş aktivite, 3B uçuş, haritalı görsel ve GPX.
+- **3B harita** (`js/69`): MapLibre + OpenFreeMap, anahtarsız; internet yoksa ızgara üstünde yalnız iz.
+- **Canlı nabız:** standart Bluetooth nabız yayını (göğüs bandı ya da yayın açık saat).
+- Kilit ekranı ve Dinamik Ada: canlı rota çizgisi, hedef, hayalet farkı, Duraklat düğmesi.
+
 # Kaynaklı mülakat soruları ve saatlik widget — 2026-12-28 (v114)
 
 - **288 yeni soru** (`js/67`, kaynağı `data/sorular-*.txt`): kanun soruları mevzuat.gov.tr'deki güncel metinlerden, tarih ve genel kültür soruları Vikipedi'den. Her sorunun kaynağı ve metinden birebir alıntısı kayıtlı; `scripts/sorular-kur.py` alıntıyı kaynakta bulamazsa dosyayı üretmez.

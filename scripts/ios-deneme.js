@@ -8,30 +8,33 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         ['loading-screen', 'login-screen'].forEach(id => { const e = document.getElementById(id); e.classList.add('hidden'); e.style.display = 'none'; });
         O2.cloudSave = () => { }; O2.open();
         log('kutu', await N.takeInbox());
+        // İkinci açılış: zorla kapatılan kayıt geri gelmeli
+        const old = await N.trackState({ from: 0 });
+        if (old.active) { await wait(2500); const R = O2.runDebug(); log('kurtarma', { satir: old.count, metre: Math.round(old.meters), duraklatildi: old.paused, ekran: O2.isCardioOpen(), web: R && Math.round(R.meter.meters) }); return; }
         navigator.vibrate([10, 20, 10]);
         const o = [0, 1, 2, 3].find(i => !O2.dayPlan(i).isRest);
         O2.startSession(o);
         await wait(500);
         const S = O2.activeSession();
 log('canli', await N.showWorkout({ title: 'İtme (Push)', exercise: 'Bench Press', setNo: 2, setCount: 4, load: '82,5 kg × 8', done: 5, total: 28, restSec: 90, startedAt: S.startedAt, restStart: Date.now(), restUntil: Date.now() + 25000, next: 'Incline DB Press', nextSets: 4, nextLoad: '30 kg × 10' }));
-        // Eklentiyi arayüzü atlayarak ölç: her satır, son sorgudan beri gelen ham noktalar
-        let all = [], tur = 0;
-        const al = async (ad) => { const r = await N.takePoints(); all.push(...r.points); log('konum ' + ad, { yeni: r.points.length, toplam: all.length, hata: r.error, red: r.denied, son: r.points.slice(-1)[0] || null }); };
         await N.sprintArm(); await N.sprintStart({ target: 400, factor: 1, start: Date.now() }); log('mesafe', await N.sprintState()); await N.sprintStop();
         log('adim', await N.steps({ days: 7 }));
         let sozler = 0; N.addListener('spoken', () => sozler++);
         await N.speakQueue({ items: [{ text: 'Bir', after: 1 }, { text: 'İki', after: 1 }, { text: 'Üç', after: 1 }] });
         setTimeout(() => log('ses', sozler), 15000);
-        await N.probe();
-        await N.startTrack({ title: 'Koşu', symbol: 'figure.run', speed: false });
+        // Kardiyo: 90 yapay GPS noktası gerçek yoldan geçer (ikinci noktada çökme hatası böyle yakalanır)
+        await N.endWorkout();
+        const t0 = Date.now(), ghost = Array.from({ length: 30 }, (_, i) => (i + 1) * 40);
+        localStorage.oly2_cardio = JSON.stringify({ kind: 'run', type: 'distance', km: 5, voice: true });
+        await N.startTrack({ id: 'o2c_deneme', kind: 'run', title: 'Koşu', symbol: 'figure.run', speed: false, voice: true, max: 12, start: t0, goal: [1, 5000, 0, 0], ghost });
         log('takip', 'basladi');
-        for (; tur < 5; tur++) { await wait(5000); await al('on' + tur); log('ayarlar', await N.probe()); }
-        document.addEventListener('visibilitychange', async () => {
-            if (document.hidden) return log('arkaya gecti', all.length);
-            await al('arkadan donus'); log('ayarlar', await N.probe());
-            const t = all.map(p => p.t / 1000);
-            log('bosluk', { enUzun: Math.round(Math.max(0, ...t.slice(1).map((x, i) => x - t[i]))), sure: Math.round(t[t.length - 1] - t[0]) });
-        });
+        for (let i = 0; i < 90; i++) { const a = i / 40; await N.trackFeed({ points: [[t0 + i * 1000, 39.92 + Math.sin(a) * .0012, 32.854 + (1 - Math.cos(a)) * .0016, 5, 3.1]] }); if (i % 30 === 0) await wait(300); }
+        const s = await N.trackState({ from: 0 });
+        log('kardiyo', { satir: s.count, metre: Math.round(s.meters), nabiz: s.pulseState });
+        await N.pauseTrack({ paused: true }); log('duraklat', (await N.trackState({ from: 1e9 })).paused); await N.pauseTrack({ paused: false });
+        await O2.runRestore(); O2.runOpen(); await wait(6000);
+        log('ekran', { acik: O2.isCardioOpen(), webgl: !!document.querySelector('.maplibregl-canvas'), harita: document.getElementById('rn-map').classList.contains('acik'), yazi: document.getElementById('rn-hud').innerText.replace(/\s+/g, ' ').slice(0, 120) });
+        document.addEventListener('visibilitychange', async () => { if (document.hidden) return log('arkaya gecti', 1); log('bosluk', { satir: (await N.trackState({ from: 1e9 })).count }); });
         log('hazir', 1);
     } catch (e) { log('HATA', String(e && e.stack || e)); }
 }, 9000));
