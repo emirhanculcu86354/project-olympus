@@ -1,3 +1,8 @@
+# Kardiyoda mevsim teması ve Başlat çubuğu — 2026-12-28 (v117)
+
+- Mevsim teması kardiyo ekranlarına da işler: vurgu renkleri, harita tonları (`js/69` → `TONES`) ve kar, yaprak, ateş böceği tuvali. İzin ısı renkleri hızı anlattığı için değişmez.
+- Başlat düğmesinin arkası kapalı: kayan yazılar altından görünmez.
+
 # Kardiyo baştan — 2026-12-28 (v115)
 
 - **Çökme düzeltildi:** iPhone'da ikinci GPS noktasında uygulama kapanıyordu (`track?.speed = (track?.speed …)`: aynı değere hem yazma hem okuma, Swift çalışma anında durduruyor). Sanal iPhone tek nokta verdiği için görülmemişti; bulut denemesi artık 90 nokta geçiriyor ve kaydın ortasında uygulamayı kapatıp geri gelişini de deniyor.

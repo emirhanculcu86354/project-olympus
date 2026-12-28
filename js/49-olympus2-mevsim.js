@@ -61,7 +61,8 @@
     let bits = [], season = null, raf = 0, last = 0, w = 0, h = 0, scale = 1, sizedFor = '';
 
     const shown = (el) => el && !el.classList.contains('hidden') && el.style.display !== 'none';
-    const host = () => [$('oly2-screen'), $('hub-screen')].find(shown) || null;
+    // Kardiyo ekranları kendi katmanında: taneler haritanın üstünde, yazıların altında
+    const host = () => { const main = [$('oly2-screen'), $('hub-screen')].find(shown) || null; return main && main.id === 'oly2-screen' ? [$('o2-activity'), $('o2-run')].find(shown) || main : main; };
     // Oynatıcı, alt sayfa ya da bildirim paneli ekranı kapladığında boşuna çizme
     const covered = () => !!document.querySelector('.o2-player:not(.hidden), .o2-sheet-layer.open, .o2-inbox.open, .o2-studio:not(.hidden)');
 
@@ -113,7 +114,7 @@
         const name = O2.activeSeason();
         const target = name && config().density && !calm.matches ? host() : null;
         if (!target) { stop(); if (canvas.parentNode) canvas.remove(); return; }
-        if (canvas.parentNode !== target) target.prepend(canvas);
+        if (canvas.parentNode !== target) { target.prepend(canvas); sizedFor = ''; }
         resize(name);
         if (document.hidden || covered()) return stop();
         if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
@@ -168,7 +169,7 @@
             const el = $(id);
             if (!el || watched.has(el)) return;
             watched.add(el);
-            watcher.observe(el, { attributes: true, attributeFilter: ['class', 'style'], childList: id === 'oly2-screen' });
+            watcher.observe(el, { attributes: true, attributeFilter: ['class', 'style'], childList: ['oly2-screen', 'o2-run', 'o2-activity'].includes(id) });
         });
     }
     watch();
