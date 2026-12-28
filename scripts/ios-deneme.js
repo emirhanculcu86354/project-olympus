@@ -10,7 +10,7 @@ const test = () => document.addEventListener('DOMContentLoaded', () => setTimeou
         log('kutu', await N.takeInbox());
         // İkinci açılış: zorla kapatılan kayıt geri gelmeli
         const old = await N.trackState({ from: 0 });
-        if (old.active) { await wait(2500); const R = O2.runDebug(); log('kurtarma', { satir: old.count, metre: Math.round(old.meters), duraklatildi: old.paused, ekran: O2.isCardioOpen(), web: R && Math.round(R.meter.meters) }); return; }
+        if (old.active) { await wait(2500); const R = O2.runDebug(); log('kurtarma', { satir: old.count, metre: Math.round(old.meters), duraklatildi: old.paused, canli: old.activities, ekran: O2.isCardioOpen(), web: R && Math.round(R.meter.meters) }); return; }
         navigator.vibrate([10, 20, 10]);
         const o = [0, 1, 2, 3].find(i => !O2.dayPlan(i).isRest);
         O2.startSession(o);
@@ -30,7 +30,7 @@ log('canli', await N.showWorkout({ title: 'İtme (Push)', exercise: 'Bench Press
         log('takip', 'basladi');
         for (let i = 0; i < 90; i++) { const a = i / 40; await N.trackFeed({ points: [[t0 + i * 1000, 39.92 + Math.sin(a) * .0012, 32.854 + (1 - Math.cos(a)) * .0016, 5, 3.1]] }); if (i % 30 === 0) await wait(300); }
         const s = await N.trackState({ from: 0 });
-        log('kardiyo', { satir: s.count, metre: Math.round(s.meters), nabiz: s.pulseState });
+        log('kardiyo', { satir: s.count, metre: Math.round(s.meters), nabiz: s.pulseState, canli: s.activities });
         await N.pauseTrack({ paused: true }); log('duraklat', (await N.trackState({ from: 1e9 })).paused); await N.pauseTrack({ paused: false });
         await O2.runRestore(); O2.runOpen(); await wait(6000);
         log('ekran', { acik: O2.isCardioOpen(), webgl: !!document.querySelector('.maplibregl-canvas'), harita: document.getElementById('rn-map').classList.contains('acik'), yazi: document.getElementById('rn-hud').innerText.replace(/\s+/g, ' ').slice(0, 120) });

@@ -125,7 +125,7 @@ class OlympusNative: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate, AVS
         let from = max(0, call.getInt("from") ?? 0)
         DispatchQueue.main.async {
             let r = self.recorder
-            var out: JSObject = ["active": r.active, "paused": r.paused, "restored": r.restored, "denied": r.denied, "coarse": r.coarse, "error": r.error, "count": r.rows.count, "meters": r.meters,
+            var out: JSObject = ["active": r.active, "paused": r.paused, "restored": r.restored, "denied": r.denied, "coarse": r.coarse, "error": r.error, "count": r.rows.count, "meters": r.meters, "activities": r.activities,
                                  "pulse": r.pulse, "pulseState": r.pulseState, "pulseName": r.pulseName]
             if let m = r.meta { out["id"] = m.id; out["kind"] = m.kind; out["title"] = m.title; out["start"] = m.start * 1000; out["voice"] = m.voice; out["goal"] = m.goal; out["ghost"] = m.ghost }
             if let p = r.fix { out["fix"] = [p.coordinate.latitude, p.coordinate.longitude, p.horizontalAccuracy, p.timestamp.timeIntervalSince1970 * 1000] as [Double] }

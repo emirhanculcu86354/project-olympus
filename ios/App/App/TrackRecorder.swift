@@ -66,10 +66,12 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate, CBCentralManager
     var denied: Bool { [.denied, .restricted].contains(location.authorizationStatus) }
     var coarse: Bool { location.accuracyAuthorization == .reducedAccuracy }
     var meters: Double { meter.meters }
+    var activities: Int { Activity<TrackAttributes>.activities.count }
 
     // MARK: Kayıt
     func begin(_ m: Meta) {
-        halt(keepFile: false)
+        // Eski sayacı openActivity kapatır: ayrı bir işte kapatılırsa sıra karışıp yenisi de kapanabilir
+        halt(keepFile: false, closeActivity: false)
         meta = m
         rows = []
         restored = false
@@ -86,7 +88,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate, CBCentralManager
 
     func setPaused(_ on: Bool) {
         guard meta != nil, meter.paused != on else { return }
-        append([now, on ? 1 : 2])
+        append([max(now, meter.lastTime), on ? 1 : 2])
         if !on { restored = false }
         UINotificationFeedbackGenerator().notificationOccurred(on ? .warning : .success)
         show(force: true)
@@ -102,7 +104,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate, CBCentralManager
         halt(keepFile: false)
     }
 
-    private func halt(keepFile: Bool) {
+    private func halt(keepFile: Bool, closeActivity: Bool = true) {
         clock?.invalidate()
         clock = nil
         location.stopUpdatingLocation()
@@ -117,6 +119,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate, CBCentralManager
             rows = []
             try? FileManager.default.removeItem(at: url)
         }
+        guard closeActivity else { return }
         Task { for a in Activity<TrackAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) } }
     }
 

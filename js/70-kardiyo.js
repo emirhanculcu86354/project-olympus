@@ -215,7 +215,7 @@
         if (live && said.length) { O2.haptic([40, 60, 40]); flash(said[0].split('. ').slice(0, 2).join('. ')); if (R.voice && !native()) speak(said.join('. ')); }
     }
     const speak = (t) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; speechSynthesis.speak(u); } catch (e) { } };
-    const nowRow = (type) => [Date.now() / 1000, type];
+    const nowRow = (type) => [Math.max(Date.now() / 1000, R ? R.meter.lastTime : 0), type];
 
     O2.runGo = async () => {
         if (R) return O2.runOpen();
