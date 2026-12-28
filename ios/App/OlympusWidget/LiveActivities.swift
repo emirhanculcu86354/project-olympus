@@ -156,7 +156,6 @@ struct WorkoutLiveActivity: Widget {
 
 // MARK: Koşu, bisiklet, keşif
 
-private let ember = Color(red: 1.0, green: 0.48, blue: 0.27)
 
 private struct TrackText {
     let a: TrackAttributes
