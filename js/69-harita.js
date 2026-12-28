@@ -19,15 +19,24 @@
     // Hızı kişinin kendi ortalamasına göre yerleştirir: ortalama hız ölçeğin ortasında
     O2.heatOf = (v, avg) => avg > 0 ? (v / avg - .7) / .6 : .5;
 
+    // Haritanın mevsim tonları; temasız hâli ''
+    const TONES = {
+        '': { zemin: '#070a11', yesil: '#0b1a17', park: '#0c1f1a', su: '#0a1c36', sokak: '#1c2740', cadde: '#2a3a5e', ana: '#33497a', bina: ['#121a2b', '#1c2843', '#34476f', '#5b76ac'], ufuk: '#4a2214', sis: '#070a12' },
+        kis: { zemin: '#0b1520', yesil: '#1a2c3a', park: '#21374a', su: '#0b2a47', sokak: '#29405a', cadde: '#3c5f82', ana: '#5a8bb5', bina: ['#223648', '#36536d', '#6b93b5', '#c4e2f7'], ufuk: '#2c5878', sis: '#0f2030' },
+        ilkbahar: { zemin: '#08110d', yesil: '#143122', park: '#1c4a2f', su: '#0c2b38', sokak: '#22372e', cadde: '#345a45', ana: '#4a7d5c', bina: ['#1d2a27', '#33413d', '#6d5f6e', '#d59ab4'], ufuk: '#5a2c42', sis: '#0a1610' },
+        yaz: { zemin: '#120b0e', yesil: '#1f2415', park: '#2b3319', su: '#0e2b40', sokak: '#3a2529', cadde: '#5a3530', ana: '#8a4c38', bina: ['#291a20', '#412830', '#7a4540', '#e08d5e'], ufuk: '#7a3218', sis: '#1a0e10' },
+        sonbahar: { zemin: '#100b08', yesil: '#2c1e0e', park: '#42290f', su: '#142634', sokak: '#33261c', cadde: '#533a26', ana: '#7c5230', bina: ['#241a14', '#3b2a1e', '#6c4a2e', '#c08345'], ufuk: '#5e2f12', sis: '#17100a' }
+    };
+    const tone = () => TONES[(!document.body.classList.contains('dilala-mode') && O2.activeSeason && O2.activeSeason()) || ''];
     const width = (a, b) => ['interpolate', ['exponential', 1.6], ['zoom'], 11, a, 18, b];
     const road = (id, cls, color, a, b, extra = {}) => ({ id, type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: extra.min || 5, filter: ['in', ['get', 'class'], ['literal', cls]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width(a, b), ...(extra.paint || {}) } });
     const FONT = ['Noto Sans Regular'], NAME = ['coalesce', ['get', 'name:tr'], ['get', 'name']];
     const label = (id, layer, minzoom, size, color, extra = {}) => ({ id, type: 'symbol', source: 'omt', 'source-layer': layer, minzoom, ...(extra.filter ? { filter: extra.filter } : {}), layout: { 'text-field': NAME, 'text-font': FONT, 'text-size': size, 'text-max-width': 8, ...(extra.layout || {}) }, paint: { 'text-color': color, 'text-halo-color': '#05070c', 'text-halo-width': 1.4 } });
-    const style = () => ({
+    const style = (t = tone()) => ({
         version: 8,
         glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
         projection: { type: 'globe' },
-        sky: { 'sky-color': '#03050a', 'horizon-color': '#4a2214', 'fog-color': '#070a12', 'fog-ground-blend': .6, 'horizon-fog-blend': .7, 'sky-horizon-blend': .8, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, .9, 8, .5, 12, 0] },
+        sky: { 'sky-color': '#03050a', 'horizon-color': t.ufuk, 'fog-color': t.sis, 'fog-ground-blend': .6, 'horizon-fog-blend': .7, 'sky-horizon-blend': .8, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, .9, 8, .5, 12, 0] },
         light: { anchor: 'viewport', color: '#ffd9b0', intensity: .35, position: [1.3, 210, 30] },
         sources: {
             omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
@@ -35,19 +44,19 @@
             iz: { type: 'geojson', lineMetrics: true, data: { type: 'FeatureCollection', features: [] } }
         },
         layers: [
-            { id: 'zemin', type: 'background', paint: { 'background-color': '#070a11' } },
+            { id: 'zemin', type: 'background', paint: { 'background-color': t.zemin } },
             { id: 'golge', type: 'hillshade', source: 'dem', maxzoom: 16, paint: { 'hillshade-exaggeration': .4, 'hillshade-shadow-color': '#010204', 'hillshade-highlight-color': '#1b2437', 'hillshade-accent-color': '#0b101b' } },
-            { id: 'yesil', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'grass']]], paint: { 'fill-color': '#0b1a17', 'fill-opacity': .7 } },
-            { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': '#0c1f1a', 'fill-opacity': .6 } },
+            { id: 'yesil', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'grass']]], paint: { 'fill-color': t.yesil, 'fill-opacity': .7 } },
+            { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': t.park, 'fill-opacity': .6 } },
             { id: 'saha', type: 'fill', source: 'omt', 'source-layer': 'landuse', filter: ['in', ['get', 'class'], ['literal', ['pitch', 'track', 'stadium']]], paint: { 'fill-color': '#173327', 'fill-outline-color': '#2d6a50' } },
-            { id: 'su', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': '#0a1c36' } },
+            { id: 'su', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': t.su } },
             { id: 'dere', type: 'line', source: 'omt', 'source-layer': 'waterway', paint: { 'line-color': '#12305a', 'line-width': width(.5, 5) } },
             road('patika', ['path', 'track'], '#42557c', .4, 3, { min: 13, paint: { 'line-dasharray': [1.5, 1.6] } }),
-            road('sokak', ['minor', 'service'], '#1c2740', .4, 13, { min: 12 }),
-            road('cadde', ['tertiary', 'secondary'], '#2a3a5e', .9, 19),
-            road('ana', ['primary', 'trunk', 'motorway'], '#33497a', 1.1, 17),
+            road('sokak', ['minor', 'service'], t.sokak, .4, 13, { min: 12 }),
+            road('cadde', ['tertiary', 'secondary'], t.cadde, .9, 19),
+            road('ana', ['primary', 'trunk', 'motorway'], t.ana, 1.1, 17),
             { id: 'ray', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 12, filter: ['in', ['get', 'class'], ['literal', ['rail', 'transit']]], paint: { 'line-color': '#3b4664', 'line-width': 1, 'line-dasharray': [4, 3] } },
-            { id: 'bina', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 13.5, filter: ['!=', ['get', 'hide_3d'], true], paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, '#121a2b', 20, '#1c2843', 60, '#34476f', 160, '#5b76ac'], 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 15, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .78 } },
+            { id: 'bina', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 13.5, filter: ['!=', ['get', 'hide_3d'], true], paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, t.bina[0], 20, t.bina[1], 60, t.bina[2], 160, t.bina[3]], 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 15, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .78 } },
             // Dar sokakta GPS kayması izi binanın altına sokmasın diye binalardan sonra
             { id: 'iz-hale', type: 'line', source: 'iz', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ff6a3c', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 10, 17, 30], 'line-blur': ['interpolate', ['linear'], ['zoom'], 11, 9, 17, 26], 'line-opacity': .5 } },
             { id: 'iz', type: 'line', source: 'iz', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.5, 17, 8], 'line-gradient': ['interpolate', ['linear'], ['line-progress'], 0, '#ff5434', 1, '#ffb84d'] } },
