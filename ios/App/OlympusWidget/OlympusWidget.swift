@@ -242,9 +242,9 @@ struct QuestionView: View {
     let entry: Entry<QuestionConfig>
     private var card: [String] {
         let list = interviewCards[entry.config.branch.rawValue]
-        let slot = Int(entry.date.timeIntervalSince1970 / (4 * 3600))
-        // Ardışık sorular aynı konudan gelmesin
-        return list[(slot * 37) % list.count]
+        // Her saat başı bir soru. Adım, soru sayısını bölmeyen bir asal: bütün sorular dönmeden aynısı gelmez, ardışıklar aynı konudan olmaz
+        let slot = Int(entry.date.timeIntervalSince1970 / 3600), step = [37, 41, 43, 47].first { list.count % $0 != 0 } ?? 1
+        return list[(slot % list.count) * step % list.count]
     }
 
     var body: some View {
@@ -252,6 +252,7 @@ struct QuestionView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(card[0]).font(.system(size: open ? 13 : 18, weight: .heavy)).foregroundStyle(open ? soft : .white).lineLimit(open ? 2 : 4).minimumScaleFactor(0.8)
             if open { Text(card[1]).font(.system(size: 14, weight: .medium)).foregroundStyle(.white).minimumScaleFactor(0.65) }
+            if open, card.count > 2 { Text("Kaynak: \(card[2])").font(.system(size: 11, weight: .medium)).foregroundStyle(soft).lineLimit(1) }
             Spacer(minLength: 0)
             Button(intent: FlipAnswerIntent(card[0])) {
                 Text(open ? "Soruya dön" : "Cevabı göster").font(.system(size: 13, weight: .bold)).foregroundStyle(open ? .white : ink)
@@ -265,11 +266,11 @@ struct QuestionView: View {
 
 struct QuestionWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "OlympusQuestion", intent: QuestionConfig.self, provider: DailyProvider<QuestionConfig>(hours: [0, 4, 8, 12, 16, 20])) { entry in
+        AppIntentConfiguration(kind: "OlympusQuestion", intent: QuestionConfig.self, provider: DailyProvider<QuestionConfig>(hours: Array(0..<24))) { entry in
             QuestionView(entry: entry).widgetURL(link("today")).containerBackground(ink, for: .widget)
         }
         .configurationDisplayName("Günün sorusu")
-        .description("Dört saatte bir yeni mülakat sorusu; cevabı widget'ta açılır")
+        .description("Her saat yeni bir mülakat sorusu; cevabı ve kaynağı widget'ta açılır")
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }

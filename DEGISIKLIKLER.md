@@ -1,3 +1,10 @@
+# Kaynaklı mülakat soruları ve saatlik widget — 2026-12-28 (v114)
+
+- **288 yeni soru** (`js/67`, kaynağı `data/sorular-*.txt`): kanun soruları mevzuat.gov.tr'deki güncel metinlerden, tarih ve genel kültür soruları Vikipedi'den. Her sorunun kaynağı ve metinden birebir alıntısı kayıtlı; `scripts/sorular-kur.py` alıntıyı kaynakta bulamazsa dosyayı üretmez.
+- Kartlarda, "Tüm sorular"da ve mülakatta cevabın altında kaynak bağlantısı var.
+- **Günün sorusu widget'ı** saatte bir yenilenir, soru sayısı kurum başına ~100'den 300'ün üstüne çıktı, cevabın altında kaynağı yazar.
+- Hazırlık puanı yeni sorular yüzünden düşmez.
+
 # Ana ekran düzenleme, haftalık rapor, sesler ve yeni ayarlar — 2026-12-27 (v113)
 
 - **Ana ekranı düzenle** (`js/64`): karta basılı tut ya da "Düzenle"ye dokun; sürükleyerek sırala, eksiyle gizle, artıyla ekle. `renderToday` içindeki `<!--s:ad-->` işaretleri bölümleri belirler, düzen `oly2_settings.home`da durur ve buluta eşitlenir. Sade görünüm artık varsayılan.
