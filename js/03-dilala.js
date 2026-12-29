@@ -20,12 +20,13 @@ window.toggleDilalaMode = function () {
 };
 
 // Hem klasik hem Olympus 2.0 ekranından kullanılan ortak aç/kapat motoru
-window.setDilalaMode = function (on) {
+// given: yeni kilit ekranından (js/72) gelen şifre; verilirse tarayıcı kutuları açılmaz
+window.setDilalaMode = function (on, given) {
     const checkbox = document.getElementById('dilala-toggle-checkbox');
     const btnContainer = document.getElementById('profile-dilala-btn-container');
 
     if (on) {
-        let pass = prompt("🌸 Dilala Moduna giriş için şifreyi giriniz:");
+        let pass = given !== undefined ? given : prompt("🌸 Dilala Moduna giriş için şifreyi giriniz:");
 
         if (pass === "19.11.2025" || pass === "19112025") {
             document.body.classList.add('dilala-mode');
@@ -46,11 +47,11 @@ window.setDilalaMode = function (on) {
             saveAndRenderActivities();
 
             if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-            alert("Hoşgeldin Aşguuuummm! 🌸💕\n\nSenin için özel kuralların ve programın yüklendi!");
+            if (given === undefined) alert("Hoşgeldin Aşguuuummm! 🌸💕\n\nSenin için özel kuralların ve programın yüklendi!");
             refreshDilalaViews();
             return true;
         }
-        if (pass !== null) alert("Hatalı şifre! Sadece özel kişiler girebilir. 🔒");
+        if (pass !== null && given === undefined) alert("Hatalı şifre! Sadece özel kişiler girebilir. 🔒");
         if (checkbox) checkbox.checked = false;
         return false;
     }

@@ -283,16 +283,16 @@ function recordCardioToHistory() {
 
 // Kendi resimlerini eklemek için 'img' kısmına 'resim1.jpg' gibi dosya yolları verebilirsin
 const dilalaMemories = [
-    { img: 'memories/adana.jpeg', note: 'Kavuşacağımız o günün hayali bile, tüm bu bekleyişlere fazlasıyla değiyor.' },
-    { img: 'memories/sahil.jpeg', note: 'Aynı gökyüzüne baktığımız sürece, aramızdaki o yolların hiçbir hükmü yok.' },
-    { img: 'memories/eymir.jpeg', note: 'Sıradan bir günü bayrama çeviren tek şey, telefonun ucundaki o tanıdık sesin ve gülüşün.' },
-    { img: 'memories/ankara.jpeg', note: 'Seninle içilen sıradan bir kahve bile, dünyanın en pahalı manzarasına bedelmiş.' },
-    { img: 'memories/mangal.jpeg', note: 'Zaman dursa ve bu anın içinde sonsuza dek kalsak...' },
-    { img: 'memories/kayseri.jpeg', note: 'Ellerini tuttuğum o an anladım; mesafeler sadece yolları uzatırmış, kalpleri değil.' },
-    { img: 'memories/dugun.jpeg', note: 'Zamanın durması için saatleri kırmak gerekmezmiş, yanımda gülümsemen yetermiş.' },
-    { img: 'memories/sinema.jpeg', note: 'Dünyanın neresinde olursam olayım, ait olduğum ve huzur bulduğum tek evim senin yanın.' },
-    { img: 'memories/mersin.jpeg', note: 'Gözlerine her baktığımda, içinde kaybolmaktan korkmadığım o tek evreni buluyorum.' },
-    { img: 'memories/park.jpeg', note: 'Bu karedeki mutluluk, omuz omuza kuracağımız o devasa geleceğin sadece küçücük bir fragmanı.' }
+    { img: 'memories/adana.jpg', note: 'Kavuşacağımız o günün hayali bile, tüm bu bekleyişlere fazlasıyla değiyor.' },
+    { img: 'memories/sahil.jpg', note: 'Aynı gökyüzüne baktığımız sürece, aramızdaki o yolların hiçbir hükmü yok.' },
+    { img: 'memories/eymir.jpg', note: 'Sıradan bir günü bayrama çeviren tek şey, telefonun ucundaki o tanıdık sesin ve gülüşün.' },
+    { img: 'memories/ankara.jpg', note: 'Seninle içilen sıradan bir kahve bile, dünyanın en pahalı manzarasına bedelmiş.' },
+    { img: 'memories/mangal.jpg', note: 'Zaman dursa ve bu anın içinde sonsuza dek kalsak...' },
+    { img: 'memories/kayseri.jpg', note: 'Ellerini tuttuğum o an anladım; mesafeler sadece yolları uzatırmış, kalpleri değil.' },
+    { img: 'memories/dugun.jpg', note: 'Zamanın durması için saatleri kırmak gerekmezmiş, yanımda gülümsemen yetermiş.' },
+    { img: 'memories/sinema.jpg', note: 'Dünyanın neresinde olursam olayım, ait olduğum ve huzur bulduğum tek evim senin yanın.' },
+    { img: 'memories/mersin.jpg', note: 'Gözlerine her baktığımda, içinde kaybolmaktan korkmadığım o tek evreni buluyorum.' },
+    { img: 'memories/park.jpg', note: 'Bu karedeki mutluluk, omuz omuza kuracağımız o devasa geleceğin sadece küçücük bir fragmanı.' }
 ];
 
 window.openPolaroidWall = function () {
