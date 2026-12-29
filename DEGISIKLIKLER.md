@@ -1,3 +1,9 @@
+# Bizim Alanımız baştan — 2026-12-29 (v118)
+
+- `js/72` + `css/bizim.css`: saate göre renklenen gökyüzü, kavuşma yaklaştıkça birbirine yürüyen iki ışık, zarftan çıkan günlük mektup, ileri tarihli mektup, anı albümü (fotoğraf eklenir, not ve tarih düzenlenir), özel gün ekleme, kendi kilit ekranı.
+- Eski kayıtlar (`dilala_reunion_*`, `dilala_letter_*`), hazır mektuplar, notlar ve polaroid duvarı durur.
+- `memories/`: açılmayan 6 fotoğraf düzeldi (uzantı büyük harfti), konum ve cihaz bilgisi silindi, boyut 5,4 MB → 2,2 MB.
+
 # Kardiyoda mevsim teması ve Başlat çubuğu — 2026-12-28 (v117)
 
 - Mevsim teması kardiyo ekranlarına da işler: vurgu renkleri, harita tonları (`js/69` → `TONES`) ve kar, yaprak, ateş böceği tuvali. İzin ısı renkleri hızı anlattığı için değişmez.

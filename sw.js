@@ -3,7 +3,7 @@
 //  - Uygulama kabuğu (HTML/JS/CSS/manifest): ÖNCE AĞ, olmazsa önbellek → güncellemeler anında gelir, çevrimdışı da açılır
 //  - Ağır statik dosyalar (görsel, ses, video, 3D model, oyun ZIP): ÖNCE ÖNBELLEK → bir kez indirilir, sonra anında açılır
 //  - Başka alan adları (Firebase, CDN, API'ler) hiç ellenmez
-const CACHE_NAME = 'olympus-cache-v117';
+const CACHE_NAME = 'olympus-cache-v118';
 // js/ altındaki dosyalar olympus.html'deki sırayla (scripts/js-order.json)
 const APP_SHELL = [
   'index.html',
@@ -14,6 +14,7 @@ const APP_SHELL = [
   'css/kamp.css',
   'css/hareket.css',
   'css/kardiyo.css',
+  'css/bizim.css',
   'assets/olympus-training-mark.svg',
   'assets/olympus-training-icon-192.png',
   'js/01-cekirdek-firebase.js',
@@ -86,6 +87,7 @@ const APP_SHELL = [
   'js/69-harita.js',
   'js/70-kardiyo.js',
   'js/71-aktivite.js',
+  'js/72-bizim-alan.js',
   'js/58-ios-ozellikler.js',
   'data/sinav-takvimi.json',
   'manifest.json',
