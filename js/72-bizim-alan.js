@@ -144,10 +144,11 @@
         const v = { title: $('us-mt').value.trim() || 'Biz', date: $('us-md').value, note: $('us-mn').value.trim() }, b = book(), k = id || 'a' + Date.now();
         if (!id && !picked) { say('Önce bir fotoğraf seç'); return; }
         if (picked) try { localStorage.setItem('dilala_foto_' + k, picked); } catch (e) { say('Telefonda yer kalmadı. Eklediğin eski anılardan birini silmeyi dene'); return; }
-        const o = b.own.find(x => x.id === k); if (o) Object.assign(o, v); else if (id) b.edits[id] = v; else b.own.push({ id: k, ...v });
-        if (set('dilala_anilar', b)) { closeSheet(); render(k); say('Saklandı'); }
+        const o = b.own.find(x => x.id === k); if (o) Object.assign(o, v); else if (id) b.edits[id] = { ...b.edits[id], ...v }; else b.own.push({ id: k, ...v });
+        if (set('dilala_anilar', b)) { closeSheet(); render(k); if (O2.usWallRefresh) O2.usWallRefresh(k); say('Saklandı'); }
     };
-    O2.usMemoryDrop = (id) => { if (!confirm('Bu anı ve fotoğrafı silinsin mi?')) return; const b = book(); b.own = b.own.filter(x => x.id !== id); set('dilala_anilar', b); localStorage.removeItem('dilala_foto_' + id); closeSheet(); render(); };
+    O2.usMemoryDrop = (id) => { if (!confirm('Bu anı ve fotoğrafı silinsin mi?')) return; const b = book(); b.own = b.own.filter(x => x.id !== id); set('dilala_anilar', b); localStorage.removeItem('dilala_foto_' + id); closeSheet(); render(); if (O2.usWallRefresh) O2.usWallRefresh(); };
+    O2.usFav = (id, on) => { const b = book(), o = b.own.find(x => x.id === id); if (o) o.fav = on; else b.edits[id] = { ...b.edits[id], fav: on }; set('dilala_anilar', b); };
     O2.usFlip = (b) => { b.classList.toggle('back'); b.setAttribute('aria-pressed', b.classList.contains('back')); buzz(20); };
 
     // ---------- Özel günler ----------
@@ -242,5 +243,6 @@
     const stopOld = () => { try { clearInterval(dilalaTimerInterval); clearInterval(reunionCounterInterval); } catch (e) { } };
     window.startDilalaTimer = stopOld;
     setTimeout(stopOld, 0); document.addEventListener('DOMContentLoaded', () => setTimeout(stopOld, 1500));
+    O2.usMemories = memories; O2.usSay = say; O2.usSheet = sheet;
     O2.usNear = near; O2.usSun = sun;
 })();

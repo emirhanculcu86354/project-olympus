@@ -1,3 +1,9 @@
+# Polaroid duvarı baştan — 2026-12-30 (v119)
+
+- `js/73`: WebGL ile tuğla duvar, ledli ip, mandala asılı polaroidler. İp ve fotoğraflar fizikle sallanır (çekme, kaydırma, isteğe bağlı telefon eğme), duvarı ledler aydınlatır.
+- Dokununca polaroid öne gelir, elle çevrilir, arkasında not durur. Kalp, düzenleme, sırayla oynatma, dört ışık düzeni, lamba, karanlıkta parlayan yazı, yeni fotoğrafın yavaşça belirmesi.
+- WebGL olmayan cihazda eski duvar (`js/17`) açılır.
+
 # Bizim Alanımız baştan — 2026-12-29 (v118)
 
 - `js/72` + `css/bizim.css`: saate göre renklenen gökyüzü, kavuşma yaklaştıkça birbirine yürüyen iki ışık, zarftan çıkan günlük mektup, ileri tarihli mektup, anı albümü (fotoğraf eklenir, not ve tarih düzenlenir), özel gün ekleme, kendi kilit ekranı.
